@@ -117,10 +117,15 @@ namespace Assets.Code.EnemySpawnLogic
 
         private Vector3 GenerateRandomPoint()
         {
-            Vector3 distance = Utilities.GenerateRandomDirection() * _spawnerSettings.Radius;
-            Vector3 point = _hero.position + distance;
+            Vector3 point;
 
-            return IsPositionInGameArea(point) ? point : _hero.position - distance;
+            do
+            {
+                Vector3 distance = Utilities.GenerateRandomDirection() * _spawnerSettings.Radius;
+                point = _hero.position + distance;
+            } while (IsPositionInGameArea(point) == false);
+
+            return point;
         }
 
         private bool IsPositionInGameArea(Vector3 position)

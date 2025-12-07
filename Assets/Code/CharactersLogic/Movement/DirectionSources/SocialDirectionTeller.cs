@@ -60,19 +60,15 @@ namespace Assets.Code.CharactersLogic.Movement.DirectionSources
 
             if (sqrDistance > _config.StopDistance)
             {
-                Vector3 separationForce = Vector3.zero;
+                Vector3 socialForce = Vector3.zero;
                 int count = Physics.OverlapSphereNonAlloc(_owner.position, _config.NeighborDistance, _neighbors, _layer);
 
                 if (count > Constants.One)
                 {
-                    separationForce += CalculateSeparationForce(count);
-                    separationForce += CalculateAlignmentForce(count);
-                    separationForce += CalculateCohesion(count);
-
-                    separationForce *= CalculateSocialScale(sqrDistance);
+                    socialForce = CalculateSocialForce(count, sqrDistance);
                 }
 
-                _direction = (direction + separationForce).normalized;
+                _direction = (direction + socialForce).normalized;
             }
             else
             {
@@ -80,6 +76,47 @@ namespace Assets.Code.CharactersLogic.Movement.DirectionSources
             }
 
             DirectionChanged?.Invoke(_direction);
+        }
+
+        private Vector3 CalculateSocialForce(int count, float sqrDistance)
+        {
+            float forceScale = CalculateSocialScale(sqrDistance);
+            Vector3 result = Vector3.zero;
+
+            if (forceScale < _config.MinForceScale)
+            {
+                return result;
+            }
+
+            Vector3 averagePosition = Vector3.zero;
+            Vector3 alignmentForce = Vector3.zero;
+            Vector3 separationForce = Vector3.zero;
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider collider = _neighbors[i];
+                averagePosition += collider.transform.position;
+                alignmentForce += collider.transform.forward;
+
+                if (collider == _collider)
+                {
+                    continue;
+                }
+
+                Vector3 direction = collider.transform.position - _owner.position;
+                float distance = direction.magnitude;
+
+                if (distance > 0)
+                {
+                    separationForce += -direction.normalized / distance * _config.SeparationWeight;
+                }
+            }
+
+            averagePosition /= count;
+            averagePosition = (averagePosition - _owner.position).normalized * _config.CohesionWeight;
+            alignmentForce = alignmentForce.normalized * _config.AlignmentWeight;
+
+            return (averagePosition + alignmentForce + separationForce) * forceScale;
         }
 
         private float CalculateSocialScale(float sqrDistanceToTarget)
@@ -96,64 +133,6 @@ namespace Assets.Code.CharactersLogic.Movement.DirectionSources
             float normalizedDistance = (sqrDistanceToTarget - stopDistanceSquared) / denominator;
 
             return Mathf.Clamp01(normalizedDistance);
-        }
-
-        private Vector3 CalculateCohesion(int count)
-        {
-            Vector3 averagePosition = Vector3.zero;
-
-            for (int i = 0; i < count; i++)
-            {
-                averagePosition += _neighbors[i].transform.position;
-            }
-
-            averagePosition /= count;
-
-            return (averagePosition - _owner.position).normalized * _config.CohesionWeight;
-        }
-
-        private Vector3 CalculateAlignmentForce(int count)
-        {
-            Vector3 result = Vector3.zero;
-
-            for (int i = 0; i < count; i++)
-            {
-                Collider collider = _neighbors[i];
-
-                result += collider.transform.forward;
-            }
-
-            if (result == Vector3.zero)
-            {
-                return result;
-            }
-
-            return result.normalized * _config.AlignmentWeight;
-        }
-
-        private Vector3 CalculateSeparationForce(int count)
-        {
-            Vector3 result = Vector3.zero;
-
-            for (int i = 0; i < count; i++)
-            {
-                Collider collider = _neighbors[i];
-
-                if (collider == _collider)
-                {
-                    continue;
-                }
-
-                Vector3 direction = collider.transform.position - _owner.position;
-                float distance = direction.magnitude;
-
-                if (distance > 0)
-                {
-                    result += -direction.normalized / distance * _config.SeparationWeight;
-                }
-            }
-
-            return result;
         }
     }
 }

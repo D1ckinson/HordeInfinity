@@ -64,7 +64,7 @@ MonoBehaviour:
   - {fileID: 4162629360678717662, guid: 25d667e6c0387d64fbd47cde55ed4820, type: 3}
   <GameAreaSettings>k__BackingField:
     <Center>k__BackingField: {x: 100, y: 0, z: 100}
-    <Radius>k__BackingField: 85
+    <Radius>k__BackingField: 88.5
   _abilitiesConfigs:
   - {fileID: 11400000, guid: 1d8f819721517d24f9d9f8dfcf92e8e7, type: 2}
   - {fileID: 11400000, guid: ae442e0af0b1c8f4ea6dc90659066ee8, type: 2}

@@ -9,6 +9,7 @@ namespace Assets.Code.CharactersLogic.Movement.Configs
         [Min(0.1f)] public float Delay = 0.1f;
         [Min(0.1f)] public float NeighborDistance = 1f;
         [Min(0.1f)] public float StopDistance = 0.5f;
+        [Min(0.1f)] public float MinForceScale = 0.1f;
         [Min(1)] public int NeighborCount = 10;
 
         [Header("Weights")]

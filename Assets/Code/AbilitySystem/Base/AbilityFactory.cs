@@ -5,6 +5,7 @@ using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Assets.Code.AbilitySystem.Base
@@ -22,7 +23,7 @@ namespace Assets.Code.AbilitySystem.Base
         private readonly BattleMetrics _battleMetrics;
 
         public AbilityFactory(
-            Dictionary<AbilityType, AbilityConfig> configs,
+            AbilityConfig[] configs,
             Transform hero,
             Transform heroCenter,
             Dictionary<AbilityType, int> abilityUnlockLevel,
@@ -31,7 +32,7 @@ namespace Assets.Code.AbilitySystem.Base
             Animator animator,
             ITimeService timeService)
         {
-            _configs = configs.ThrowIfNullOrEmpty();
+            _configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
             _hero = hero.ThrowIfNull();
             _heroCenter = heroCenter.ThrowIfNull();
             _abilityUnlockLevel = abilityUnlockLevel.ThrowIfNull();

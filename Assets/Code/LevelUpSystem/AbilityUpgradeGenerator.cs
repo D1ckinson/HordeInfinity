@@ -19,11 +19,11 @@ namespace Assets.Code.LevelUpSystem
         public AbilityUpgradeGenerator(
             AbilityContainer container,
             Dictionary<AbilityType, int> abilityUnlockLevel,
-            Dictionary<AbilityType, AbilityConfig> configs)
+            AbilityConfig[] configs)
         {
             _container = container.ThrowIfNull();
             _abilityUnlockLevel = abilityUnlockLevel.ThrowIfNullOrEmpty();
-            _configs = configs.ThrowIfNullOrEmpty();
+            _configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
 
             RefreshAvailableAbilities();
         }

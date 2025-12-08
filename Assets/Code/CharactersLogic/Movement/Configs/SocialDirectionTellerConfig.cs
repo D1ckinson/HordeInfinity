@@ -11,6 +11,7 @@ namespace Assets.Code.CharactersLogic.Movement.Configs
         [Min(0.1f)] public float StopDistance = 0.5f;
         [Min(0.1f)] public float MinForceScale = 0.1f;
         [Min(1)] public int NeighborCount = 10;
+        [Min(1)] public int Saturation = 2;
 
         [Header("Weights")]
         [Min(0.1f)] public float SeparationWeight = 1f;

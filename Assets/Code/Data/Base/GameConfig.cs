@@ -1,14 +1,11 @@
 using Assets.Code.AbilitySystem.Base;
 using Assets.Code.BuffSystem.Base;
 using Assets.Code.CharactersLogic.Movement.Configs;
-using Assets.Code.Core;
 using Assets.Code.Data.SettingsStructures;
 using Assets.Code.LootSystem;
 using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Assets.Code.Data.Base
@@ -17,9 +14,8 @@ namespace Assets.Code.Data.Base
     public partial class GameConfig : ScriptableObject
     {
         [field: Header("Characters Configs")]
-        [field: SerializeField] private CharacterConfig[] _enemiesConfigs;
+        [field: SerializeField] public CharacterConfig[] EnemiesConfigs { get; private set; }
         [field: SerializeField] public CharacterConfig HeroConfig { get; private set; }
-        [field: SerializeField] public CharacterConfig GoldEnemy { get; private set; }
 
         [field: Header("Loot Settings")]
         [field: SerializeField] public Loot[] Loots { get; private set; }
@@ -38,8 +34,8 @@ namespace Assets.Code.Data.Base
         [field: SerializeField] public GameAreaSettings GameAreaSettings { get; private set; }
 
         [field: Header("Abilities")]
-        [field: SerializeField] private AbilityConfig[] _abilitiesConfigs;
-        [field: SerializeField] private BuffConfig[] _buffConfigs;
+        [field: SerializeField] public AbilityConfig[] AbilityConfigs { get; private set; }
+        [field: SerializeField] public BuffConfig[] BuffConfigs { get; private set; }
 
         [field: Header("Music")]
         [field: SerializeField] public AudioSource BackgroundMusic { get; private set; }
@@ -56,10 +52,5 @@ namespace Assets.Code.Data.Base
 
             return (int)(_fixedExperience * current + _experienceCoefficient * MathF.Pow(current, _degree));
         }
-
-        public Dictionary<AbilityType, int[]> UpgradeCost => _abilitiesConfigs.ToDictionary(config => config.Type, config => config.UpgradesCost);
-        public Dictionary<AbilityType, AbilityConfig> AbilityConfigs => _abilitiesConfigs.ToDictionary(config => config.Type);
-        public Dictionary<CharacterType, CharacterConfig> EnemyConfigs => _enemiesConfigs.ToDictionary(config => config.Type);
-        public Dictionary<BuffType, BuffConfig> BuffConfigs => _buffConfigs.ToDictionary(config => config.Type);
     }
 }

@@ -18,10 +18,10 @@ namespace Assets.Code.LevelUpSystem
 
         private List<BuffType> _availableBuffs;
 
-        public BuffUpgradeGenerator(BuffContainer container, Dictionary<BuffType, BuffConfig> configs)
+        public BuffUpgradeGenerator(BuffContainer container, BuffConfig[] configs)
         {
             _container = container.ThrowIfNull();
-            _configs = configs.ThrowIfNullOrEmpty();
+            _configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
 
             RefreshAvailableBuffs();
         }

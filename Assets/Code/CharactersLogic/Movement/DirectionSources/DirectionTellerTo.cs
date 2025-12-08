@@ -14,31 +14,34 @@ namespace Assets.Code.CharactersLogic.Movement.DirectionSources
         private readonly Transform _target;
 
         private Vector3 _moveDirection;
-        private float _time;
 
-        public DirectionTellerTo(Transform owner,Transform target)
+        public DirectionTellerTo(Transform owner, Transform target)
         {
             _owner = owner.ThrowIfNull();
             _target = target.ThrowIfNull();
+        }
+
+        ~DirectionTellerTo()
+        {
+            TimerService.StopAllTimersForOwner(this);
         }
 
         public event Action<Vector3> DirectionChanged;
 
         public void Enable()
         {
-            UpdateService.RegisterUpdate(CalculateDirection);
+            TimerService.StartTimer(CalculateDelay, CalculateDirection, this, true);
         }
 
         public void Disable()
         {
-            UpdateService.UnregisterUpdate(CalculateDirection);
+            TimerService.StopTimer(this, CalculateDirection);
 
             _moveDirection = Vector3.zero;
-            _time = CalculateDelay;
             DirectionChanged?.Invoke(_moveDirection);
         }
 
-        private void CalculateDirection(float deltaTime)
+        private void CalculateDirection()
         {
             if (_owner.IsActive() == false || _target.IsNull() || _target.IsActive() == false)
             {
@@ -47,14 +50,6 @@ namespace Assets.Code.CharactersLogic.Movement.DirectionSources
                 return;
             }
 
-            _time -= deltaTime;
-
-            if (_time > Constants.Zero)
-            {
-                return;
-            }
-
-            _time = CalculateDelay;
             Vector3 moveDirection = (_target.position - _owner.position).normalized;
 
             if (_moveDirection.Compare(moveDirection, Constants.CompareAccuracy))

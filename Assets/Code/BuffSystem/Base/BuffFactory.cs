@@ -3,6 +3,7 @@ using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Tools.Base;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Assets.Code.BuffSystem.Base
 {
@@ -12,9 +13,9 @@ namespace Assets.Code.BuffSystem.Base
         private readonly Dictionary<BuffType, BuffConfig> _configs;
         private readonly HeroComponents _hero;
 
-        public BuffFactory(Dictionary<BuffType, BuffConfig> configs, HeroComponents hero)
+        public BuffFactory(BuffConfig[] configs, HeroComponents hero)
         {
-            _configs = configs.ThrowIfNullOrEmpty();
+            _configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
             _hero = hero.ThrowIfNull();
 
             _createFunc = new()

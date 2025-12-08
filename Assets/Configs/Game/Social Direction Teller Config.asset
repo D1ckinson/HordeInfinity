@@ -15,7 +15,9 @@ MonoBehaviour:
   Delay: 0.23
   NeighborDistance: 6
   StopDistance: 1.4
+  MinForceScale: 0.1
   NeighborCount: 6
+  Saturation: 1
   SeparationWeight: 3.3
   AlignmentWeight: 2
   CohesionWeight: 1

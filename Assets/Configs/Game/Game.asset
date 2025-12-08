@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 994975da4b7a7f849acc04ca7960f8ac, type: 3}
   m_Name: Game
   m_EditorClassIdentifier: 
-  _enemiesConfigs:
+  <EnemiesConfigs>k__BackingField:
   - {fileID: 11400000, guid: 607ebda76c4a6104a9c32d54cb275c9f, type: 2}
   - {fileID: 11400000, guid: e9234968c6a07bb449d16371522ca3b4, type: 2}
   - {fileID: 11400000, guid: d842995ccc6070c4f87436525db662f1, type: 2}
@@ -20,8 +20,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dab2e0bd17f7bf64db4dd343eadbfc44, type: 2}
   - {fileID: 11400000, guid: 4d9c3023ce4e09544b3d3857607f88d0, type: 2}
   - {fileID: 11400000, guid: 39621402c91580f45ae29115b7cbc051, type: 2}
+  - {fileID: 11400000, guid: 45ee0fb9f383e30478ef607f14c07b40, type: 2}
   <HeroConfig>k__BackingField: {fileID: 11400000, guid: eb372052ffe188444a7ed3f183ab727a, type: 2}
-  <GoldEnemy>k__BackingField: {fileID: 11400000, guid: 45ee0fb9f383e30478ef607f14c07b40, type: 2}
   <Loots>k__BackingField:
   - {fileID: 2222460358713310578, guid: 5db2f447d243c08459d9fa2297a94ed9, type: 3}
   - {fileID: -2493613032387404810, guid: ab577e40e12eb2e46aeae79fd2e8789f, type: 3}
@@ -35,10 +35,12 @@ MonoBehaviour:
     <JumpPower>k__BackingField: 1
   <EnemySpawnerSettings>k__BackingField:
     <Radius>k__BackingField: 35
+    <MinDelay>k__BackingField: 0.1
     <Delay>k__BackingField: 0.55
     <SpawnLimit>k__BackingField: 50
     <GoldEnemyMinSpawnDelay>k__BackingField: 120
     <GoldEnemyMaxSpawnDelay>k__BackingField: 300
+    <DelayDecreaseValue>k__BackingField: 0.05
   <SpawnTypeByTimes>k__BackingField:
   - <Time>k__BackingField: 120
     <Type>k__BackingField: 1
@@ -67,7 +69,7 @@ MonoBehaviour:
   <GameAreaSettings>k__BackingField:
     <Center>k__BackingField: {x: 100, y: 0, z: 100}
     <Radius>k__BackingField: 88.5
-  _abilitiesConfigs:
+  <AbilityConfigs>k__BackingField:
   - {fileID: 11400000, guid: 1d8f819721517d24f9d9f8dfcf92e8e7, type: 2}
   - {fileID: 11400000, guid: ae442e0af0b1c8f4ea6dc90659066ee8, type: 2}
   - {fileID: 11400000, guid: 47df5121c2bf13846905754655efa7cb, type: 2}
@@ -79,7 +81,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 99b88aaccedda65488f9c37cdef1c618, type: 2}
   - {fileID: 11400000, guid: 0bca3361efed7af45be0c8a784702a07, type: 2}
   - {fileID: 11400000, guid: 2c5701c1aaa07d4458adeec714f56762, type: 2}
-  _buffConfigs:
+  <BuffConfigs>k__BackingField:
   - {fileID: 11400000, guid: 528eaae455a389741a3870951b24d8dd, type: 2}
   - {fileID: 11400000, guid: af981828f25519843b19e42a0f14ce76, type: 2}
   - {fileID: 11400000, guid: 896b07fe5f815e5469522abe6215a5a8, type: 2}
@@ -91,6 +93,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5a2c177ba21d0e499a0782b4e217ede, type: 2}
   <BackgroundMusic>k__BackingField: {fileID: 3938373483914223881, guid: 155aac6fcb4fcaf48a2d000bdbbc50d9, type: 3}
   <MenuMusic>k__BackingField: {fileID: 4333468301660195507, guid: 29ca130072e109246a0570d85be56e6f, type: 3}
-  _fixedExperience: 100
-  _experienceCoefficient: 48
+  _fixedExperience: 85
+  _experienceCoefficient: 46
   _degree: 1.3

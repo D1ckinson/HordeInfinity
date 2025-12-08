@@ -1,6 +1,7 @@
 ﻿using Assets.Code.CharactersLogic.EnemyLogic;
 using Assets.Code.CharactersLogic.Movement.Configs;
 using Assets.Code.CharactersLogic.Movement.DirectionSources;
+using Assets.Code.CharactersLogic.Movement.Interfaces;
 using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.LootSystem;
@@ -15,30 +16,26 @@ namespace Assets.Code.EnemySpawnLogic
     {
         private readonly LootSpawner _lootSpawner;
         private readonly Transform _hero;
-        private readonly Dictionary<CharacterType, Pool<EnemyComponents>> _pools;
-        private readonly CharacterConfig _goldEnemy;
+        private readonly Dictionary<CharacterType, Pool<EnemyComponents>> _pools = new();
         private readonly SocialDirectionTellerConfig _socialConfig;
 
+        private int _socialSaturation;
+
         public EnemyFactory(
-            Dictionary<CharacterType, CharacterConfig> enemiesConfigs,
+            CharacterConfig[] enemiesConfigs,
             LootSpawner lootSpawner,
             Transform hero,
-            CharacterConfig goldEnemy,
             SocialDirectionTellerConfig socialConfig)
         {
+            enemiesConfigs.ThrowIfNullOrEmpty();
             _lootSpawner = lootSpawner.ThrowIfNull();
             _hero = hero.ThrowIfNull();
-            _goldEnemy = goldEnemy.ThrowIfNull();
             _socialConfig = socialConfig.ThrowIfNull();
 
-            _pools = new();
-
-            foreach (KeyValuePair<CharacterType, CharacterConfig> pair in enemiesConfigs)
+            foreach (CharacterConfig config in enemiesConfigs)
             {
-                _pools.Add(pair.Key, new(() => Create(pair.Value)));
+                _pools.Add(config.Type, new(() => Create(config)));
             }
-
-            _pools.Add(CharacterType.GoldEnemy, new(CreateGoldEnemy));
         }
 
         public int ActiveCount => _pools.Values.Sum(pool => pool.ReleaseCount);
@@ -75,21 +72,26 @@ namespace Assets.Code.EnemySpawnLogic
         private EnemyComponents Create(CharacterConfig config)
         {
             EnemyComponents enemy = config.Prefab.Instantiate().GetComponentOrThrow<EnemyComponents>();
-            LayerMask layer = Constants.One << enemy.gameObject.layer;
+            ITellDirection tellDirection;
 
-            SocialDirectionTeller directionTeller = new(enemy.transform, _hero, _socialConfig, enemy.Collider, layer);
+            if (config.Type == CharacterType.GoldEnemy)
+            {
+                tellDirection = new DirectionTellerFrom(enemy.transform, _hero);
+            }
+            else if (_socialSaturation >= _socialConfig.Saturation)
+            {
+                _socialSaturation = Constants.Zero;
 
-            enemy.Initialize(config, directionTeller, _lootSpawner);
+                LayerMask layer = Constants.One << enemy.gameObject.layer;
+                tellDirection = new SocialDirectionTeller(enemy.transform, _hero, _socialConfig, enemy.Collider, layer);
+            }
+            else
+            {
+                _socialSaturation++;
+                tellDirection = new DirectionTellerTo(enemy.transform, _hero);
+            }
 
-            return enemy;
-        }
-
-        private EnemyComponents CreateGoldEnemy()
-        {
-            EnemyComponents enemy = _goldEnemy.Prefab.Instantiate().GetComponentOrThrow<EnemyComponents>();
-            DirectionTellerFrom directionSource = new(enemy.transform, _hero);
-
-            enemy.Initialize(_goldEnemy, directionSource, _lootSpawner);
+            enemy.Initialize(config, tellDirection, _lootSpawner);
 
             return enemy;
         }

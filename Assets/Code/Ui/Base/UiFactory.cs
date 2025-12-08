@@ -16,8 +16,6 @@ namespace Assets.Code.Ui.Base
         private readonly UiCanvas _canvas;
         private readonly UIConfig _uIConfig;
         private readonly Dictionary<AbilityType, AbilityConfig> _abilityConfigs;
-        private readonly Dictionary<AbilityType, int[]> _upgradeCost;
-        private readonly Dictionary<AbilityType, int> _abilityMaxLevel;
         private readonly HeroLevel _heroLevel;
         private readonly PlayerData _playerData;
         private readonly LootCollector _lootCollector;
@@ -25,17 +23,14 @@ namespace Assets.Code.Ui.Base
 
         public UiFactory(
             UIConfig uIConfig,
-            Dictionary<AbilityType, int[]> upgradeCost,
-            Dictionary<AbilityType, AbilityConfig> abilityConfigs,
+            AbilityConfig[] abilityConfigs,
             HeroLevel heroLevel,
             PlayerData playerData,
             LootCollector lootCollector,
             IWalletService walletService)
         {
             _uIConfig = uIConfig.ThrowIfNull();
-            _upgradeCost = upgradeCost.ThrowIfNullOrEmpty();
-            _abilityConfigs = abilityConfigs.ThrowIfNullOrEmpty();
-            _abilityMaxLevel = abilityConfigs.ToDictionary(pair => pair.Key, pair => pair.Value.MaxLevel);
+            _abilityConfigs = abilityConfigs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
             _canvas = _uIConfig.UiCanvas.Instantiate();
             _heroLevel = heroLevel.ThrowIfNull();
             _playerData = playerData.ThrowIfNull();
@@ -97,9 +92,12 @@ namespace Assets.Code.Ui.Base
 
         private BaseWindow CreateShopWindow()
         {
+            Dictionary<AbilityType, int> abilityMaxLevel = _abilityConfigs.ToDictionary(pair => pair.Key, pair => pair.Value.MaxLevel);
+            Dictionary<AbilityType, int[]> upgradeCost = _abilityConfigs.ToDictionary(config => config.Key, config => config.Value.UpgradesCost);
+
             ShopWindow shopWindow = _uIConfig.ShopWindow
                 .Instantiate(_canvas.Container, false)
-                .Initialize(_abilityMaxLevel, _upgradeCost, _playerData, _walletService);
+                .Initialize(abilityMaxLevel, upgradeCost, _playerData, _walletService);
 
             foreach (AbilityType abilityType in Constants.GetEnums<AbilityType>())
             {

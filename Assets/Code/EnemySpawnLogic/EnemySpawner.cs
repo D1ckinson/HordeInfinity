@@ -8,8 +8,6 @@ namespace Assets.Code.EnemySpawnLogic
 {
     public class EnemySpawner
     {
-        private const float DelayDecreaseValue = 0.05f;
-
         private readonly EnemyFactory _enemyFactory;
         private readonly Transform _hero;
         private readonly SpawnTypeByTime[] _spawnTypeByTime;
@@ -17,9 +15,7 @@ namespace Assets.Code.EnemySpawnLogic
         private readonly GameAreaSettings _gameAreaSettings;
 
         private int _spawnTypeIndex = -1;
-        private float _delay;
-
-        private float _goldEnemySpawnDelay;
+        private float _currentDelay;
 
         public EnemySpawner(
             EnemyFactory enemyFactory,
@@ -35,11 +31,16 @@ namespace Assets.Code.EnemySpawnLogic
             _gameAreaSettings = gameAreaSettings;
         }
 
+        ~EnemySpawner() 
+        {
+            TimerService.StopAllTimersForOwner(this);
+        }
+
         public void Run()
         {
             SetSpawnType();
-            UpdateService.RegisterUpdate(SpawnEnemy);
-            _goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
+            int goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
+            TimerService.StartTimer(goldEnemySpawnDelay, SpawnGoldEnemy, this, true);
         }
 
         public void Pause()
@@ -47,7 +48,8 @@ namespace Assets.Code.EnemySpawnLogic
             _enemyFactory.StopAll();
 
             TimerService.PauseTimer(this, SetSpawnType);
-            UpdateService.UnregisterUpdate(SpawnEnemy);
+            TimerService.PauseTimer(this, SpawnEnemy);
+            TimerService.PauseTimer(this, SpawnGoldEnemy);
         }
 
         public void Continue()
@@ -55,38 +57,29 @@ namespace Assets.Code.EnemySpawnLogic
             _enemyFactory.ContinueAll();
 
             TimerService.ResumeTimer(this, SetSpawnType);
-            UpdateService.RegisterUpdate(SpawnEnemy);
+            TimerService.ResumeTimer(this, SpawnEnemy);
+            TimerService.ResumeTimer(this, SpawnGoldEnemy);
         }
 
         public void Reset()
         {
-            UpdateService.UnregisterUpdate(SpawnEnemy);
             TimerService.StopTimer(this, SetSpawnType);
+            TimerService.StopTimer(this, SpawnEnemy);
+            TimerService.StopTimer(this, SpawnGoldEnemy);
 
             _spawnTypeIndex = -Constants.One;
             _enemyFactory.DisableAll();
         }
 
-        private void SpawnEnemy(float deltaTime)
+        private void SpawnEnemy()
         {
             if (_enemyFactory.ActiveCount >= _settings.SpawnLimit)
             {
                 return;
             }
 
-            _delay += deltaTime;
-            _goldEnemySpawnDelay -= deltaTime;
-
-            if (_delay < _settings.Delay - DelayDecreaseValue * _spawnTypeIndex)
-            {
-                return;
-            }
-
-            TrySpawnGoldEnemy();
             EnemyComponents enemy = _enemyFactory.Create(_spawnTypeByTime[_spawnTypeIndex].Type);
             SetTransform(enemy.transform);
-
-            _delay = Constants.Zero;
         }
 
         private void SetSpawnType()
@@ -103,19 +96,20 @@ namespace Assets.Code.EnemySpawnLogic
             int time = _spawnTypeByTime[nextIndex].Time;
             _spawnTypeIndex = nextIndex;
 
+            _currentDelay = Mathf.Max(_settings.Delay - _settings.DelayDecreaseValue * _spawnTypeIndex, _settings.MinDelay);
+
             TimerService.StartTimer(time, SetSpawnType, this, true);
+            TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
         }
 
-        private void TrySpawnGoldEnemy()
+        private void SpawnGoldEnemy()
         {
-            if (_goldEnemySpawnDelay > Constants.Zero)
-            {
-                return;
-            }
+            int goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
 
-            _goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
             EnemyComponents enemy = _enemyFactory.Create(CharacterType.GoldEnemy);
             SetTransform(enemy.transform);
+
+            TimerService.StartTimer(goldEnemySpawnDelay, SpawnGoldEnemy, this, true);
         }
 
         private void SetTransform(Transform enemy)

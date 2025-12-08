@@ -20,8 +20,13 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly Collider[] _colliders = new Collider[10];
 
-        public IceStaff(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform heroCenterPoint,
-            BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public IceStaff(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform heroCenterPoint,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenterPoint.ThrowIfNull();
             _damageLayer = config.ThrowIfNull().DamageLayer;

@@ -13,8 +13,13 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly Pool<WindWall> _pool;
         private readonly Transform _hero;
 
-        public WindFlow(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform hero,
-            BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public WindFlow(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform hero,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _hero = hero.ThrowIfNull();
             _pool = new(CreateWindWall);

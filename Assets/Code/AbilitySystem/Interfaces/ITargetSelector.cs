@@ -8,6 +8,7 @@ namespace Assets.Code.AbilitySystem.Interfaces
         public Collider Target {  get; }
 
         public void ResetTarget();
+
         public void FindTarget(Vector3 fromPosition);
     }
 }

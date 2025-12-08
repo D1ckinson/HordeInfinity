@@ -13,8 +13,14 @@ namespace Assets.Code.AbilitySystem.Abilities
     {
         private readonly HolyRune _holyRune;
 
-        public HolyGround(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform hero,
-            ITimeService timeService, BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public HolyGround(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform hero,
+            ITimeService timeService,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _holyRune = config.ThrowIfNull()
                 .ProjectilePrefab

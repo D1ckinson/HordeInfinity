@@ -18,8 +18,13 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly AudioSource _appearingSound;
 
-        public GhostSwords(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform heroCenter,
-            BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public GhostSwords(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform heroCenter,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenter.ThrowIfNull();
 

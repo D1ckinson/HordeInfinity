@@ -21,8 +21,14 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly Collider[] _colliders = new Collider[20];
         private readonly LayerMask _damageLayer;
 
-        public Fireball(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform heroCenter,
-            ITimeService timeService, BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public Fireball(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform heroCenter,
+            ITimeService timeService,
+            BattleMetrics battleMetrics,
+            int level = 1) :
+            base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenter.ThrowIfNull();
             _damageLayer = config.ThrowIfNull().DamageLayer;

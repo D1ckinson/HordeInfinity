@@ -14,8 +14,13 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly Transform _hero;
         private readonly AudioSource _sound;
 
-        public StoneSpikes(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform hero,
-            BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public StoneSpikes(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform hero,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _hero = hero.ThrowIfNull();
             _sound = config.ThrowIfNull().AppearingSound.Instantiate(_hero);

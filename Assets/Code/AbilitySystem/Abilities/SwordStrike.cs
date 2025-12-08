@@ -17,8 +17,14 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly Animator _animator;
         private readonly AudioSource _audioSource;
 
-        public SwordStrike(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform heroCenter,
-            Animator animator, BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public SwordStrike(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform heroCenter,
+            Animator animator,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenter.ThrowIfNull();
             _swingEffect = config.ThrowIfNull().Effect.Instantiate(_heroCenter);

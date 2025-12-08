@@ -19,8 +19,13 @@ namespace Assets.Code.AbilitySystem.Abilities
         private readonly Transform _launchPoint;
         private readonly AudioSource _throwSound;
 
-        public Bombard(AbilityConfig config, Dictionary<AbilityType, int> abilityUnlockLevel, Transform launchPoint,
-            BattleMetrics battleMetrics, int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+        public Bombard(
+            AbilityConfig config,
+            Dictionary<AbilityType, int> abilityUnlockLevel,
+            Transform launchPoint,
+            BattleMetrics battleMetrics,
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _launchPoint = launchPoint.ThrowIfNull();
 

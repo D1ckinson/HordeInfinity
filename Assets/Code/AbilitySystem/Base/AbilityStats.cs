@@ -15,13 +15,11 @@ namespace Assets.Code.AbilitySystem.Base
         private const char Minus = '-';
         private const char Plus = '+';
 
-        [field: SerializeField] public int Cost { get; private set; }
-
         [SerializeField] private SerializedDictionary<FloatStatType, float> _floatStats;
         [SerializeField] private SerializedDictionary<BoolStatType, bool> _boolStats;
         [SerializeField] private SerializedDictionary<IntStatType, int> _intStats;
 
-        public AbilityStats() { }
+        [field: SerializeField] public int Cost { get; private set; }
 
         public AbilityStats(AbilityStats stats)
         {

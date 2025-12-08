@@ -25,7 +25,8 @@ namespace Assets.Code.AbilitySystem.Abilities
             Transform heroCenter,
             LootSpawner lootSpawner,
             BattleMetrics battleMetrics,
-            int level = 1) : base(config, abilityUnlockLevel, battleMetrics, level)
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _damageLayer = config.DamageLayer.ThrowIfNull();
             _heroCenter = heroCenter.ThrowIfNull();

@@ -1,4 +1,5 @@
-﻿using Assets.Code.Core;
+﻿using Assets.Code.CharactersLogic.EnemyLogic;
+using Assets.Code.Core;
 using Assets.Code.Data.SettingsStructures;
 using Assets.Code.Tools.Base;
 using UnityEngine;
@@ -7,29 +8,38 @@ namespace Assets.Code.EnemySpawnLogic
 {
     public class EnemySpawner
     {
-        private const float GoldEnemyMinSpawnDelay = 120;
-        private const float GoldEnemyMaxSpawnDelay = 300;
         private const float DelayDecreaseValue = 0.05f;
 
         private readonly EnemyFactory _enemyFactory;
+        private readonly Transform _hero;
         private readonly SpawnTypeByTime[] _spawnTypeByTime;
+        private readonly EnemySpawnerSettings _settings;
+        private readonly GameAreaSettings _gameAreaSettings;
 
         private int _spawnTypeIndex = -1;
         private float _delay;
 
         private float _goldEnemySpawnDelay;
 
-        public EnemySpawner(EnemyFactory enemyFactory, SpawnTypeByTime[] spawnTypeByTime)
+        public EnemySpawner(
+            EnemyFactory enemyFactory,
+            Transform hero,
+            SpawnTypeByTime[] spawnTypeByTime,
+            EnemySpawnerSettings settings,
+            GameAreaSettings gameAreaSettings)
         {
             _enemyFactory = enemyFactory.ThrowIfNull();
+            _hero = hero.ThrowIfNull();
             _spawnTypeByTime = spawnTypeByTime.ThrowIfNullOrEmpty();
+            _settings = settings;
+            _gameAreaSettings = gameAreaSettings;
         }
 
         public void Run()
         {
             SetSpawnType();
             UpdateService.RegisterUpdate(SpawnEnemy);
-            _goldEnemySpawnDelay = Random.Range(GoldEnemyMinSpawnDelay, GoldEnemyMaxSpawnDelay);
+            _goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
         }
 
         public void Pause()
@@ -59,7 +69,7 @@ namespace Assets.Code.EnemySpawnLogic
 
         private void SpawnEnemy(float deltaTime)
         {
-            if (_enemyFactory.IsSpawnLimitReached)
+            if (_enemyFactory.ActiveCount >= _settings.SpawnLimit)
             {
                 return;
             }
@@ -67,13 +77,14 @@ namespace Assets.Code.EnemySpawnLogic
             _delay += deltaTime;
             _goldEnemySpawnDelay -= deltaTime;
 
-            if (_delay < _enemyFactory.Delay - DelayDecreaseValue * _spawnTypeIndex)
+            if (_delay < _settings.Delay - DelayDecreaseValue * _spawnTypeIndex)
             {
                 return;
             }
 
             TrySpawnGoldEnemy();
-            _enemyFactory.Spawn(_spawnTypeByTime[_spawnTypeIndex].Type);
+            EnemyComponents enemy = _enemyFactory.Create(_spawnTypeByTime[_spawnTypeIndex].Type);
+            SetTransform(enemy.transform);
 
             _delay = Constants.Zero;
         }
@@ -102,8 +113,40 @@ namespace Assets.Code.EnemySpawnLogic
                 return;
             }
 
-            _goldEnemySpawnDelay = Random.Range(GoldEnemyMinSpawnDelay, GoldEnemyMaxSpawnDelay);
-            _enemyFactory.Spawn(CharacterType.GoldEnemy);
+            _goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
+            EnemyComponents enemy = _enemyFactory.Create(CharacterType.GoldEnemy);
+            SetTransform(enemy.transform);
+        }
+
+        private void SetTransform(Transform enemy)
+        {
+            Vector3 position = GenerateRandomPoint();
+            Vector3 direction = _hero.position - position;
+
+            direction.y = Constants.Zero;
+            Quaternion rotation = Quaternion.LookRotation(direction);
+
+            enemy.transform.SetPositionAndRotation(position, rotation);
+        }
+
+        private Vector3 GenerateRandomPoint()
+        {
+            Vector3 point;
+
+            do
+            {
+                Vector3 distance = Utilities.GenerateRandomDirection() * _settings.Radius;
+                point = _hero.position + distance;
+            } while (IsPositionInGameArea(point) == false);
+
+            return point;
+        }
+
+        private bool IsPositionInGameArea(Vector3 position)
+        {
+            float distance = Vector3.Distance(_gameAreaSettings.Center, position);
+
+            return distance <= _gameAreaSettings.Radius;
         }
     }
 }

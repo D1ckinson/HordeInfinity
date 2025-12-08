@@ -43,8 +43,8 @@ namespace Assets.Code.Core
             Camera.main.GetComponentOrThrow<Follower>().Follow(hero.transform);
 
             LootSpawner lootSpawner = new(_gameConfig.Loots, _gameConfig.LootSpawnSettings);
-            EnemyFactory enemyFactory = new(_gameConfig.EnemyConfigs, lootSpawner, hero.transform, _gameConfig.EnemySpawnerSettings,
-                _gameConfig.GameAreaSettings, _gameConfig.GoldEnemy, _gameConfig.SocialConfig);
+            EnemyFactory enemyFactory = new(_gameConfig.EnemyConfigs, lootSpawner,
+                hero.transform, _gameConfig.GoldEnemy, _gameConfig.SocialConfig);
 
             Dictionary<AbilityType, AbilityConfig> abilityConfigs = _gameConfig.AbilityConfigs;
             LevelUpWindow levelUpWindow = new(_uIConfig.LevelUpCanvas, _uIConfig.LevelUpButton);
@@ -68,7 +68,8 @@ namespace Assets.Code.Core
             AdRewarder adRewarder = new(hero);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
-            EnemySpawner enemySpawner = new(enemyFactory, _gameConfig.SpawnTypeByTimes);
+            EnemySpawner enemySpawner = new(enemyFactory, hero.transform, _gameConfig.SpawnTypeByTimes,
+                _gameConfig.EnemySpawnerSettings, _gameConfig.GameAreaSettings);
 
             StateMachine stateMachine = new();
 

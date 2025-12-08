@@ -9,5 +9,7 @@ namespace Assets.Code.Data.SettingsStructures
         [field: SerializeField][field: Min(1)] public float Radius { get; private set; }
         [field: SerializeField][field: Min(0.1f)] public float Delay { get; private set; }
         [field: SerializeField][field: Min(1)] public int SpawnLimit { get; private set; }
+        [field: SerializeField][field: Min(1)] public int GoldEnemyMinSpawnDelay { get; private set; }
+        [field: SerializeField][field: Min(1)] public int GoldEnemyMaxSpawnDelay { get; private set; }
     }
 }

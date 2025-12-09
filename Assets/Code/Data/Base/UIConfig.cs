@@ -8,11 +8,6 @@ namespace Assets.Code.Data.Base
     [CreateAssetMenu(menuName = "Game/UIConfig")]
     public class UIConfig : ScriptableObject
     {
-        [Header("LevelUp Window")]
-        public Canvas LevelUpCanvas;
-        public LevelUpButton LevelUpButton;
-
-        [Header("Other")]
         public DeathWindow DeathWindow;
         public UiCanvas UiCanvas;
         public BaseWindow FadeWindow;
@@ -25,5 +20,7 @@ namespace Assets.Code.Data.Base
         public ShopWindow ShopWindow;
         public StartAbilityOption StartAbilityOption;
         public Canvas JoystickCanvas;
+        public LevelUpButton LevelUpButton;
+        public LevelUpWindow LevelUpWindow;
     }
 }

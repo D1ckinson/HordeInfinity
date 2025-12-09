@@ -1,5 +1,5 @@
 {
-    "PlayerDataJson": "{\"Wallet\":{\"Value\":115},\"BattleMetrics\":{\"DamageDealt\":{\"SwordStrike\":60540,\"GhostSwords\":6200,\"HolyGround\":6635,\"MidasHand\":0,\"Bombard\":0,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":4140,\"Shuriken\":8240,\"Fireball\":0,\"WindFlow\":0},\"KillCount\":{\"SwordStrike\":380,\"GhostSwords\":31,\"HolyGround\":42,\"MidasHand\":0,\"Bombard\":0,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":39,\"Shuriken\":56,\"Fireball\":0,\"WindFlow\":0}},\"StartAbility\":0,\"AbilityUnlockLevel\":{\"SwordStrike\":5,\"GhostSwords\":5,\"HolyGround\":2,\"MidasHand\":0,\"Bombard\":1,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":1,\"Shuriken\":1,\"Fireball\":0,\"WindFlow\":0},\"UnlockDamage\":{\"SwordStrike\":0,\"GhostSwords\":900000,\"HolyGround\":5000000,\"Bombard\":1300000,\"BlackHole\":1500000,\"StoneSpikes\":1200000,\"IceStaff\":1200000,\"Shuriken\":1200000,\"Fireball\":1200000},\"ScoreRecord\":303.21936,\"IsAdOn\":true}",
+    "PlayerDataJson": "{\"Wallet\":{\"Value\":141},\"BattleMetrics\":{\"DamageDealt\":{\"SwordStrike\":65694,\"GhostSwords\":9141,\"HolyGround\":9716,\"MidasHand\":0,\"Bombard\":321,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":4797,\"Shuriken\":8753,\"Fireball\":0,\"WindFlow\":0},\"KillCount\":{\"SwordStrike\":421,\"GhostSwords\":42,\"HolyGround\":68,\"MidasHand\":0,\"Bombard\":1,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":46,\"Shuriken\":58,\"Fireball\":0,\"WindFlow\":0}},\"StartAbility\":0,\"AbilityUnlockLevel\":{\"SwordStrike\":5,\"GhostSwords\":5,\"HolyGround\":2,\"MidasHand\":0,\"Bombard\":1,\"BlackHole\":0,\"StoneSpikes\":0,\"IceStaff\":1,\"Shuriken\":1,\"Fireball\":0,\"WindFlow\":0},\"UnlockDamage\":{\"SwordStrike\":0,\"GhostSwords\":900000,\"HolyGround\":5000000,\"Bombard\":1300000,\"BlackHole\":1500000,\"StoneSpikes\":1200000,\"IceStaff\":1200000,\"Shuriken\":1200000,\"Fireball\":1200000},\"ScoreRecord\":303.21936,\"IsAdOn\":true}",
     "intExample": 5,
     "strExample": "Hello!",
     "boolExample": [
@@ -8,5 +8,5 @@
         false,
         false
     ],
-    "idSave": 4
+    "idSave": 5
 }

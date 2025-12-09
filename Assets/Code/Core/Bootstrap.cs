@@ -46,7 +46,6 @@ namespace Assets.Code.Core
                 hero.transform, _gameConfig.SocialConfig);
 
             AbilityConfig[] abilityConfigs = _gameConfig.AbilityConfigs;
-            LevelUpWindow levelUpWindow = new(_uIConfig.LevelUpCanvas, _uIConfig.LevelUpButton);
 
             AbilityFactory abilityFactory = new(abilityConfigs, hero.transform, hero.Center, playerData.AbilityUnlockLevel,
                 playerData.BattleMetrics, lootSpawner, hero.Animator, timeService);
@@ -59,11 +58,11 @@ namespace Assets.Code.Core
             Upgrader upgrader = new(hero.AbilityContainer, abilityFactory, hero.BuffContainer, buffFactory);
             IUpgradeGenerator upgradeGenerator = new PseudoRandomUpgradeGenerator(abilityGenerator, buffGenerator);
 
-            UpgradeTrigger upgradeTrigger = new(heroLevel, levelUpWindow,
-                timeService, lootSpawner, hero.transform, upgrader, upgradeGenerator);
-
             UiFactory uiFactory = new(_uIConfig, abilityConfigs, heroLevel, playerData, hero.LootCollector, walletService);
             AdRewarder adRewarder = new(hero);
+
+            LevelUpHandler levelUpHandler = new(heroLevel, uiFactory.Create<LevelUpWindow>(false), timeService, lootSpawner,
+                hero.transform, upgrader, upgradeGenerator, _uIConfig.LevelUpButton);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
             EnemySpawner enemySpawner = new(enemyFactory, hero.transform, _gameConfig.SpawnTypeByTimes,
@@ -74,7 +73,7 @@ namespace Assets.Code.Core
             stateMachine
                 .AddState(new MenuState(stateMachine, uiFactory, _gameConfig.MenuMusic.Instantiate(hero.transform)))
                 .AddState(new GameState(stateMachine, hero, enemySpawner, abilityFactory, uiFactory,
-                playerData, inputService, timeService, upgradeTrigger, _gameConfig.BackgroundMusic, bookSpawner, adRewarder));
+                playerData, inputService, timeService, levelUpHandler, _gameConfig.BackgroundMusic, bookSpawner, adRewarder));
 
             stateMachine.SetState<MenuState>();
         }

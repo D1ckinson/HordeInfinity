@@ -29,7 +29,7 @@ namespace Assets.Code.StateMachineLogic.States
         private readonly PlayerData _playerData;
         private readonly IInputService _inputService;
         private readonly ITimeService _timeService;
-        private readonly UpgradeTrigger _upgradeTrigger;
+        private readonly LevelUpHandler _levelUpHandler;
         private readonly AudioSource _backgroundMusic;
         private readonly float _musicVolume;
         private readonly SpellBookSpawner _bookSpawner;
@@ -45,7 +45,7 @@ namespace Assets.Code.StateMachineLogic.States
             PlayerData playerData,
             IInputService inputService,
             ITimeService timeService,
-            UpgradeTrigger upgradeTrigger,
+            LevelUpHandler levelUpHandler,
             AudioSource backgroundMusic,
             SpellBookSpawner bookSpawner,
             AdRewarder adRewarder) : base(stateMachine)
@@ -57,7 +57,7 @@ namespace Assets.Code.StateMachineLogic.States
             _playerData = playerData.ThrowIfNull();
             _inputService = inputService.ThrowIfNull();
             _timeService = timeService.ThrowIfNull();
-            _upgradeTrigger = upgradeTrigger.ThrowIfNull();
+            _levelUpHandler = levelUpHandler.ThrowIfNull();
             _bookSpawner = bookSpawner.ThrowIfNull();
             _backgroundMusic = backgroundMusic.ThrowIfNull().Instantiate(_hero.transform);
             _musicVolume = _backgroundMusic.volume;
@@ -120,7 +120,7 @@ namespace Assets.Code.StateMachineLogic.States
             _hero.Rotator.Run();
             _enemySpawner.Run();
             _bookSpawner.Run();
-            _upgradeTrigger.Run();
+            _levelUpHandler.Run();
 
             _adEnabler.ResetDelay();
         }
@@ -151,7 +151,7 @@ namespace Assets.Code.StateMachineLogic.States
             _hero.Rotator.Stop();
             _hero.BuffView.Clear();
             _hero.SetDefaultPosition();
-            _upgradeTrigger.Stop();
+            _levelUpHandler.Stop();
         }
 
         private void DisableGameUI()
@@ -196,7 +196,7 @@ namespace Assets.Code.StateMachineLogic.States
 
         private void Continue()
         {
-            if (_upgradeTrigger.IsOffering == false)
+            if (_levelUpHandler.IsOffering == false)
             {
                 _timeService.Continue();
             }

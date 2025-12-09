@@ -35,6 +35,8 @@ namespace Assets.Code.Data.Base
         public static string Tip { get; private set; }
         public static string Leaders { get; private set; }
         public static string ChoseAbility { get; private set; }
+        public static string Reroll { get; internal set; }
+        public static string TakeAll { get; internal set; }
 
         public static IReadOnlyDictionary<AbilityType, string> AbilityName => _abilityName;
         public static IReadOnlyDictionary<BuffType, string> BuffName => _buffName;
@@ -80,6 +82,8 @@ namespace Assets.Code.Data.Base
             Leaders = "Лидеры";
             ChoseAbility = "Выберите способность";
             Tip = "Нанесите достаточно урона, чтобы разблокировать стартовую способность";
+            Reroll = "Обновить";
+            TakeAll = "Взять все";
 
             _abilityName = new()
             {
@@ -162,6 +166,8 @@ namespace Assets.Code.Data.Base
             Leaders = "Leaders";
             ChoseAbility = "Choose ability";
             Tip = "Deal enough damage to unlock the starting ability";
+            Reroll = "Reroll";
+            TakeAll = "Take All";
 
             _abilityName = new()
             {
@@ -245,6 +251,8 @@ namespace Assets.Code.Data.Base
             Leaders = "Liderler";
             ChoseAbility = "Yeteneği seçin";
             Tip = "Başlangıç yeteneğini açmak için yeterli hasar verin";
+            Reroll = "Yeniden Seç";
+            TakeAll = "Hepsini Al";
 
             _buffName = new()
             {

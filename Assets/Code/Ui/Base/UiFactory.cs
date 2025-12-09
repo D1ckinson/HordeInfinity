@@ -2,6 +2,7 @@
 using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
+using Assets.Code.Ui.LevelUp;
 using Assets.Code.Ui.Windows;
 using System;
 using System.Collections.Generic;
@@ -46,7 +47,8 @@ namespace Assets.Code.Ui.Base
                 [typeof(LeaderboardWindow)] = CreateLeaderboardWindow,
                 [typeof(PauseWindow)] = CreatePauseWindow,
                 [typeof(GameWindow)] = CreateGameWindow,
-                [typeof(ShopWindow)] = CreateShopWindow
+                [typeof(ShopWindow)] = CreateShopWindow,
+                [typeof(LevelUpWindow)] = CreateLevelUpWindow
             };
         }
 
@@ -136,6 +138,11 @@ namespace Assets.Code.Ui.Base
         private BaseWindow CreateGameWindow()
         {
             return _uIConfig.GameWindow.Instantiate(_canvas.Container, false).Initialize(_lootCollector, _heroLevel);
+        }
+
+        private BaseWindow CreateLevelUpWindow()
+        {
+            return _uIConfig.LevelUpWindow.Instantiate(_canvas.Container, false);
         }
     }
 }

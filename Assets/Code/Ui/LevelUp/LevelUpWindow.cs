@@ -1,73 +1,26 @@
 ﻿using Assets.Code.Data.Base;
-using Assets.Code.LevelUpSystem;
-using Assets.Code.Tools.Base;
-using System;
-using System.Collections.Generic;
+using Assets.Code.Ui.Windows;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Assets.Code.Ui.LevelUp
 {
-    public class LevelUpWindow
+    public class LevelUpWindow : BaseWindow
     {
-        private readonly LevelUpButton[] _buttons;
-        private readonly Canvas _canvas;
+        [SerializeField] private TMP_Text _tipText;
+        [SerializeField] private TMP_Text _rerollButtonText;
+        [SerializeField] private TMP_Text _claimAllButtonText;
 
-        public LevelUpWindow(Canvas canvas, LevelUpButton buttonPrefab)
+        [field: SerializeField] public Transform Content { get; private set; }
+        [field: SerializeField] public Button RerollButton { get; private set; }
+        [field: SerializeField] public Button ClaimAllButton { get; private set; }
+
+        private void Awake()
         {
-            _canvas = canvas.ThrowIfNull().Instantiate();
-            Transform layoutGroup = _canvas.GetComponentInChildrenOrThrow<LayoutGroup>().transform;
-
-            _buttons = new LevelUpButton[]
-            {
-                buttonPrefab.Instantiate(layoutGroup,false),
-                buttonPrefab.Instantiate(layoutGroup,false),
-                buttonPrefab.Instantiate(layoutGroup,false)
-            };
-
-            _buttons.ForEach(button => button.LevelText.SetText(UIText.LevelCut));
-            _buttons.ForEach(button => button.SetActive(false));
-            _canvas.SetActive(false);
-        }
-
-        public event Action<Enum> UpgradeChosen;
-
-        public bool IsOn => _canvas.IsActive();
-
-        public void Show(List<UpgradeOption> upgradeOptions, int level = 1)
-        {
-            upgradeOptions.ThrowIfNullOrEmpty();
-
-            for (int i = Constants.Zero; i < upgradeOptions.Count; i++)
-            {
-                LevelUpButton button = _buttons[i];
-                UpgradeOption upgradeOption = upgradeOptions[i];
-                button.SetDescription(upgradeOption.Name, upgradeOption.Icon, upgradeOption.Stats);
-
-                button.LevelNumber.SetText(upgradeOption.NextLevel);
-
-                button.Subscribe(() => Callback(upgradeOption.Type));
-                button.SetActive(true);
-            }
-
-            _canvas.SetActive(true);
-        }
-
-        public void Hide()
-        {
-            foreach (LevelUpButton button in _buttons)
-            {
-                button.UnsubscribeAll();
-                button.SetActive(false);
-            }
-
-            _canvas.SetActive(false);
-        }
-
-        private void Callback(Enum abilityType)
-        {
-            Hide();
-            UpgradeChosen?.Invoke(abilityType);
+            _tipText.SetText(UIText.ChoseAbility);
+            _rerollButtonText.SetText(UIText.Reroll);
+            _claimAllButtonText.SetText(UIText.TakeAll);
         }
     }
 }

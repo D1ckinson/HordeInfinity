@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640a531ceaf5deb4b8cb897bbb3b5217, type: 3}
   m_Name: UI Config
   m_EditorClassIdentifier: 
-  LevelUpCanvas: {fileID: 733074229439658083, guid: 904fec740c3087c4bba989286fa7b4be, type: 3}
-  LevelUpButton: {fileID: 3213702649923148649, guid: c70596d2e4b3b3940b304ab407b7be34, type: 3}
   DeathWindow: {fileID: 50925357932641809, guid: a80fc7b7ac5633d419a2d3b03ef20658, type: 3}
   UiCanvas: {fileID: 5412977917443885292, guid: 6eb302bf21148a84e85472d8b4974671, type: 3}
   FadeWindow: {fileID: 4848070085250355947, guid: 539177ec45e95cf4bb81b33e20c85e02, type: 3}
@@ -26,4 +24,5 @@ MonoBehaviour:
   ShopWindow: {fileID: 1512223142725689881, guid: 06e43cfd04a754a4a90881dae721225a, type: 3}
   StartAbilityOption: {fileID: 7419768218871908090, guid: 085ab357a4c2d0b49b852598d3494088, type: 3}
   JoystickCanvas: {fileID: 3227278838595663803, guid: 1ee917e5887e27c48ab68a837a9525e8, type: 3}
-  AdBonusButton: {fileID: 2767089696842643003, guid: 9b66b143c7ab0354fa113a5d4c918133, type: 3}
+  LevelUpButton: {fileID: 3213702649923148649, guid: c70596d2e4b3b3940b304ab407b7be34, type: 3}
+  LevelUpWindow: {fileID: 5390772169914044484, guid: 2dfe9bcf824b6e54abb34e646f2c4ef4, type: 3}

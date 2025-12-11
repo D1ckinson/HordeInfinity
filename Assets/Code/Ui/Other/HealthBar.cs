@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Assets.Code.Ui.Other
 {
-    internal class HealthBar : MonoBehaviour
+    public class HealthBar : MonoBehaviour
     {
         [SerializeField] private Image _healthBar;
         [SerializeField] private Image _healthBarFilling;

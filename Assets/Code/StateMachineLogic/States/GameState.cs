@@ -103,7 +103,10 @@ namespace Assets.Code.StateMachineLogic.States
             _bookSpawner.Stop();
 
             YG2.saves.Save(_playerData);
+        }
 
+        private void ShowAd()
+        {
             if (_playerData.IsAdOn)
             {
                 YG2.InterstitialAdvShow();
@@ -123,6 +126,7 @@ namespace Assets.Code.StateMachineLogic.States
             _levelUpHandler.Run();
 
             _adEnabler.ResetDelay();
+            _adEnabler.Run();
         }
 
         private void EnableGameUI()
@@ -179,12 +183,15 @@ namespace Assets.Code.StateMachineLogic.States
 
             CoroutineService.StopAllCoroutines(this);
             CoroutineService.StartCoroutine(TurnOffMusic(), this);
+            ShowAd();
 
             _uiFactory.Create<FadeWindow>().Show(SetState<MenuState>);
         }
 
         private void Pause()
         {
+            ShowAd();
+
             if (_uiFactory.IsActive<DeathWindow>())
             {
                 return;
@@ -216,6 +223,8 @@ namespace Assets.Code.StateMachineLogic.States
             DeathWindow deathWindow = _uiFactory.Create<DeathWindow>();
             deathWindow.CoinsQuantity.SetText(_hero.LootCollector.CollectedGold.ToString(StringFormat.WholeNumber));
             deathWindow.MinutesQuantity.SetText(TimerService.GetElapsedTime(this).ToMinutesString());
+
+            _adEnabler.Stop();
         }
 
         private void ShowAdd()
@@ -236,6 +245,7 @@ namespace Assets.Code.StateMachineLogic.States
             TimerService.ResumeTimer(this);
 
             _uiFactory.Create<DeathWindow>(false).ContinueForAddButton.interactable = false;
+            _adEnabler.Run();
         }
 
         private IEnumerator TurnOnMusic()

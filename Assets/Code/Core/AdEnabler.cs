@@ -19,17 +19,25 @@ namespace Assets.Code.Core
         {
             _hero = hero.ThrowIfNull();
             _adBonusButton = adBonusButton.ThrowIfNull();
-
-            _hero.Health.ValueChanged += HandleHealthValue;
-            _hero.Health.Died += DisableButton;
-
-            UpdateService.RegisterUpdate(DecreaseDelay);
         }
 
         ~AdEnabler()
         {
+            Stop();
+        }
+
+        public void Run()
+        {
+            _hero.Health.ValueChanged += HandleHealthValue;
+            _hero.Health.Died += DisableButton;
+            UpdateService.RegisterUpdate(DecreaseDelay);
+        }
+
+        public void Stop()
+        {
             _hero.Health.ValueChanged -= HandleHealthValue;
             _hero.Health.Died -= DisableButton;
+            DisableButton(null);
             UpdateService.UnregisterUpdate(DecreaseDelay);
         }
 

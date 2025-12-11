@@ -5,6 +5,7 @@ using Assets.Code.Data.SettingsStructures;
 using Assets.Code.LootSystem;
 using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
+using Cinemachine;
 using System;
 using UnityEngine;
 
@@ -40,6 +41,10 @@ namespace Assets.Code.Data.Base
         [field: Header("Music")]
         [field: SerializeField] public AudioSource BackgroundMusic { get; private set; }
         [field: SerializeField] public AudioSource MenuMusic { get; private set; }
+
+        [field: Header("Camera Settings")]
+        [field: SerializeField] public CameraOffsetSettings CameraOffsetSettings { get; private set; }
+        [field: SerializeField] public CinemachineVirtualCamera CameraPrefab { get; private set; }
 
         [Header("Level Formula Settings")]
         [SerializeField][Min(1)] private int _fixedExperience = 100;

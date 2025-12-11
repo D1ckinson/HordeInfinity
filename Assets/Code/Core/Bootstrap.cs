@@ -14,6 +14,7 @@ using Assets.Code.StateMachineLogic.States;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.Base;
 using Assets.Code.Ui.LevelUp;
+using Cinemachine;
 using UnityEngine;
 using YG;
 
@@ -39,7 +40,7 @@ namespace Assets.Code.Core
                 .GetComponentOrThrow<HeroComponents>()
                 .Initialize(inputService, _gameConfig.HeroConfig, heroLevel, walletService);
 
-            Camera.main.GetComponentOrThrow<Follower>().Follow(hero.transform);
+            PresetCamera(hero);
 
             LootSpawner lootSpawner = new(_gameConfig.Loots, _gameConfig.LootSpawnSettings);
             EnemyFactory enemyFactory = new(_gameConfig.EnemiesConfigs, lootSpawner,
@@ -76,6 +77,15 @@ namespace Assets.Code.Core
                 playerData, inputService, timeService, levelUpHandler, _gameConfig.BackgroundMusic, bookSpawner, adRewarder));
 
             stateMachine.SetState<MenuState>();
+        }
+
+        private void PresetCamera(HeroComponents hero)
+        {
+            CinemachineVirtualCamera camera = _gameConfig.CameraPrefab.Instantiate();
+            camera.Follow = hero.transform;
+            camera.LookAt = hero.transform;
+
+            new ScreenOrientationHandler(camera, _gameConfig.CameraOffsetSettings);
         }
     }
 }

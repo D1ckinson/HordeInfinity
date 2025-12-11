@@ -20,5 +20,10 @@ namespace Assets.Code.Ui.Windows
             ContinueButton.Unsubscribe(Disable);
             ExitButton.Unsubscribe(Disable);
         }
+
+        protected override void Disable()
+        {
+            this.SetActive(false);
+        }
     }
 }

@@ -403,7 +403,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 10
   m_MinHeight: -1
-  m_PreferredWidth: 100
+  m_PreferredWidth: 10
   m_PreferredHeight: -1
   m_FlexibleWidth: 100
   m_FlexibleHeight: -1
@@ -419,7 +419,6 @@ GameObject:
   - component: {fileID: 2806259837616400656}
   - component: {fileID: 8819797335280285556}
   - component: {fileID: 5781298644287239618}
-  - component: {fileID: 6766972616423122170}
   m_Layer: 5
   m_Name: Level Number
   m_TagString: Untagged
@@ -509,7 +508,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -543,26 +542,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6766972616423122170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2504865239148585761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreLayout: 0
-  m_MinWidth: 39.82753
-  m_MinHeight: -1
-  m_PreferredWidth: 39.827526
-  m_PreferredHeight: -1
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
 --- !u!1 &3266452898965898393
 GameObject:
   m_ObjectHideFlags: 0
@@ -801,7 +780,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 10
   m_MinHeight: -1
-  m_PreferredWidth: 100
+  m_PreferredWidth: 10
   m_PreferredHeight: -1
   m_FlexibleWidth: 100
   m_FlexibleHeight: -1
@@ -1576,7 +1555,6 @@ GameObject:
   - component: {fileID: 6276641565411729580}
   - component: {fileID: 8811605556231588016}
   - component: {fileID: 5188110943791874873}
-  - component: {fileID: 3000157320221917802}
   m_Layer: 5
   m_Name: Level Text
   m_TagString: Untagged
@@ -1666,7 +1644,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 4
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -1674,7 +1652,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -1700,26 +1678,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &3000157320221917802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7410254842790390354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreLayout: 0
-  m_MinWidth: 56.65
-  m_MinHeight: -1
-  m_PreferredWidth: 56.65
-  m_PreferredHeight: -1
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
 --- !u!1 &7914059834122724576
 GameObject:
   m_ObjectHideFlags: 0

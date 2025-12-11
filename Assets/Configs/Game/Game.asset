@@ -93,6 +93,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5a2c177ba21d0e499a0782b4e217ede, type: 2}
   <BackgroundMusic>k__BackingField: {fileID: 3938373483914223881, guid: 155aac6fcb4fcaf48a2d000bdbbc50d9, type: 3}
   <MenuMusic>k__BackingField: {fileID: 4333468301660195507, guid: 29ca130072e109246a0570d85be56e6f, type: 3}
+  <CameraOffsetSettings>k__BackingField:
+    Horizontal: {x: 0, y: 16, z: -9}
+    Vertical: {x: 0, y: 30, z: -16}
+    TransitionDuration: 0.5
+  <CameraPrefab>k__BackingField: {fileID: 1222014557108269407, guid: 85d261a773aba7f4091af984f68bdfda, type: 3}
   _fixedExperience: 85
   _experienceCoefficient: 46
   _degree: 1.3

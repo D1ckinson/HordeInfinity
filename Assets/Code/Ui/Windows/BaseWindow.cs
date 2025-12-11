@@ -19,7 +19,7 @@ namespace Assets.Code.Ui.Windows
             OnEnableMethod();
         }
 
-        protected void Disable()
+        protected virtual void Disable()
         {
             if (_canvasGroup.IsNotNull())
             {

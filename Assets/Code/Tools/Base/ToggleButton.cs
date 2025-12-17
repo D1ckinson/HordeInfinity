@@ -28,12 +28,6 @@ namespace Assets.Code.Tools.Base
             }
         }
 
-        public void SetState(bool isOn)
-        {
-            IsOn = isOn;
-            _icon.sprite = IsOn ? _turnOnSprite : _turnOffSprite;
-        }
-
         private void OnClick()
         {
             IsOn = !IsOn;

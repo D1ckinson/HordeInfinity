@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.BuffSystem.Base;
-using Assets.Scripts.Data.Base;
-using Assets.Scripts.Tools.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scripts.LevelUpSystem

@@ -1,9 +1,9 @@
+using System;
+using System.Collections.Generic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Data.Value;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.HeroLogic

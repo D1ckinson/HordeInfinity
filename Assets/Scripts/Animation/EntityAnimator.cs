@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Tools.Base;
-using Assets.Scripts.Tools.Exceptions;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Tools.Exceptions;
 using UnityEngine;
 
 namespace Assets.Scripts.Animation

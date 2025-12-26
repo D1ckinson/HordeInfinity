@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Core;
+﻿using System;
+using Assets.Scripts.Core;
 using Assets.Scripts.InputActions;
 using Assets.Scripts.Tools.Base;
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -60,7 +60,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             DirectionChanged?.Invoke(new Vector3(direction.x, Constants.Zero, direction.y));
         }
 
-        private void OnMoveCanceled(InputAction.CallbackContext context)
+        private void OnMoveCanceled(InputAction.CallbackContext _)
         {
             _previousDirection = Vector2.zero;
             DirectionChanged?.Invoke(_previousDirection);
@@ -86,7 +86,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             }
         }
 
-        private void OnPausePerformed(InputAction.CallbackContext context)
+        private void OnPausePerformed(InputAction.CallbackContext _)
         {
             BackPressed?.Invoke();
         }

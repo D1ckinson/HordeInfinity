@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.Core;
-using System;
+﻿using System;
+using Assets.Scripts.Core;
 using UnityEngine;
 
 namespace Assets.Scripts.Tools.Base

@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.SpellBooks.Base;
-using Assets.Scripts.Tools.Base;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.AbilitySystem.Base
 {

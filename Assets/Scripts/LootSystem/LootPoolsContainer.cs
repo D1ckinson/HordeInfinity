@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Base;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.LootSystem
 {

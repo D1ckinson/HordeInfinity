@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.StateMachineLogic.Base
 {

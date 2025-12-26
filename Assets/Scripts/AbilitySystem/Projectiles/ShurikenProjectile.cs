@@ -1,10 +1,10 @@
-﻿using Assets.Scripts.AbilitySystem.Interfaces;
+﻿using System;
+using System.Linq;
+using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
-using System;
-using System.Linq;
 using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles

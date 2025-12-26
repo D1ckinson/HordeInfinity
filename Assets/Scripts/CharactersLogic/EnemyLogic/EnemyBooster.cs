@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using System;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Tools.Base;
-using System;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.EnemyLogic

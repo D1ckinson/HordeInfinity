@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System.Collections;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Core;
@@ -11,7 +12,6 @@ using Assets.Scripts.StateMachineLogic.Base;
 using Assets.Scripts.Tools.Base;
 using Assets.Scripts.Ui.Base;
 using Assets.Scripts.Ui.Windows;
-using System.Collections;
 using UnityEngine;
 using YG;
 

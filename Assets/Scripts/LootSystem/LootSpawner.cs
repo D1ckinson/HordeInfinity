@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Base;
+﻿using System.Collections.Generic;
+using Assets.Scripts.Tools.Base;
 using DG.Tweening;
-using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

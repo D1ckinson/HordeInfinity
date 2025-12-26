@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.LootSystem;
-using System;
+﻿using System;
+using Assets.Scripts.LootSystem;
 using UnityEngine;
 
 namespace Assets.Scripts.Data.Base

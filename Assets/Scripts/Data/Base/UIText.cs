@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System.Collections.Generic;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.BuffSystem.Base;
-using System.Collections.Generic;
 using YG;
 
 namespace Assets.Scripts.Data.Base

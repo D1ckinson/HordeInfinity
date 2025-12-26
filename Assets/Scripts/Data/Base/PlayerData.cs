@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using Assets.Scripts.AbilitySystem.Base;
 
 namespace Assets.Scripts.Data.Base
 {

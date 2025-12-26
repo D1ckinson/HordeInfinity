@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
-using Assets.Scripts.Data.Base;
-using Assets.Scripts.Tools.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using Random = UnityEngine.Random;
 
 namespace Assets.Scripts.LevelUpSystem
@@ -16,8 +16,7 @@ namespace Assets.Scripts.LevelUpSystem
 
         private List<AbilityType> _availableAbilities;
 
-        public AbilityUpgradeGenerator(
-            AbilityContainer container,
+        public AbilityUpgradeGenerator(AbilityContainer container,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             AbilityConfig[] configs)
         {

@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
-using System;
 using UnityEngine;
 
 namespace Assets.Scripts.SpellBooks.Base

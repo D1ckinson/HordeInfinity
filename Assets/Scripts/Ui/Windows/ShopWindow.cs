@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System;
+using System.Collections.Generic;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
-using System;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

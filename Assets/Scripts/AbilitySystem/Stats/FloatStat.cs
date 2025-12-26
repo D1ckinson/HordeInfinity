@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.AbilitySystem.StatTypes;
-using System;
+﻿using System;
+using Assets.Scripts.AbilitySystem.StatTypes;
 using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Stats

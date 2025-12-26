@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.Core;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using Assets.Scripts.Ui.LevelUp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using YG;
 

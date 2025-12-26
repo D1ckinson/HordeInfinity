@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Base;
+﻿using System;
+using Assets.Scripts.Tools.Base;
 using DG.Tweening;
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.CharactersLogic.Movement.Configs;
+﻿using System;
+using Assets.Scripts.CharactersLogic.Movement.Configs;
 using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using Assets.Scripts.Tools.Base;
-using System;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources

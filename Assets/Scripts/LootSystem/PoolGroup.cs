@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.Tools.Base;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

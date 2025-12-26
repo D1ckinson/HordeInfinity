@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Data.SettingsStructures;
-using Assets.Scripts.Tools.Base;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.SpellBooks.Base

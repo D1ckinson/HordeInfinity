@@ -1,6 +1,6 @@
+using System;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
-using System;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic

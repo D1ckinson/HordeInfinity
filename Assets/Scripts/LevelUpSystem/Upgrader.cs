@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.Tools.Base;
-using System;
 
 namespace Assets.Scripts.LevelUpSystem
 {

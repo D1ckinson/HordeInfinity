@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.CharactersLogic.Movement.Interfaces;
-using System;
+﻿using System;
+using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 
 namespace Assets.Scripts.InputActions
 {

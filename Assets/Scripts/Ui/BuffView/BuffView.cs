@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Base;
+﻿using System.Linq;
+using Assets.Scripts.Tools.Base;
 using AYellowpaper.SerializedCollections;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 

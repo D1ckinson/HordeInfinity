@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.Data.Base;
-using System;
+﻿using System;
+using Assets.Scripts.Data.Base;
 
 namespace Assets.Scripts.AbilitySystem.Interfaces
 {

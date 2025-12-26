@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.StateMachineLogic.Base;
+﻿using System.Collections;
+using Assets.Scripts.StateMachineLogic.Base;
 using Assets.Scripts.Tools.Base;
 using Assets.Scripts.Ui.Base;
 using Assets.Scripts.Ui.Windows;
-using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts.StateMachineLogic.States

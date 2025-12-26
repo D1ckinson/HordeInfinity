@@ -1,5 +1,5 @@
-using Assets.Scripts.Tools.Base;
 using System;
+using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {

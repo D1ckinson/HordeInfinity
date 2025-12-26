@@ -1,5 +1,5 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
-using System;
+﻿using System;
+using Assets.Scripts.AbilitySystem.Base;
 
 namespace Assets.Scripts.SpellBooks.Base
 {

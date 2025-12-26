@@ -1,4 +1,6 @@
-﻿using Assets.Scripts.CharactersLogic.EnemyLogic;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.CharactersLogic.Movement.Configs;
 using Assets.Scripts.CharactersLogic.Movement.DirectionSources;
 using Assets.Scripts.CharactersLogic.Movement.Interfaces;
@@ -6,8 +8,6 @@ using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Assets.Scripts.EnemySpawnLogic

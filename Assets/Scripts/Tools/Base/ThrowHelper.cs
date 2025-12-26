@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Tools.Exceptions;
-using System;
+﻿using System;
 using System.Collections;
+using Assets.Scripts.Tools.Exceptions;
 using UnityEngine;
 
 namespace Assets.Scripts.Tools.Base

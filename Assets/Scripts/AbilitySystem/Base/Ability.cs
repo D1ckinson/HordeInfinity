@@ -1,10 +1,10 @@
-﻿using Assets.Scripts.AbilitySystem.StatTypes;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.SpellBooks.Base;
 using Assets.Scripts.Tools.Base;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Assets.Scripts.AbilitySystem.Base
 {

@@ -1,13 +1,13 @@
-﻿using Assets.Code.LevelUpSystem;
-using Assets.Code.Tools.Base;
-using Assets.Scripts.Data.Base;
+﻿using Assets.Scripts.Data.Base;
+using Assets.Scripts.LevelUpSystem;
+using Assets.Scripts.Tools.Base;
 using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.LevelUp
+namespace Assets.Scripts.Ui.LevelUp
 {
     public class LevelUpButton : MonoBehaviour
     {

@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.Tools.Base;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.SpellBooks.Base
+namespace Assets.Scripts.SpellBooks.Base
 {
     [Serializable]
     public class MultiplyEffect : IEffect

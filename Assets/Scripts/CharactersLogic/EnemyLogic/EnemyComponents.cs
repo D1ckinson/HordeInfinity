@@ -1,10 +1,10 @@
-﻿using Assets.Code.LootSystem;
-using Assets.Code.Tools.Base;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Data.Value;
+using Assets.Scripts.LootSystem;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.EnemyLogic

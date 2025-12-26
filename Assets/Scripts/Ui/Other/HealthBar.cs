@@ -1,9 +1,9 @@
-using Assets.Code.Tools.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.Other
+namespace Assets.Scripts.Ui.Other
 {
     public class HealthBar : MonoBehaviour
     {

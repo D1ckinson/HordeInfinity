@@ -1,6 +1,6 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.StatTypes;
+﻿using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using AYellowpaper.SerializedCollections;
 using System;
 using System.Collections.Generic;

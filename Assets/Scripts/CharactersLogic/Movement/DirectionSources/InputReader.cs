@@ -1,6 +1,6 @@
-﻿using Assets.Code.InputActions;
-using Assets.Code.Tools.Base;
-using Assets.Scripts.Core;
+﻿using Assets.Scripts.Core;
+using Assets.Scripts.InputActions;
+using Assets.Scripts.Tools.Base;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;

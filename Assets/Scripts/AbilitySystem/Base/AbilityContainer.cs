@@ -1,5 +1,5 @@
-﻿using Assets.Code.SpellBooks.Base;
-using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.Tools.Base;
 using System.Collections.Generic;
 using System.Linq;
 

@@ -1,8 +1,8 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Code.Ui.Windows
+namespace Assets.Scripts.Ui.Windows
 {
     public class FPSWindow : BaseWindow
     {

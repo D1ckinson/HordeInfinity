@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public class Pool<T> where T : Component
     {

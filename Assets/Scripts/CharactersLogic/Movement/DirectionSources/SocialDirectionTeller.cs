@@ -1,6 +1,6 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.CharactersLogic.Movement.Configs;
+﻿using Assets.Scripts.CharactersLogic.Movement.Configs;
 using Assets.Scripts.CharactersLogic.Movement.Interfaces;
+using Assets.Scripts.Tools.Base;
 using System;
 using UnityEngine;
 

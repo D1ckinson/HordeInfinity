@@ -1,7 +1,7 @@
 ﻿using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using System;
 
-namespace Assets.Code.InputActions
+namespace Assets.Scripts.InputActions
 {
     public interface IInputService : ITellDirection
     {

@@ -1,10 +1,10 @@
-﻿using Assets.Code.Ui.Windows;
-using Assets.Scripts.Data.Base;
+﻿using Assets.Scripts.Data.Base;
+using Assets.Scripts.Ui.Windows;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.LevelUp
+namespace Assets.Scripts.Ui.LevelUp
 {
     public class LevelUpWindow : BaseWindow
     {

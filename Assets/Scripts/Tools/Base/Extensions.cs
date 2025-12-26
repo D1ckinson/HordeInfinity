@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public static class Extensions
     {

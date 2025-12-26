@@ -1,4 +1,4 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.BuffSystem.Base

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Code.LootSystem
+namespace Assets.Scripts.LootSystem
 {
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(SphereCollider))]

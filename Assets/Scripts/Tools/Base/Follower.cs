@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public class Follower : MonoBehaviour
     {

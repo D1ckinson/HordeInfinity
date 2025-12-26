@@ -1,15 +1,15 @@
-﻿using Assets.Code.LootSystem;
-using Assets.Code.Tools.Base;
-using Assets.Code.Ui.LevelUp;
-using Assets.Scripts.Core;
+﻿using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.LootSystem;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Ui.LevelUp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using YG;
 
-namespace Assets.Code.LevelUpSystem
+namespace Assets.Scripts.LevelUpSystem
 {
     public class LevelUpHandler
     {
@@ -158,7 +158,7 @@ namespace Assets.Code.LevelUpSystem
         private void UpgradeAll()
         {
             IEnumerable<LevelUpButton> activeButtons = _levelUpButtons.Where(button => button.IsActive());
-            
+
             foreach (LevelUpButton button in activeButtons)
             {
                 _upgrader.Upgrade(button.AbilityType);

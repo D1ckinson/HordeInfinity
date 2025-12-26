@@ -1,5 +1,5 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.Data.Base;
+﻿using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using Newtonsoft.Json;
 
 namespace YG

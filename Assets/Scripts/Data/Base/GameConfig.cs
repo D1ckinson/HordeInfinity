@@ -1,10 +1,10 @@
-using Assets.Code.LootSystem;
-using Assets.Code.SpellBooks.Base;
-using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.CharactersLogic.Movement.Configs;
 using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.LootSystem;
+using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.Tools.Base;
 using Cinemachine;
 using System;
 using UnityEngine;

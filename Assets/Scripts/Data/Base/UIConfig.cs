@@ -1,6 +1,6 @@
-﻿using Assets.Code.Ui.Base;
-using Assets.Code.Ui.LevelUp;
-using Assets.Code.Ui.Windows;
+﻿using Assets.Scripts.Ui.Base;
+using Assets.Scripts.Ui.LevelUp;
+using Assets.Scripts.Ui.Windows;
 using UnityEngine;
 
 namespace Assets.Scripts.Data.Base

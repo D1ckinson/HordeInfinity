@@ -1,8 +1,8 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Code.StateMachineLogic.Base
+namespace Assets.Scripts.StateMachineLogic.Base
 {
     public class StateMachine
     {

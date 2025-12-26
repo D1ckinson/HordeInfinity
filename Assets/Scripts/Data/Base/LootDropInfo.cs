@@ -1,4 +1,4 @@
-﻿using Assets.Code.LootSystem;
+﻿using Assets.Scripts.LootSystem;
 using System;
 using UnityEngine;
 

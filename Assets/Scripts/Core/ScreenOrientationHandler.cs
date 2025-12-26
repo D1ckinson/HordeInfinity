@@ -1,5 +1,5 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.Data.SettingsStructures;
+﻿using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.Tools.Base;
 using Cinemachine;
 using DG.Tweening;
 using UnityEngine;

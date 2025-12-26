@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public class ToggleButton : MonoBehaviour
     {

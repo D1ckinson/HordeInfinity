@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.Data.SettingsStructures;
+﻿using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.Tools.Base;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Code.SpellBooks.Base
+namespace Assets.Scripts.SpellBooks.Base
 {
     public class SpellBookSpawner
     {

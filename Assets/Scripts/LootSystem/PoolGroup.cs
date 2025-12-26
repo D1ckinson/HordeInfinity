@@ -1,9 +1,9 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Assets.Code.LootSystem
+namespace Assets.Scripts.LootSystem
 {
     public class PoolGroup<T> where T : Component
     {

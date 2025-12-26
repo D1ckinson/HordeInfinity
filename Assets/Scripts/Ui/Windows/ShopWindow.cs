@@ -1,6 +1,6 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using YG;
 
-namespace Assets.Code.Ui.Windows
+namespace Assets.Scripts.Ui.Windows
 {
     public class ShopWindow : BaseWindow
     {

@@ -1,21 +1,21 @@
-﻿using Assets.Code.EnemySpawnLogic;
-using Assets.Code.InputActions;
-using Assets.Code.LevelUpSystem;
-using Assets.Code.SpellBooks.Base;
-using Assets.Code.StateMachineLogic.Base;
-using Assets.Code.Tools.Base;
-using Assets.Code.Ui.Base;
-using Assets.Code.Ui.Windows;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.EnemySpawnLogic;
+using Assets.Scripts.InputActions;
+using Assets.Scripts.LevelUpSystem;
+using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.StateMachineLogic.Base;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Ui.Base;
+using Assets.Scripts.Ui.Windows;
 using System.Collections;
 using UnityEngine;
 using YG;
 
-namespace Assets.Code.StateMachineLogic.States
+namespace Assets.Scripts.StateMachineLogic.States
 {
     public class GameState : State
     {

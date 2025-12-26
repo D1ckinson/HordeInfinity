@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.Windows
+namespace Assets.Scripts.Ui.Windows
 {
     public class StartAbilityOption : MonoBehaviour
     {

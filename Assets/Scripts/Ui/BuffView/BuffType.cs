@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.Ui.BuffView
+﻿namespace Assets.Scripts.Ui.BuffView
 {
     public enum BuffType
     {

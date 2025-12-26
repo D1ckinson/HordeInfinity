@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public static class Constants
     {

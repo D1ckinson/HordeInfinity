@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace Assets.Code.LootSystem
+namespace Assets.Scripts.LootSystem
 {
     public class LootSpawner
     {

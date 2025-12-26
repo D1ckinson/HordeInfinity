@@ -1,12 +1,12 @@
-﻿using Assets.Code.SpellBooks.Base;
-using Assets.Code.Tools.Base;
-using Assets.Code.Ui.BuffView;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Data.Value;
+using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Ui.BuffView;
 using UnityEngine;
 
-namespace Assets.Code.SpellBooks.Books
+namespace Assets.Scripts.SpellBooks.Books
 {
     public class ProtectionBook : SpellBook
     {

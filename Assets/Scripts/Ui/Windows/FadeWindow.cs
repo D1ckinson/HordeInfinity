@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.Windows
+namespace Assets.Scripts.Ui.Windows
 {
     public class FadeWindow : BaseWindow
     {

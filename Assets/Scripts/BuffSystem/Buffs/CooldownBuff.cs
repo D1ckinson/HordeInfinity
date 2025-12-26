@@ -1,8 +1,8 @@
-﻿using Assets.Code.SpellBooks.Base;
-using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.StatTypes;
+﻿using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.SpellBooks.Base;
+using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.BuffSystem.Buffs
 {

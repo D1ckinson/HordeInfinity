@@ -1,4 +1,4 @@
-﻿using Assets.Code.Ui.Windows;
+﻿using Assets.Scripts.Ui.Windows;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;

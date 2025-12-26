@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Code.Ui.Base
+namespace Assets.Scripts.Ui.Base
 {
     public class UiCanvas : MonoBehaviour
     {

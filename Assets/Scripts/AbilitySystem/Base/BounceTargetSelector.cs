@@ -1,5 +1,5 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.Interfaces;
+﻿using Assets.Scripts.AbilitySystem.Interfaces;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Base

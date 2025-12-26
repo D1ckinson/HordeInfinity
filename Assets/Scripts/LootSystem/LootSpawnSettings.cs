@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Assets.Code.LootSystem
+namespace Assets.Scripts.LootSystem
 {
     [Serializable]
     public struct LootSpawnSettings

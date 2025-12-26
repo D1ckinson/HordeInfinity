@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using AYellowpaper.SerializedCollections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Code.Ui.BuffView
+namespace Assets.Scripts.Ui.BuffView
 {
     public class BuffView : MonoBehaviour
     {

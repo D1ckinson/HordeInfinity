@@ -1,12 +1,12 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.BuffSystem.Base;
+﻿using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.Tools.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Random = UnityEngine.Random;
 
-namespace Assets.Code.LevelUpSystem
+namespace Assets.Scripts.LevelUpSystem
 {
     public class BuffUpgradeGenerator
     {

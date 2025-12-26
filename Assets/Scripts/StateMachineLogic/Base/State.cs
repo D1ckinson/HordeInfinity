@@ -1,6 +1,6 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 
-namespace Assets.Code.StateMachineLogic.Base
+namespace Assets.Scripts.StateMachineLogic.Base
 {
     public abstract class State : IState
     {

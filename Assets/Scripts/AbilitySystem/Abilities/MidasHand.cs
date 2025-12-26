@@ -1,9 +1,9 @@
-﻿using Assets.Code.LootSystem;
-using Assets.Code.Tools.Base;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.LootSystem;
+using Assets.Scripts.Tools.Base;
 using System.Collections.Generic;
 using UnityEngine;
 

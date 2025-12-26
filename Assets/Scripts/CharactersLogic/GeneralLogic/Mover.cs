@@ -1,6 +1,6 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.CharactersLogic.Movement.Interfaces;
+﻿using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using Assets.Scripts.Data.Value;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic

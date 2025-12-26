@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Tools.Exceptions
+namespace Assets.Scripts.Tools.Exceptions
 {
     public class MissingAnimationException : Exception
     {

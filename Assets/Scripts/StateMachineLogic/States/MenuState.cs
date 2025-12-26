@@ -1,11 +1,11 @@
-﻿using Assets.Code.StateMachineLogic.Base;
-using Assets.Code.Tools.Base;
-using Assets.Code.Ui.Base;
-using Assets.Code.Ui.Windows;
+﻿using Assets.Scripts.StateMachineLogic.Base;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Ui.Base;
+using Assets.Scripts.Ui.Windows;
 using System.Collections;
 using UnityEngine;
 
-namespace Assets.Code.StateMachineLogic.States
+namespace Assets.Scripts.StateMachineLogic.States
 {
     public class MenuState : State
     {

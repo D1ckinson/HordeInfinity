@@ -1,8 +1,8 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.CharactersLogic.HeroLogic;
+﻿using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
-namespace Assets.Code.SpellBooks.Base
+namespace Assets.Scripts.SpellBooks.Base
 {
     public abstract class SpellBook : MonoBehaviour
     {

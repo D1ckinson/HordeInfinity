@@ -1,9 +1,9 @@
-﻿using Assets.Code.Tools.Exceptions;
+﻿using Assets.Scripts.Tools.Exceptions;
 using System;
 using System.Collections;
 using UnityEngine;
 
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     public static class ThrowHelper
     {

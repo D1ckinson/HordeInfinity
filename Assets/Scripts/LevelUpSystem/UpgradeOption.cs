@@ -1,9 +1,9 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Code.LevelUpSystem
+namespace Assets.Scripts.LevelUpSystem
 {
     public readonly struct UpgradeOption
     {

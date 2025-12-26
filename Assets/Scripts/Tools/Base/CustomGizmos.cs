@@ -1,5 +1,5 @@
 ﻿#if UNITY_EDITOR
-namespace Assets.Code.Tools.Base
+namespace Assets.Scripts.Tools.Base
 {
     using UnityEngine;
 

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Assets.Code.LevelUpSystem
+namespace Assets.Scripts.LevelUpSystem
 {
     public interface IUpgradeGenerator
     {

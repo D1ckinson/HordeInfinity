@@ -1,10 +1,10 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Scripts.CharactersLogic.EnemyLogic;
+﻿using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
-namespace Assets.Code.EnemySpawnLogic
+namespace Assets.Scripts.EnemySpawnLogic
 {
     public class EnemySpawner
     {
@@ -31,7 +31,7 @@ namespace Assets.Code.EnemySpawnLogic
             _gameAreaSettings = gameAreaSettings;
         }
 
-        ~EnemySpawner() 
+        ~EnemySpawner()
         {
             TimerService.StopAllTimersForOwner(this);
         }

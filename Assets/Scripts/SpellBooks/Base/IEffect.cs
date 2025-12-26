@@ -1,7 +1,7 @@
 ﻿using Assets.Scripts.AbilitySystem.Base;
 using System;
 
-namespace Assets.Code.SpellBooks.Base
+namespace Assets.Scripts.SpellBooks.Base
 {
     public interface IEffect
     {

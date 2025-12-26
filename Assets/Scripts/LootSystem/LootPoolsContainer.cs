@@ -1,8 +1,8 @@
-﻿using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Tools.Base;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.LootSystem
+namespace Assets.Scripts.LootSystem
 {
     public class LootPoolsContainer
     {

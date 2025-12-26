@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Tools.Exceptions
+namespace Assets.Scripts.Tools.Exceptions
 {
     internal class EmptyCollectionException : Exception { }
 }

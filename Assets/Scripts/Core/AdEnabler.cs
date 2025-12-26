@@ -1,7 +1,7 @@
-﻿using Assets.Code.Tools.Base;
-using Assets.Code.Ui.Windows;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.Tools.Base;
+using Assets.Scripts.Ui.Windows;
 
 namespace Assets.Scripts.Core
 {

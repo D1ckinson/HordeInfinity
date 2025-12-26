@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.StateMachineLogic.Base
+﻿namespace Assets.Scripts.StateMachineLogic.Base
 {
     public interface IState
     {

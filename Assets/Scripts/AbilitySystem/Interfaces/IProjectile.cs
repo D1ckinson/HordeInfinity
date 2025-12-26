@@ -1,7 +1,7 @@
 ﻿using Assets.Code.Data.Base;
 using System;
 
-namespace Assets.Code.AbilitySystem.Interfaces
+namespace Assets.Scripts.AbilitySystem.Interfaces
 {
     public interface IProjectile
     {

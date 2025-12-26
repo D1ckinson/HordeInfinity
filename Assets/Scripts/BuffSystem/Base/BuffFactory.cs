@@ -1,11 +1,11 @@
-﻿using Assets.Code.BuffSystem.Buffs;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.BuffSystem.Buffs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.BuffSystem.Base
+namespace Assets.Scripts.BuffSystem.Base
 {
     public class BuffFactory
     {

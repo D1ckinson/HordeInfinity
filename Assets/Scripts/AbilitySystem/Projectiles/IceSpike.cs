@@ -1,12 +1,12 @@
-﻿using Assets.Code.AbilitySystem.Interfaces;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.Data.Base;
+﻿using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Interfaces;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using System;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Projectiles
+namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class IceSpike : MonoBehaviour, IProjectile
     {

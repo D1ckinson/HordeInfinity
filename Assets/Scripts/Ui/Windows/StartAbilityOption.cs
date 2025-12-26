@@ -1,5 +1,5 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.Data.Base;
+﻿using Assets.Code.Data.Base;
+using Assets.Scripts.AbilitySystem.Base;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

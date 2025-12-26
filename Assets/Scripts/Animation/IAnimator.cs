@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Animation
+namespace Assets.Scripts.Animation
 {
     public interface IAnimator
     {

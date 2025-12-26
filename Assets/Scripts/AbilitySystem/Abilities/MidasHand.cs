@@ -1,13 +1,13 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.AbilitySystem.StatTypes;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.Data.Base;
+﻿using Assets.Code.Data.Base;
 using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Abilities
+namespace Assets.Scripts.AbilitySystem.Abilities
 {
     public class MidasHand : Ability
     {

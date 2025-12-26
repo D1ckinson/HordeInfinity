@@ -1,9 +1,9 @@
-﻿using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.EnemyLogic
+namespace Assets.Scripts.CharactersLogic.EnemyLogic
 {
     public class EnemyBooster : MonoBehaviour
     {

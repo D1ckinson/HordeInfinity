@@ -1,6 +1,4 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.EnemySpawnLogic;
@@ -11,6 +9,8 @@ using Assets.Code.StateMachineLogic.Base;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.Base;
 using Assets.Code.Ui.Windows;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using System.Collections;
 using UnityEngine;
 using YG;

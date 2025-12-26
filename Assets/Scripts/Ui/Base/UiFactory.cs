@@ -1,9 +1,9 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.LevelUp;
 using Assets.Code.Ui.Windows;
+using Assets.Scripts.AbilitySystem.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;

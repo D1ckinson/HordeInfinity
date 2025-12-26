@@ -1,11 +1,11 @@
-﻿using Assets.Code.CharactersLogic.EnemyLogic;
-using Assets.Code.CharactersLogic.Movement.Configs;
+﻿using Assets.Code.CharactersLogic.Movement.Configs;
 using Assets.Code.CharactersLogic.Movement.DirectionSources;
 using Assets.Code.CharactersLogic.Movement.Interfaces;
 using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

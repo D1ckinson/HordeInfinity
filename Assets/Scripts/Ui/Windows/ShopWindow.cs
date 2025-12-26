@@ -1,6 +1,6 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.Data.Base;
+﻿using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Base;
 using System;
 using System.Collections.Generic;
 using TMPro;

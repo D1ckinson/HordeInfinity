@@ -1,7 +1,7 @@
 using Assets.Code.Tools.Base;
 using System;
 
-namespace Assets.Code.CharactersLogic.GeneralLogic
+namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
     public class Invincibility
     {

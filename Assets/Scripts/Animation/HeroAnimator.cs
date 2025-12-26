@@ -1,10 +1,10 @@
-﻿using Assets.Code.AbilitySystem.Abilities;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.CharactersLogic.Movement.Interfaces;
+﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Abilities;
+using Assets.Scripts.Animation.Types;
 using UnityEngine;
 
-namespace Assets.Code.Animation
+namespace Assets.Scripts.Animation
 {
     public class HeroAnimator
     {
@@ -12,7 +12,7 @@ namespace Assets.Code.Animation
         private readonly ITellDirection _tellDirection;
         private readonly SwordStrike _swordStrike;
 
-        public HeroAnimator(Animator animator, Health health, ITellDirection tellDirection, SwordStrike swordStrike)
+        public HeroAnimator(Animator animator, ITellDirection tellDirection, SwordStrike swordStrike)
         {
             _animator = new EntityAnimator<HeroAnimation>(animator.ThrowIfNull());
 

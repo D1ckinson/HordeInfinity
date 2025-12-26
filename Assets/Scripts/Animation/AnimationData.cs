@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-namespace Assets.Code.Animation
+namespace Assets.Scripts.Animation
 {
     public readonly struct AnimationData
     {

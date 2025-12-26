@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.BuffSystem.Base
+namespace Assets.Scripts.BuffSystem.Base
 {
     public class BuffContainer
     {

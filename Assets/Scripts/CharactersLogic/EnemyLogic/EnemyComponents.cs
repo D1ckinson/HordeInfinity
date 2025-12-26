@@ -1,13 +1,13 @@
-﻿using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.CharactersLogic.Movement.Interfaces;
+﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
 using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.Data.Value;
 using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.EnemyLogic
+namespace Assets.Scripts.CharactersLogic.EnemyLogic
 {
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CollisionDamage))]

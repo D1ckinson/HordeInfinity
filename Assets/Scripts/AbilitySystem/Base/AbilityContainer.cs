@@ -3,7 +3,7 @@ using Assets.Code.Tools.Base;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.AbilitySystem.Base
+namespace Assets.Scripts.AbilitySystem.Base
 {
     public class AbilityContainer
     {

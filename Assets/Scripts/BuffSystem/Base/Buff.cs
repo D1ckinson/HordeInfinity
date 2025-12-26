@@ -1,7 +1,7 @@
 ﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Tools.Base;
 
-namespace Assets.Code.BuffSystem.Base
+namespace Assets.Scripts.BuffSystem.Base
 {
     public abstract class Buff
     {

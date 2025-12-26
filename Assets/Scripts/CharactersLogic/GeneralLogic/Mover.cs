@@ -3,7 +3,7 @@ using Assets.Code.Data.Value;
 using Assets.Code.Tools.Base;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.GeneralLogic
+namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
     public class Mover
     {

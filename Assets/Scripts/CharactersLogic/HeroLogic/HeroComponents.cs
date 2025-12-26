@@ -1,11 +1,11 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.BuffSystem.Base;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.CharactersLogic.Movement.Interfaces;
+﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
 using Assets.Code.Data.Base;
 using Assets.Code.Data.Value;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.BuffView;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using UnityEngine;
 
 namespace Assets.Code.CharactersLogic.HeroLogic

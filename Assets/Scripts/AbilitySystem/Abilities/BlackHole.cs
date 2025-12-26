@@ -1,13 +1,13 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.AbilitySystem.Projectiles;
-using Assets.Code.AbilitySystem.StatTypes;
-using Assets.Code.Core;
+﻿using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.AbilitySystem.Projectiles;
+using Assets.Scripts.AbilitySystem.StatTypes;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Abilities
+namespace Assets.Scripts.AbilitySystem.Abilities
 {
     public class BlackHole : Ability
     {

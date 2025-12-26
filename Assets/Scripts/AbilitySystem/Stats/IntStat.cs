@@ -1,8 +1,8 @@
-﻿using Assets.Code.AbilitySystem.StatTypes;
+﻿using Assets.Scripts.AbilitySystem.StatTypes;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Stats
+namespace Assets.Scripts.AbilitySystem.Stats
 {
     [Serializable]
     public struct IntStat

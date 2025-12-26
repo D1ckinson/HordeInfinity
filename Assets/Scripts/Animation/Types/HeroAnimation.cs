@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.Animation
+﻿namespace Assets.Scripts.Animation.Types
 {
     public enum HeroAnimation
     {

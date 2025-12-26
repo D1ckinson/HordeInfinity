@@ -1,13 +1,13 @@
-﻿using Assets.Code.AbilitySystem.StatTypes;
-using Assets.Code.Data.Base;
+﻿using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.StatTypes;
 using AYellowpaper.SerializedCollections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Base
+namespace Assets.Scripts.AbilitySystem.Base
 {
     [Serializable]
     public class AbilityStats

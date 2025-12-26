@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.Animation.Types
+﻿namespace Assets.Scripts.Animation.Types
 {
     public enum AdditionalAnimations
     {

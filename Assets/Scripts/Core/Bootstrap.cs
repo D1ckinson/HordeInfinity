@@ -1,6 +1,4 @@
-﻿using Assets.Code.AbilitySystem.Base;
-using Assets.Code.BuffSystem.Base;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.CharactersLogic.Movement.DirectionSources;
 using Assets.Code.Data.Base;
 using Assets.Code.Data.SettingsStructures;
@@ -14,6 +12,8 @@ using Assets.Code.StateMachineLogic.States;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.Base;
 using Assets.Code.Ui.LevelUp;
+using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.BuffSystem.Base;
 using Cinemachine;
 using UnityEngine;
 using YG;

@@ -1,8 +1,8 @@
-﻿using Assets.Code.BuffSystem.Base;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.Data.Value;
+using Assets.Scripts.BuffSystem.Base;
 
-namespace Assets.Code.BuffSystem.Buffs
+namespace Assets.Scripts.BuffSystem.Buffs
 {
     public class RegenerationBuff : Buff
     {

@@ -1,4 +1,4 @@
-﻿using Assets.Code.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using System.Collections.Generic;
 
 namespace Assets.Code.Data.Base

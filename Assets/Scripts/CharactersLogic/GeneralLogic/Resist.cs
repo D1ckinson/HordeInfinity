@@ -3,7 +3,7 @@ using Assets.Code.Tools.Base;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.CharactersLogic.GeneralLogic
+namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
     public class Resist
     {

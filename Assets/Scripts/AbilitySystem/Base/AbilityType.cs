@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.AbilitySystem.Base
+﻿namespace Assets.Scripts.AbilitySystem.Base
 {
     public enum AbilityType
     {

@@ -3,7 +3,7 @@ using Assets.Code.Tools.Base;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.GeneralLogic
+namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
     [RequireComponent(typeof(Animator))]
     public class Health : MonoBehaviour

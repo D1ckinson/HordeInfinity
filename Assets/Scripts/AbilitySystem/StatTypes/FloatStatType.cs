@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.AbilitySystem.StatTypes
+﻿namespace Assets.Scripts.AbilitySystem.StatTypes
 {
     public enum FloatStatType
     {

@@ -1,14 +1,14 @@
-﻿using Assets.Code.AbilitySystem.Abilities;
-using Assets.Code.Core;
+﻿using Assets.Code.Core;
 using Assets.Code.Data.Base;
 using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Abilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Base
+namespace Assets.Scripts.AbilitySystem.Base
 {
     public class AbilityFactory
     {

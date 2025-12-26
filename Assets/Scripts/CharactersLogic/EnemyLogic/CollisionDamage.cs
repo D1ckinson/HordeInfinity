@@ -1,8 +1,8 @@
-﻿using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.EnemyLogic
+namespace Assets.Scripts.CharactersLogic.EnemyLogic
 {
     [RequireComponent(typeof(Collider))]
     public class CollisionDamage : MonoBehaviour

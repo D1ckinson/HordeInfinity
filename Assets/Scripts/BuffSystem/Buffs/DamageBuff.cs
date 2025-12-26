@@ -1,11 +1,10 @@
-﻿using Assets.Code.AbilitySystem.StatTypes;
-using Assets.Code.BuffSystem.Base;
-using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.SpellBooks;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
 using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.BuffSystem.Base;
 
-namespace Assets.Code.BuffSystem.Buffs
+namespace Assets.Scripts.BuffSystem.Buffs
 {
     public class DamageBuff : Buff
     {

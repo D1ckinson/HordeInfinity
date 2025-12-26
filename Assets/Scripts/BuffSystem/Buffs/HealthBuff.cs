@@ -1,8 +1,8 @@
-﻿using Assets.Code.BuffSystem.Base;
-using Assets.Code.CharactersLogic.GeneralLogic;
-using Assets.Code.CharactersLogic.HeroLogic;
+﻿using Assets.Code.CharactersLogic.HeroLogic;
+using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 
-namespace Assets.Code.BuffSystem.Buffs
+namespace Assets.Scripts.BuffSystem.Buffs
 {
     public class HealthBuff : Buff
     {

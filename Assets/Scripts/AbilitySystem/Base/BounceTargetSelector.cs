@@ -1,8 +1,8 @@
-﻿using Assets.Code.AbilitySystem.Interfaces;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.AbilitySystem.Interfaces;
 using UnityEngine;
 
-namespace Assets.Code.AbilitySystem.Base
+namespace Assets.Scripts.AbilitySystem.Base
 {
     public class BounceTargetSelector : ITargetSelector
     {

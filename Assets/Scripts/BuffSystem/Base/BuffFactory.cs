@@ -1,6 +1,6 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Scripts.BuffSystem.Buffs;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 using System;
 using System.Collections.Generic;
 using System.Linq;

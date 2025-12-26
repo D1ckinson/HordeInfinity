@@ -1,5 +1,5 @@
-using Assets.Code.Data.Value;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.Data.Value;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {

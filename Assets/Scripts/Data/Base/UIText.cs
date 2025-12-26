@@ -4,7 +4,7 @@ using Assets.Scripts.BuffSystem.Base;
 using System.Collections.Generic;
 using YG;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     public static class UIText
     {

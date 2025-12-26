@@ -1,11 +1,11 @@
-﻿using Assets.Code.Core;
-using Assets.Code.InputActions;
+﻿using Assets.Code.InputActions;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.Core;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Code.CharactersLogic.Movement.DirectionSources
+namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 {
     public class InputReader : IInputService
     {

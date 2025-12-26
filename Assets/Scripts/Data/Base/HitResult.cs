@@ -1,6 +1,6 @@
 using Assets.Code.Tools.Base;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     public readonly struct HitResult
     {

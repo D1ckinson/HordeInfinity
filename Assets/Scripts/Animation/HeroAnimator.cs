@@ -1,7 +1,7 @@
-﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.Abilities;
 using Assets.Scripts.Animation.Types;
+using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using UnityEngine;
 
 namespace Assets.Scripts.Animation

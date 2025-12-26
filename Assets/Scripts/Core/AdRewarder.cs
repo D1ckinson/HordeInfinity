@@ -1,8 +1,8 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 using YG;
 
-namespace Assets.Code.Core
+namespace Assets.Scripts.Core
 {
     public class AdRewarder
     {

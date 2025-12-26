@@ -1,9 +1,9 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Code.Ui.Windows;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 
-namespace Assets.Code.Core
+namespace Assets.Scripts.Core
 {
     public class AdEnabler
     {

@@ -1,7 +1,4 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Core;
-using Assets.Code.Data.Base;
-using Assets.Code.EnemySpawnLogic;
+﻿using Assets.Code.EnemySpawnLogic;
 using Assets.Code.InputActions;
 using Assets.Code.LevelUpSystem;
 using Assets.Code.SpellBooks.Base;
@@ -11,6 +8,9 @@ using Assets.Code.Ui.Base;
 using Assets.Code.Ui.Windows;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.Core;
+using Assets.Scripts.Data.Base;
 using System.Collections;
 using UnityEngine;
 using YG;

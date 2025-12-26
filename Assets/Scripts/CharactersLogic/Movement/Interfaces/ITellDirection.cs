@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.Movement.Interfaces
+namespace Assets.Scripts.CharactersLogic.Movement.Interfaces
 {
     public interface ITellDirection
     {

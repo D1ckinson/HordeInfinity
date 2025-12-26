@@ -1,7 +1,7 @@
-﻿using Assets.Code.Data.Base;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.Data.Base;
 using DG.Tweening;
 using System;
 using UnityEngine;

@@ -1,12 +1,12 @@
-using Assets.Code.Data.Base;
-using Assets.Code.Data.Value;
 using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.Data.Base;
+using Assets.Scripts.Data.Value;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.HeroLogic
+namespace Assets.Scripts.CharactersLogic.HeroLogic
 {
     [RequireComponent(typeof(SphereCollider))]
     public class LootCollector : MonoBehaviour

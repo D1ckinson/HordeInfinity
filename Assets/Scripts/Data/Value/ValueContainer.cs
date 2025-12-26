@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Code.Data.Value
+namespace Assets.Scripts.Data.Value
 {
     public class ValueContainer : IValueContainer
     {

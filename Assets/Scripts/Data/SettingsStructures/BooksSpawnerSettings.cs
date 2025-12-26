@@ -1,12 +1,13 @@
 using System;
+using UnityEngine;
 
-namespace Assets.Code.Data.SettingsStructures
+namespace Assets.Scripts.Data.SettingsStructures
 {
     [Serializable]
     public struct BooksSpawnerSettings
     {
-        public float MinDelay;
-        public float MaxDelay;
-        public float Range;
+        [Min(0.1f)] public float MinDelay;
+        [Min(1f)] public float MaxDelay;
+        [Min(1f)] public float Range;
     }
 }

@@ -1,15 +1,15 @@
-using Assets.Code.CharactersLogic.Movement.Configs;
-using Assets.Code.Data.SettingsStructures;
 using Assets.Code.LootSystem;
 using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.CharactersLogic.Movement.Configs;
+using Assets.Scripts.Data.SettingsStructures;
 using Cinemachine;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [CreateAssetMenu(menuName = "Game/GameConfig")]
     public partial class GameConfig : ScriptableObject

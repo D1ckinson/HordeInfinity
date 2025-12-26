@@ -2,7 +2,7 @@
 using System;
 using UnityEngine;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [Serializable]
     public struct LootDropInfo

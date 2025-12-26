@@ -1,7 +1,7 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.SpellBooks.Base;
+﻿using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.BuffView;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 using UnityEngine;
 
 namespace Assets.Code.SpellBooks.Books

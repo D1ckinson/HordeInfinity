@@ -1,6 +1,6 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Data.Base;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.Data.Base;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;

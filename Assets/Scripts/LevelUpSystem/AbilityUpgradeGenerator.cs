@@ -2,9 +2,9 @@
 using System.Linq;
 using System;
 using Random = UnityEngine.Random;
-using Assets.Code.Data.Base;
 using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.Base;
+using Assets.Scripts.Data.Base;
 
 namespace Assets.Code.LevelUpSystem
 {

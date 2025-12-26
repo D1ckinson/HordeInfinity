@@ -1,4 +1,4 @@
-﻿namespace Assets.Code.Core
+﻿namespace Assets.Scripts.Core
 {
     public enum CharacterType
     {

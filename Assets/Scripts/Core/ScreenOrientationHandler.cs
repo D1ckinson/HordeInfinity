@@ -1,10 +1,10 @@
-﻿using Assets.Code.Data.SettingsStructures;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.Data.SettingsStructures;
 using Cinemachine;
 using DG.Tweening;
 using UnityEngine;
 
-namespace Assets.Code.Core
+namespace Assets.Scripts.Core
 {
     public class ScreenOrientationHandler
     {

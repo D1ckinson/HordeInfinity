@@ -1,4 +1,4 @@
-﻿using Assets.Code.Core;
+﻿using Assets.Scripts.Core;
 using System;
 using UnityEngine;
 

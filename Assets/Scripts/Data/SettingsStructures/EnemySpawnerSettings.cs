@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Assets.Code.Data.SettingsStructures
+namespace Assets.Scripts.Data.SettingsStructures
 {
     [Serializable]
     public struct EnemySpawnerSettings

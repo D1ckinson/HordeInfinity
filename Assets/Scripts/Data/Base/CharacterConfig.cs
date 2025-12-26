@@ -1,8 +1,7 @@
-﻿using Assets.Code.Core;
-using Assets.Code.Tools.Base;
+﻿using Assets.Scripts.Core;
 using UnityEngine;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [CreateAssetMenu(menuName = "Game/CharacterConfig")]
     public class CharacterConfig : ScriptableObject
@@ -32,12 +31,5 @@ namespace Assets.Code.Data.Base
 
         [field: Header("Loot Droop Settings")]
         [field: SerializeField] public LootDropInfo[] Loot { get; private set; }
-
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            DamageLayer.ThrowIfNull();
-        }
-#endif
     }
 }

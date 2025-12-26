@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Data.Value
+namespace Assets.Scripts.Data.Value
 {
     public class MultiplyEffect : IValueEffect
     {

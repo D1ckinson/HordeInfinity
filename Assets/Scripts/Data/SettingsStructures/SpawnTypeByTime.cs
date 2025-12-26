@@ -1,13 +1,13 @@
-using Assets.Code.Core;
+using Assets.Scripts.Core;
 using System;
 using UnityEngine;
 
-namespace Assets.Code.Data.SettingsStructures
+namespace Assets.Scripts.Data.SettingsStructures
 {
     [Serializable]
     public struct SpawnTypeByTime
     {
-        [field: SerializeField] public int Time { get; private set; }
+        [field: SerializeField][field: Min(1f)] public int Time { get; private set; }
         [field: SerializeField] public CharacterType Type { get; private set; }
     }
 }

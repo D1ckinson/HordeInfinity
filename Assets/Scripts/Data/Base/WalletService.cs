@@ -1,7 +1,7 @@
 ﻿using Assets.Code.Tools.Base;
 using System;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     public class WalletService : IWalletService
     {

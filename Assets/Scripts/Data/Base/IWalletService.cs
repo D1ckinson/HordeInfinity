@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     public interface IWalletService
     {

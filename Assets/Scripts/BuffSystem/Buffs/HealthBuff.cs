@@ -1,6 +1,6 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Scripts.BuffSystem.Base;
+﻿using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 
 namespace Assets.Scripts.BuffSystem.Buffs
 {

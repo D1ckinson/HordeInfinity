@@ -1,14 +1,14 @@
-﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
-using Assets.Code.Data.Base;
-using Assets.Code.Data.Value;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Code.Ui.BuffView;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.Movement.Interfaces;
+using Assets.Scripts.Data.Base;
+using Assets.Scripts.Data.Value;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.HeroLogic
+namespace Assets.Scripts.CharactersLogic.HeroLogic
 {
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(LootCollector))]

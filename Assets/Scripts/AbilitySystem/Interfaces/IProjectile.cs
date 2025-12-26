@@ -1,4 +1,4 @@
-﻿using Assets.Code.Data.Base;
+﻿using Assets.Scripts.Data.Base;
 using System;
 
 namespace Assets.Scripts.AbilitySystem.Interfaces

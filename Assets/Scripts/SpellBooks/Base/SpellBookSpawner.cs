@@ -1,5 +1,5 @@
-﻿using Assets.Code.Data.SettingsStructures;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.Data.SettingsStructures;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

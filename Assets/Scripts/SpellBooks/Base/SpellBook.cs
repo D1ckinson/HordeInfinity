@@ -1,5 +1,5 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.HeroLogic;
 using UnityEngine;
 
 namespace Assets.Code.SpellBooks.Base

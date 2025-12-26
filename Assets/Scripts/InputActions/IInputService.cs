@@ -1,4 +1,4 @@
-﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
+﻿using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using System;
 
 namespace Assets.Code.InputActions

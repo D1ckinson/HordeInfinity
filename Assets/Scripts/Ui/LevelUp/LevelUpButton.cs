@@ -1,6 +1,6 @@
-﻿using Assets.Code.Data.Base;
-using Assets.Code.LevelUpSystem;
+﻿using Assets.Code.LevelUpSystem;
 using Assets.Code.Tools.Base;
+using Assets.Scripts.Data.Base;
 using System;
 using System.Collections.Generic;
 using TMPro;

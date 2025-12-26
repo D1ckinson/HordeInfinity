@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-namespace Assets.Code.Core
+namespace Assets.Scripts.Core
 {
     public class TimeService : ITimeService
     {

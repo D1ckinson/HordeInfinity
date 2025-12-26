@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [Serializable]
     public class PlayerData

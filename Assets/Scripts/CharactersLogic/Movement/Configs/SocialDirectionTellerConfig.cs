@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.Movement.Configs
+namespace Assets.Scripts.CharactersLogic.Movement.Configs
 {
     [CreateAssetMenu(menuName = "Game/SocialDirectionTellerConfig")]
     public class SocialDirectionTellerConfig : ScriptableObject

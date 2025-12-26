@@ -1,8 +1,8 @@
-﻿using Assets.Code.Core;
-using Assets.Code.Data.Base;
-using Assets.Code.LootSystem;
+﻿using Assets.Code.LootSystem;
 using Assets.Code.Tools.Base;
 using Assets.Code.Ui.LevelUp;
+using Assets.Scripts.Core;
+using Assets.Scripts.Data.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;

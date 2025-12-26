@@ -1,7 +1,7 @@
 ﻿using Assets.Scripts.AbilitySystem.Base;
 using System.Collections.Generic;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     public class BattleMetrics
     {

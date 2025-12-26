@@ -1,7 +1,7 @@
-﻿using Assets.Code.Core;
-using Assets.Code.Data.SettingsStructures;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
 using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
+using Assets.Scripts.Data.SettingsStructures;
 using UnityEngine;
 
 namespace Assets.Code.EnemySpawnLogic

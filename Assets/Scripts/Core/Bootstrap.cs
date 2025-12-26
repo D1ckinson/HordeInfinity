@@ -1,8 +1,4 @@
-﻿using Assets.Code.CharactersLogic.HeroLogic;
-using Assets.Code.CharactersLogic.Movement.DirectionSources;
-using Assets.Code.Data.Base;
-using Assets.Code.Data.SettingsStructures;
-using Assets.Code.EnemySpawnLogic;
+﻿using Assets.Code.EnemySpawnLogic;
 using Assets.Code.InputActions;
 using Assets.Code.LevelUpSystem;
 using Assets.Code.LootSystem;
@@ -14,11 +10,15 @@ using Assets.Code.Ui.Base;
 using Assets.Code.Ui.LevelUp;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.CharactersLogic.HeroLogic;
+using Assets.Scripts.CharactersLogic.Movement.DirectionSources;
+using Assets.Scripts.Data.Base;
+using Assets.Scripts.Data.SettingsStructures;
 using Cinemachine;
 using UnityEngine;
 using YG;
 
-namespace Assets.Code.Core
+namespace Assets.Scripts.Core
 {
     public class Bootstrap : MonoBehaviour
     {

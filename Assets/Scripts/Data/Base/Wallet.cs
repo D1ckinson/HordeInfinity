@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [Serializable]
     public class Wallet

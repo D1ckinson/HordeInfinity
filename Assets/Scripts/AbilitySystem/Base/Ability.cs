@@ -1,7 +1,7 @@
-﻿using Assets.Code.Data.Base;
-using Assets.Code.SpellBooks.Base;
+﻿using Assets.Code.SpellBooks.Base;
 using Assets.Code.Tools.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.Data.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;

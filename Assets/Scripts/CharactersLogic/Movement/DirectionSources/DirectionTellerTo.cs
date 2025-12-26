@@ -1,10 +1,10 @@
-﻿using Assets.Code.CharactersLogic.Movement.Interfaces;
-using Assets.Code.Tools.Base;
+﻿using Assets.Code.Tools.Base;
+using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using System;
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Code.CharactersLogic.Movement.DirectionSources
+namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 {
     public class DirectionTellerTo : ITellDirection
     {

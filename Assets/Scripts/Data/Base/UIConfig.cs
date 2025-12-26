@@ -3,7 +3,7 @@ using Assets.Code.Ui.LevelUp;
 using Assets.Code.Ui.Windows;
 using UnityEngine;
 
-namespace Assets.Code.Data.Base
+namespace Assets.Scripts.Data.Base
 {
     [CreateAssetMenu(menuName = "Game/UIConfig")]
     public class UIConfig : ScriptableObject

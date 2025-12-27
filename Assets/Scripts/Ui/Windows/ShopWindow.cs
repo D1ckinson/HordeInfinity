@@ -71,8 +71,7 @@ namespace Assets.Scripts.Ui.Windows
             ExitButton.Unsubscribe(Disable);
         }
 
-        public ShopWindow Initialize(
-            Dictionary<AbilityType, int> abilityMaxLevel,
+        public ShopWindow Initialize(Dictionary<AbilityType, int> abilityMaxLevel,
             Dictionary<AbilityType, int[]> upgradeCost,
             PlayerData playerData,
             IWalletService walletService)

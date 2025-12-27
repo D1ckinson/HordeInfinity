@@ -23,8 +23,7 @@ namespace Assets.Scripts.Ui.Windows
         {
             if (_canvasGroup.IsNotNull())
             {
-                _canvasGroup.DOFade(Constants.Zero, _fadeTime)
-                    .OnComplete(() => this.SetActive(false));
+                _canvasGroup.DOFade(Constants.Zero, _fadeTime).OnComplete(() => this.SetActive(false));
             }
             else
             {

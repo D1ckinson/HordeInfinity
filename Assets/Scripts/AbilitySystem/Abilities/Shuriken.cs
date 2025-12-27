@@ -16,8 +16,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<ShurikenProjectile> _projectilePool;
         private readonly Pool<AudioSource> _hitSoundPool;
 
-        public Shuriken(
-            AbilityConfig config,
+        public Shuriken(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             ITimeService timeService,
@@ -64,7 +63,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void OnStatsUpdate()
         {
-            _projectilePool.ForEach(projectile => projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(IntStatType.BouncesQuantity)));
+            _projectilePool.ForEach(projectile =>
+            projectile.SetStats(CurrentStats.Get(FloatStatType.Damage),
+            CurrentStats.Get(IntStatType.BouncesQuantity)));
         }
     }
 }

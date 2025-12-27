@@ -12,12 +12,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class HolyRune : MonoBehaviour, IProjectile
     {
+        private readonly List<Health> _health = new();
+
         [SerializeField][Range(0.1f, 2f)] private float _scaleChangeDuration = 0.7f;
         [SerializeField] private Follower _follower;
         [SerializeField] private SoundPause _soundPause;
         [SerializeField][Min(1.1f)] private float _scaleFactor = 1.5f;
-
-        private readonly List<Health> _health = new();
 
         private LayerMask _damageLayer;
         private float _damage;
@@ -56,10 +56,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
         }
 
-        public HolyRune Initialize(float damage, float radius, LayerMask damageLayer, Transform followTarget, ITimeService timeService)
+        public HolyRune Initialize(LayerMask damageLayer, Transform followTarget, ITimeService timeService)
         {
             _damageLayer = damageLayer.ThrowIfNull();
-            SetStats(damage, radius);
             _follower.Follow(followTarget);
             _soundPause.Initialize(timeService);
 

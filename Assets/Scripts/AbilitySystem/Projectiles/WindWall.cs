@@ -34,10 +34,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             UpdateService.UnregisterUpdate(Move);
         }
 
-        public WindWall Initialize(LayerMask damageLayer, float damage)
+        public WindWall Initialize(LayerMask damageLayer)
         {
             _damageLayer = damageLayer.ThrowIfNull();
-            SetDamage(damage);
 
             return this;
         }

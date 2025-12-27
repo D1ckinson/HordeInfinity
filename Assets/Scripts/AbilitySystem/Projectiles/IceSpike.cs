@@ -35,12 +35,10 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             Stop();
         }
 
-        public IceSpike Initialize(LayerMask damageLayer, float damage, Pool<AudioSource> hitSoundPool)
+        public IceSpike Initialize(LayerMask damageLayer, Pool<AudioSource> hitSoundPool)
         {
             _damageLayer = damageLayer.ThrowIfNull();
             _hitSoundPool = hitSoundPool.ThrowIfNull();
-
-            SetDamage(damage);
 
             return this;
         }

@@ -9,7 +9,8 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IValueEffect _effect;
 
-        public ArmorBuff(BuffConfig config, HeroComponents hero, int level = 1) : base(config, hero, level)
+        public ArmorBuff(BuffConfig config, HeroComponents hero, int level = 1)
+            : base(config, hero, level)
         {
             _effect = new MultiplyEffect(CalculateValue());
         }

@@ -25,7 +25,8 @@ namespace Assets.Scripts.Tools.Base
             }
         }
 
-        public static T ThrowIfNullOrEmpty<T>(this T collection) where T : ICollection
+        public static T ThrowIfNullOrEmpty<T>(this T collection)
+            where T : ICollection
         {
             collection.ThrowIfNull();
 
@@ -42,7 +43,8 @@ namespace Assets.Scripts.Tools.Base
             return collection;
         }
 
-        public static T ThrowIfDefault<T>(this T argument) where T : struct
+        public static T ThrowIfDefault<T>(this T argument)
+            where T : struct
         {
             if (argument.Equals(default(T)))
             {

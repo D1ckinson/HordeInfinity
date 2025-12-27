@@ -12,11 +12,6 @@ namespace Assets.Scripts.Data.Base
         private float _buffer;
         private float _transferValue = DefaultTransferValue;
 
-        public int Level { get; private set; } = 1;
-        public float Value { get; private set; } = 0;
-        public float LevelUpValue { get; private set; }
-        public int LevelUpsCount { get; private set; } = 0;
-
         public HeroLevel(Func<int, int> experienceFormula)
         {
             _experienceFormula = experienceFormula.ThrowIfNull();
@@ -26,6 +21,11 @@ namespace Assets.Scripts.Data.Base
 
         public event Action<int> LevelChanged;
         public event Action ValueChanged;
+
+        public int Level { get; private set; } = 1;
+        public float Value { get; private set; } = 0;
+        public float LevelUpValue { get; private set; }
+        public int LevelUpsCount { get; private set; } = 0;
 
         public void Add(float value)
         {

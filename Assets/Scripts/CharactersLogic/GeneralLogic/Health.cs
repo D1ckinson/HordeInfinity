@@ -38,8 +38,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             Regenerator.Stop();
         }
 
-        public void Initialize(
-            float maxValue,
+        public void Initialize(float maxValue,
             Invincibility invincibility,
             Regenerator regenerator,
             Resist resist)

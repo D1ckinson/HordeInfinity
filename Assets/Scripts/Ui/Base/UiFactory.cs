@@ -22,8 +22,7 @@ namespace Assets.Scripts.Ui.Base
         private readonly LootCollector _lootCollector;
         private readonly IWalletService _walletService;
 
-        public UiFactory(
-            UIConfig uIConfig,
+        public UiFactory(UIConfig uIConfig,
             AbilityConfig[] abilityConfigs,
             HeroLevel heroLevel,
             PlayerData playerData,
@@ -52,7 +51,8 @@ namespace Assets.Scripts.Ui.Base
             };
         }
 
-        public T Create<T>(bool isActive = true) where T : BaseWindow
+        public T Create<T>(bool isActive = true)
+            where T : BaseWindow
         {
             Type windowType = typeof(T);
 
@@ -67,7 +67,8 @@ namespace Assets.Scripts.Ui.Base
             return (T)window;
         }
 
-        public bool IsActive<T>() where T : BaseWindow
+        public bool IsActive<T>()
+            where T : BaseWindow
         {
             return _windows.TryGetValue(typeof(T), out BaseWindow window) && window.IsActive();
         }
@@ -108,18 +109,20 @@ namespace Assets.Scripts.Ui.Base
 
                 shopWindow.AddOption(shopOption);
 
-                if (_playerData.UnlockDamage.ContainsKey(abilityType))
+                if (_playerData.UnlockDamage.ContainsKey(abilityType) == false)
                 {
-                    StartAbilityOption startAbilityOption = _uIConfig.StartAbilityOption.Instantiate().Initialize(abilityType);
-                    startAbilityOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
-
-                    if (abilityType == AbilityType.SwordStrike)
-                    {
-                        startAbilityOption.Progress.SetActive(false);
-                    }
-
-                    shopWindow.AddStartAbilityOption(startAbilityOption);
+                    continue;
                 }
+
+                StartAbilityOption startAbilityOption = _uIConfig.StartAbilityOption.Instantiate().Initialize(abilityType);
+                startAbilityOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
+
+                if (abilityType == AbilityType.SwordStrike)
+                {
+                    startAbilityOption.Progress.SetActive(false);
+                }
+
+                shopWindow.AddStartAbilityOption(startAbilityOption);
             }
 
             return shopWindow;

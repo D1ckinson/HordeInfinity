@@ -19,8 +19,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly LootSpawner _lootSpawner;
         private readonly AudioSource _hitSound;
 
-        public MidasHand(
-            AbilityConfig config,
+        public MidasHand(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             LootSpawner lootSpawner,

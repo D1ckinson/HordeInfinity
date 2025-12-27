@@ -17,7 +17,8 @@ namespace Assets.Scripts.StateMachineLogic.Base
             return this;
         }
 
-        public void SetState<T>() where T : IState
+        public void SetState<T>()
+            where T : IState
         {
             Type type = typeof(T);
 
@@ -26,8 +27,7 @@ namespace Assets.Scripts.StateMachineLogic.Base
                 return;
             }
 
-            _states.TryGetValue(type, out IState state)
-                .ThrowIfFalse(new InvalidOperationException());
+            _states.TryGetValue(type, out IState state).ThrowIfFalse(new InvalidOperationException());
 
             _currentState?.Exit();
             _currentState = state;

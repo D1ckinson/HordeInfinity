@@ -19,7 +19,7 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         public void Stop()
         {
-            _abilities.ForEachValues(_abilities => _abilities.Stop());
+            _abilities.ForEachValues(ability => ability.Stop());
         }
 
         public void Add(Ability ability)

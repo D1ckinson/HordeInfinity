@@ -12,10 +12,7 @@ namespace Assets.Scripts.SpellBooks.Base
         [SerializeField][Min(0)] private float _multiplier;
         [SerializeField] private FloatStatType _statType;
 
-        public MultiplyEffect(
-            float multiplier,
-            FloatStatType statType,
-            int priority)
+        public MultiplyEffect(float multiplier, FloatStatType statType, int priority)
         {
             _multiplier = multiplier.ThrowIfNegative();
             _statType = statType.ThrowIfNull();

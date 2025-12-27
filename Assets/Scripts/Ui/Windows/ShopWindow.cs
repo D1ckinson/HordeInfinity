@@ -12,6 +12,13 @@ namespace Assets.Scripts.Ui.Windows
 {
     public class ShopWindow : BaseWindow
     {
+        private readonly Dictionary<AbilityType, ShopOption> _options = new();
+        private readonly Dictionary<AbilityType, StartAbilityOption> _startOptions = new();
+
+        private readonly Color _upgradeMaxed = Color.yellow;
+        private readonly Color _upgradeAvailable = ColorUtility.TryParseHtmlString("#00B400", out Color color) ? color : Color.green;
+        private readonly Color _upgradeUnavailable = Color.black;
+
         [SerializeField] private TMP_Text _coinsQuantity;
         [SerializeField] private Transform _upgradeScrollView;
         [SerializeField] private Transform _startAbilityScrollView;
@@ -23,19 +30,12 @@ namespace Assets.Scripts.Ui.Windows
         [SerializeField] private Button _enableUpgradeButton;
         [SerializeField] private Button _enableStartAbilityButton;
 
-        [field: SerializeField] public Button ExitButton { get; private set; }
-
-        private readonly Dictionary<AbilityType, ShopOption> _options = new();
-        private readonly Dictionary<AbilityType, StartAbilityOption> _startOptions = new();
-
-        private readonly Color _upgradeMaxed = Color.yellow;
-        private readonly Color _upgradeAvailable = ColorUtility.TryParseHtmlString("#00B400", out Color color) ? color : Color.green;
-        private readonly Color _upgradeUnavailable = Color.black;
-
         private Dictionary<AbilityType, int> _abilityMaxLevel;
         private Dictionary<AbilityType, int[]> _upgradeCost;
         private PlayerData _playerData;
         private IWalletService _walletService;
+
+        [field: SerializeField] public Button ExitButton { get; private set; }
 
         private void Awake()
         {

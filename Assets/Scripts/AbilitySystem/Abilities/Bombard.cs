@@ -19,8 +19,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _launchPoint;
         private readonly AudioSource _throwSound;
 
-        public Bombard(
-            AbilityConfig config,
+        public Bombard(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform launchPoint,
             BattleMetrics battleMetrics,
@@ -39,8 +38,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 Bomb bomb = config.ProjectilePrefab
                     .GetComponentOrThrow<Bomb>()
                     .Instantiate()
-                    .Initialize(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range), config.DamageLayer, _visualEffectPool, _hitSoundPool);
+                    .Initialize(config.DamageLayer, _visualEffectPool, _hitSoundPool);
 
+                bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
                 bomb.Hit += RecordHitResult;
 
                 return bomb;
@@ -56,8 +56,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
-                Bomb bomb = _bombPool.Get();
-                bomb.Fly(_launchPoint.position, GenerateRandomPoint());
+                _bombPool.Get().Fly(_launchPoint.position, GenerateRandomPoint());
                 _throwSound.PlayRandomPitch();
 
                 yield return _delay;

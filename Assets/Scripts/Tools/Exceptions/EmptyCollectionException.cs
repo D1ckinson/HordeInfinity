@@ -2,5 +2,5 @@
 
 namespace Assets.Scripts.Tools.Exceptions
 {
-    internal class EmptyCollectionException : Exception { }
+    public class EmptyCollectionException : Exception { }
 }

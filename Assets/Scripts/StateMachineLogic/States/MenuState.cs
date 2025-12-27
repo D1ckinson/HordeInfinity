@@ -15,7 +15,8 @@ namespace Assets.Scripts.StateMachineLogic.States
         private readonly AudioSource _backgroundMusic;
         private readonly float _musicVolume;
 
-        public MenuState(StateMachine stateMachine, UiFactory uiFactory, AudioSource music) : base(stateMachine)
+        public MenuState(StateMachine stateMachine, UiFactory uiFactory, AudioSource music) 
+            : base(stateMachine)
         {
             _uiFactory = uiFactory.ThrowIfNull();
             _backgroundMusic = music.ThrowIfNull();

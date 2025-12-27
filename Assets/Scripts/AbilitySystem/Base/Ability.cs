@@ -58,17 +58,6 @@ namespace Assets.Scripts.AbilitySystem.Base
             OnDispose();
         }
 
-        protected abstract void OnDispose();
-
-        protected void RecordHitResult(HitResult result)
-        {
-            _battleMetrics.Record(result, Type);
-        }
-
-        protected abstract void OnStatsUpdate();
-
-        protected abstract void Apply();
-
         public void AddEffect(IEffect effect)
         {
             effect.ThrowIfNull().ValueChanged += ModifyStats;
@@ -93,6 +82,17 @@ namespace Assets.Scripts.AbilitySystem.Base
             _effects.Remove(effect);
             ModifyStats();
         }
+
+        protected void RecordHitResult(HitResult result)
+        {
+            _battleMetrics.Record(result, Type);
+        }
+
+        protected abstract void OnDispose();
+
+        protected abstract void OnStatsUpdate();
+
+        protected abstract void Apply();
 
         private void ModifyStats()
         {

@@ -42,10 +42,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _animationSequence = null;
         }
 
-        public Spike Initialize(LayerMask damageLayer, float damage)
+        public Spike Initialize(LayerMask damageLayer)
         {
             _damageLayer = damageLayer.ThrowIfNull();
-            SetDamage(damage);
 
             return this;
         }

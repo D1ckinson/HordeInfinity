@@ -17,8 +17,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 
         private Vector3 _direction;
 
-        public SocialDirectionTeller(
-            Transform owner,
+        public SocialDirectionTeller(Transform owner,
             Transform target,
             SocialDirectionTellerConfig config,
             Collider collider,

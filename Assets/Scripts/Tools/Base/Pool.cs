@@ -5,7 +5,8 @@ using UnityEngine;
 
 namespace Assets.Scripts.Tools.Base
 {
-    public class Pool<T> where T : Component
+    public class Pool<T>
+        where T : Component
     {
         private const int Zero = 0;
         private const int DefaultPreCreatedCount = 10;
@@ -63,15 +64,6 @@ namespace Assets.Scripts.Tools.Base
             _items.ForEach(item => item.SetActive(false));
         }
 
-        private T Create()
-        {
-            T item = _createFunc.Invoke();
-            _items.Add(item);
-            item.gameObject.SetActive(false);
-
-            return item;
-        }
-
         public void ForEach(Action<T> action)
         {
             _items.ForEach(action);
@@ -83,6 +75,15 @@ namespace Assets.Scripts.Tools.Base
             {
                 UnityEngine.Object.Destroy(item.gameObject);
             }
+        }
+
+        private T Create()
+        {
+            T item = _createFunc.Invoke();
+            _items.Add(item);
+            item.gameObject.SetActive(false);
+
+            return item;
         }
     }
 }

@@ -13,8 +13,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
     {
         private readonly HolyRune _holyRune;
 
-        public HolyGround(
-            AbilityConfig config,
+        public HolyGround(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             ITimeService timeService,
@@ -26,8 +25,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 .ProjectilePrefab
                 .GetComponentOrThrow<HolyRune>()
                 .Instantiate()
-                .Initialize(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range), config.DamageLayer, hero, timeService);
+                .Initialize(config.DamageLayer, hero, timeService);
 
+            _holyRune.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
             _holyRune.Hit += RecordHitResult;
         }
 

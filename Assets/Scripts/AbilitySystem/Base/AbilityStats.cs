@@ -19,8 +19,6 @@ namespace Assets.Scripts.AbilitySystem.Base
         [SerializeField] private SerializedDictionary<BoolStatType, bool> _boolStats;
         [SerializeField] private SerializedDictionary<IntStatType, int> _intStats;
 
-        [field: SerializeField] public int Cost { get; private set; }
-
         public AbilityStats(AbilityStats stats)
         {
             stats.ThrowIfNull();
@@ -31,6 +29,8 @@ namespace Assets.Scripts.AbilitySystem.Base
 
             Cost = stats.Cost;
         }
+
+        [field: SerializeField] public int Cost { get; private set; }
 
         public float Get(FloatStatType type)
         {
@@ -83,17 +83,15 @@ namespace Assets.Scripts.AbilitySystem.Base
             {
                 BoolStatType statType = boolStatTypes.ElementAt(i);
 
-                if (_boolStats.TryGetValue(statType, out bool currentValue) && stats._boolStats.TryGetValue(statType, out bool nextValue))
+                if (_boolStats.TryGetValue(statType, out bool currentValue) == false 
+                    || stats._boolStats.TryGetValue(statType, out bool nextValue) == false 
+                    || currentValue == nextValue)
                 {
-                    if (currentValue == nextValue)
-                    {
-                        continue;
-                    }
-
-                    char sign = nextValue ? Plus : Minus;
-
-                    description.Add($"{sign} {UIText.BoolStatName[statType]}");
+                    continue;
                 }
+
+                char sign = nextValue ? Plus : Minus;
+                description.Add($"{sign} {UIText.BoolStatName[statType]}");
             }
 
             return description;

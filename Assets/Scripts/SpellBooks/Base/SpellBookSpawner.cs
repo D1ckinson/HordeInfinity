@@ -78,13 +78,15 @@ namespace Assets.Scripts.SpellBooks.Base
                 SpellBook book = disableBooks.ElementAt(i);
                 currentSum += book.SpawnWeight;
 
-                if (randomValue <= currentSum)
+                if (randomValue > currentSum)
                 {
-                    book.SetPosition(GenerateRandomPoint());
-                    book.SetActive(true);
-
-                    return;
+                    continue;
                 }
+
+                book.SetPosition(GenerateRandomPoint());
+                book.SetActive(true);
+
+                return;
             }
         }
 

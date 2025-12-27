@@ -10,11 +10,13 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class FireballProjectile : MonoBehaviour, IProjectile
     {
+        private const int MaxTargetsCount = 30;
+
+        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
+
         [SerializeField][Min(1f)] private float _speed = 30f;
         [SerializeField][Min(1f)] private float _lifeTime = 3f;
         [SerializeField] private SoundPause _soundPause;
-
-        private readonly Collider[] _colliders = new Collider[30];
 
         private LayerMask _damageLayer;
         private Pool<ParticleSystem> _explosionEffectPool;
@@ -39,15 +41,15 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             TimerService.StopTimer(this, Explode);
         }
 
-        public FireballProjectile Initialize(LayerMask damageLayer, float damage, float explosionRadius,
-            Pool<ParticleSystem> explosionEffectPool, Pool<AudioSource> explosionSoundPool, ITimeService timeService)
+        public FireballProjectile Initialize(LayerMask damageLayer,
+            Pool<ParticleSystem> explosionEffectPool,
+            Pool<AudioSource> explosionSoundPool,
+            ITimeService timeService)
         {
             _damageLayer = damageLayer.ThrowIfNull();
             _explosionEffectPool = explosionEffectPool.ThrowIfNull();
             _explosionSoundPool = explosionSoundPool.ThrowIfNull();
             _soundPause.Initialize(timeService);
-
-            SetStats(damage, explosionRadius);
 
             return this;
         }
@@ -84,13 +86,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
                 }
             }
 
-            ParticleSystem effect = _explosionEffectPool.Get();
-            effect.transform.position = transform.position;
-            effect.Play();
-
-            AudioSource sound = _explosionSoundPool.Get();
-            sound.transform.position = transform.position;
-            sound.Play();
+            _explosionEffectPool.Get().PlayIn(transform.position);
+            _explosionSoundPool.Get().PlayIn(transform.position);
 
             this.SetActive(false);
         }

@@ -12,8 +12,7 @@ namespace Assets.Scripts.LevelUpSystem
         private readonly BuffContainer _buffContainer;
         private readonly BuffFactory _buffFactory;
 
-        public Upgrader(
-            AbilityContainer container,
+        public Upgrader(AbilityContainer container,
             AbilityFactory abilityFactory,
             BuffContainer buffContainer,
             BuffFactory buffFactory)

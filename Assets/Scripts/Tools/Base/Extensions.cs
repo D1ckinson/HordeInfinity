@@ -176,17 +176,20 @@ namespace Assets.Scripts.Tools.Base
             return $"{(int)time.TotalMinutes}:{time.Seconds:00}";
         }
 
-        public static T Instantiate<T>(this T component, Transform parent, bool worldPositionStays) where T : Object
+        public static T Instantiate<T>(this T component, Transform parent, bool worldPositionStays)
+            where T : Object
         {
             return Object.Instantiate(component, parent, worldPositionStays);
         }
 
-        public static T Instantiate<T>(this T component, Transform parent) where T : Object
+        public static T Instantiate<T>(this T component, Transform parent)
+            where T : Object
         {
             return Object.Instantiate(component, parent);
         }
 
-        public static T Instantiate<T>(this T component, bool isActive = true) where T : Component
+        public static T Instantiate<T>(this T component, bool isActive = true)
+            where T : Component
         {
             T @object = Object.Instantiate(component);
             @object.SetActive(isActive);
@@ -194,7 +197,8 @@ namespace Assets.Scripts.Tools.Base
             return @object;
         }
 
-        public static T Instantiate<T>(this T component, Vector3 position, Quaternion rotation) where T : Component
+        public static T Instantiate<T>(this T component, Vector3 position, Quaternion rotation)
+            where T : Component
         {
             return Object.Instantiate(component, position, rotation);
         }
@@ -283,6 +287,18 @@ namespace Assets.Scripts.Tools.Base
             }
 
             return value;
+        }
+
+        public static void PlayIn(this AudioSource source, Vector3 position)
+        {
+            source.transform.position = position;
+            source.Play();
+        }
+
+        public static void PlayIn(this ParticleSystem system, Vector3 position)
+        {
+            system.transform.position = position;
+            system.Play();
         }
     }
 }

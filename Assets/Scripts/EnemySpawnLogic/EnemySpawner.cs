@@ -17,8 +17,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         private int _spawnTypeIndex = -1;
         private float _currentDelay;
 
-        public EnemySpawner(
-            EnemyFactory enemyFactory,
+        public EnemySpawner(EnemyFactory enemyFactory,
             Transform hero,
             SpawnTypeByTime[] spawnTypeByTime,
             EnemySpawnerSettings settings,

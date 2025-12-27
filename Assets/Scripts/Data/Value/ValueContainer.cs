@@ -14,8 +14,7 @@ namespace Assets.Scripts.Data.Value
         private float _additionalValue;
         private float _additionalMaxValue;
 
-        public ValueContainer(
-            float defaultValue = 0,
+        public ValueContainer(float defaultValue = 0,
             float minValue = 0,
             float maxValue = float.MaxValue)
         {

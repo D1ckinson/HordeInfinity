@@ -14,8 +14,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _hero;
         private readonly AudioSource _sound;
 
-        public StoneSpikes(
-            AbilityConfig config,
+        public StoneSpikes(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             BattleMetrics battleMetrics,
@@ -31,8 +30,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 Spike spike = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<Spike>()
-                    .Initialize(config.DamageLayer, CurrentStats.Get(FloatStatType.Damage));
+                    .Initialize(config.DamageLayer);
 
+                spike.SetDamage(CurrentStats.Get(FloatStatType.Damage));
                 spike.Hit += RecordHitResult;
 
                 return spike;

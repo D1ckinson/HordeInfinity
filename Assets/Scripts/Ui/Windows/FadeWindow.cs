@@ -26,10 +26,10 @@ namespace Assets.Scripts.Ui.Windows
         private void Awake()
         {
             _showSequence = DOTween.Sequence()
-           .SetAutoKill(false)
-           .Append(_image.DOFade(Constants.One, _fadeDuration1))
-           .OnComplete(() => _onShow?.Invoke())
-           .Pause();
+                .SetAutoKill(false)
+                .Append(_image.DOFade(Constants.One, _fadeDuration1))
+                .OnComplete(() => _onShow?.Invoke())
+                .Pause();
 
             _hideSequence = DOTween.Sequence()
                 .SetAutoKill(false)

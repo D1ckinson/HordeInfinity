@@ -7,7 +7,8 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
     {
         private readonly Health _health;
 
-        public Regenerator(Health health, float value = 0) : base(value, value)
+        public Regenerator(Health health, float value = 0)
+            : base(value, value)
         {
             _health = health.ThrowIfNull();
         }

@@ -11,9 +11,9 @@ namespace Assets.Scripts.Tools.Base
         [SerializeField] private Sprite _turnOffSprite;
         [SerializeField] private Button _button;
 
-        public bool IsOn { get; private set; } = true;
-
         public event Action<bool> Clicked;
+
+        public bool IsOn { get; private set; } = true;
 
         private void Awake()
         {

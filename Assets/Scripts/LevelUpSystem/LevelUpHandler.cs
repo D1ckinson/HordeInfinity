@@ -26,8 +26,7 @@ namespace Assets.Scripts.LevelUpSystem
         private readonly IUpgradeGenerator _upgradeGenerator;
         private readonly LevelUpButton[] _levelUpButtons;
 
-        public LevelUpHandler(
-            HeroLevel heroLevel,
+        public LevelUpHandler(HeroLevel heroLevel,
             LevelUpWindow levelUpWindow,
             ITimeService timeService,
             LootSpawner lootSpawner,

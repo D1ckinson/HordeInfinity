@@ -7,7 +7,8 @@ using UnityEngine;
 
 namespace Assets.Scripts.Animation
 {
-    public sealed class EntityAnimator<T> : IAnimator where T : Enum
+    public sealed class EntityAnimator<T> : IAnimator
+        where T : Enum
     {
         private const float TransitionDuration = 0.1f;
 

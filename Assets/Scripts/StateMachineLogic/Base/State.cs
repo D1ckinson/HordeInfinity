@@ -15,7 +15,8 @@ namespace Assets.Scripts.StateMachineLogic.Base
 
         public abstract void Exit();
 
-        protected void SetState<T>() where T : IState
+        protected void SetState<T>()
+            where T : IState
         {
             _stateMachine.SetState<T>();
         }

@@ -5,7 +5,8 @@ using Random = UnityEngine.Random;
 
 namespace Assets.Scripts.LootSystem
 {
-    public class PoolGroup<T> where T : Component
+    public class PoolGroup<T>
+        where T : Component
     {
         private readonly List<Pool<T>> _pools = new();
 

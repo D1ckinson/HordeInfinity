@@ -12,9 +12,9 @@ namespace Assets.Scripts.Data.Value
             Priority = priority;
         }
 
-        public int Priority { get; }
-
         public event Action Changed;
+
+        public int Priority { get; }
 
         public float Apply(float value)
         {

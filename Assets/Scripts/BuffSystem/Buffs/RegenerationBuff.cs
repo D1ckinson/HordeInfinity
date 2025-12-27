@@ -8,7 +8,8 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IValueEffect _effect;
 
-        public RegenerationBuff(BuffConfig config, HeroComponents hero, int level = 1) : base(config, hero, level)
+        public RegenerationBuff(BuffConfig config, HeroComponents hero, int level = 1)
+            : base(config, hero, level)
         {
             _effect = new SumEffect(Value);
         }

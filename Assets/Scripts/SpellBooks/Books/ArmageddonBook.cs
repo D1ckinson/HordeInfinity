@@ -8,12 +8,14 @@ namespace Assets.Scripts.SpellBooks.Books
 {
     public class ArmageddonBook : SpellBook
     {
+        private const int MaxTargetsCount = 70;
+
+        private readonly Collider[] _enemy = new Collider[MaxTargetsCount];
+
         [SerializeField][Min(1f)] private float _damage = 1000f;
         [SerializeField][Min(1f)] private float _range = 100f;
         [SerializeField] private LayerMask _layerMask;
         [SerializeField] private ParticleSystem _effectPrefab;
-
-        private readonly Collider[] _enemy = new Collider[70];
 
         private ParticleSystem _effect;
 
@@ -24,9 +26,8 @@ namespace Assets.Scripts.SpellBooks.Books
 
         protected override void Apply(HeroComponents hero)
         {
-            _effect.SetPosition(hero.transform);
             _effect.SetActive(true);
-            _effect.Play();
+            _effect.PlayIn(hero.transform.position);
 
             int count = Physics.OverlapSphereNonAlloc(hero.transform.position, _range, _enemy, _layerMask);
 

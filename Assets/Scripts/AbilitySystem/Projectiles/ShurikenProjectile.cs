@@ -136,8 +136,6 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _moveDirection = direction;
         }
 
-        public Vector3 Direction => _moveDirection;
-
         private void Move(float deltaTime)
         {
             transform.position += _speed * deltaTime * _moveDirection;

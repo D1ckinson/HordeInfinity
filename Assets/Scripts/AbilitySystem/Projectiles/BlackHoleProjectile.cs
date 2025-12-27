@@ -12,13 +12,13 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class BlackHoleProjectile : MonoBehaviour, IProjectile
     {
+        private readonly Dictionary<Health, EnemyComponents> _enemies = new();
+
         [SerializeField][Min(0.1f)] private float _baseDamage = 1f;
         [SerializeField][Min(0.1f)] private float _radiusForEnemy = 0.2f;
         [SerializeField][Min(0.1f)] private float _lifeTime = 5f;
         [SerializeField][Min(1.1f)] private float _scaleFactor = 1.6f;
         [SerializeField] private SphereCollider _effectZone;
-
-        private readonly Dictionary<Health, EnemyComponents> _enemies = new();
 
         private LayerMask _damageLayer;
         private Pool<ParticleSystem> _effectPool;
@@ -90,19 +90,11 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
         }
 
-        public BlackHoleProjectile Initialize(
-            LayerMask damageLayer,
-            float damage,
-            float radius,
-            float pullForce,
-            Pool<ParticleSystem> effectPool,
-            AudioSource sound)
+        public BlackHoleProjectile Initialize(LayerMask damageLayer, Pool<ParticleSystem> effectPool, AudioSource sound)
         {
             _damageLayer = damageLayer.ThrowIfNull();
             _effectPool = effectPool.ThrowIfNull();
             _sound = sound.ThrowIfNull();
-
-            SetStats(damage, radius, pullForce);
 
             return this;
         }

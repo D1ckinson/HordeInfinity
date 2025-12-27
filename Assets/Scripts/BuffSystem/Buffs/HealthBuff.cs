@@ -6,7 +6,8 @@ namespace Assets.Scripts.BuffSystem.Buffs
 {
     public class HealthBuff : Buff
     {
-        public HealthBuff(BuffConfig config, HeroComponents hero, int level = 1) : base(config, hero, level) { }
+        public HealthBuff(BuffConfig config, HeroComponents hero, int level = 1)
+            : base(config, hero, level) { }
 
         public override void Apply()
         {

@@ -10,7 +10,7 @@ namespace Assets.Scripts.Animation
         public readonly int Priority;
         public readonly int LayerIndex;
 
-        public static AnimationData Empty => new(Constants.Zero, -Constants.Zero, Constants.Zero);
+        public static AnimationData Empty => new(Constants.Zero, Constants.Zero, Constants.Zero);
 
         private AnimationData(int hash, int priority, int layerIndex)
         {

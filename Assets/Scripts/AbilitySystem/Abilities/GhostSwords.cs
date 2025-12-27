@@ -18,8 +18,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly AudioSource _appearingSound;
 
-        public GhostSwords(
-            AbilityConfig config,
+        public GhostSwords(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             BattleMetrics battleMetrics,
@@ -27,7 +26,6 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenter.ThrowIfNull();
-
             _throwSound = config.ThrowSound.Instantiate(heroCenter.transform);
             _appearingSound = config.AppearingSound.Instantiate(heroCenter.transform);
 
@@ -36,8 +34,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 GhostSword sword = config.ProjectilePrefab
                     .GetComponentOrThrow<GhostSword>()
                     .Instantiate()
-                    .Initialize(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(BoolStatType.IsPiercing), config.DamageLayer);
+                    .Initialize(config.DamageLayer);
 
+                sword.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(BoolStatType.IsPiercing));
                 sword.Hit += RecordHitResult;
 
                 return sword;

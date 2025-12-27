@@ -13,8 +13,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<WindWall> _pool;
         private readonly Transform _hero;
 
-        public WindFlow(
-            AbilityConfig config,
+        public WindFlow(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             BattleMetrics battleMetrics,
@@ -29,8 +28,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 WindWall wall = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<WindWall>()
-                    .Initialize(config.DamageLayer, CurrentStats.Get(FloatStatType.Damage));
+                    .Initialize(config.DamageLayer);
 
+                wall.SetDamage(CurrentStats.Get(FloatStatType.Damage));
                 wall.Hit += RecordHitResult;
 
                 return wall;

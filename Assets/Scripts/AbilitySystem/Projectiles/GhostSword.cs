@@ -47,9 +47,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
         }
 
-        public GhostSword Initialize(float damage, bool isPiercing, LayerMask damageLayer)
+        public GhostSword Initialize(LayerMask damageLayer)
         {
-            SetStats(damage, isPiercing);
             _damageLayer = damageLayer.ThrowIfNull();
 
             return this;

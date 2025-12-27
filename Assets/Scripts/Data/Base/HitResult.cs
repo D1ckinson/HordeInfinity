@@ -8,10 +8,7 @@ namespace Assets.Scripts.Data.Base
         public readonly bool IsKilled;
 
         public HitResult(float dealtDamage, bool isKilled)
-        {
-            DealtDamage = (int)dealtDamage.ThrowIfNegative();
-            IsKilled = isKilled;
-        }
+            : this((int)dealtDamage, isKilled) { }
 
         public HitResult(int dealtDamage, bool isKilled)
         {

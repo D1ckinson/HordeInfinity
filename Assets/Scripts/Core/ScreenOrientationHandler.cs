@@ -17,9 +17,7 @@ namespace Assets.Scripts.Core
         public ScreenOrientationHandler(CinemachineVirtualCamera virtualCamera, CameraOffsetSettings offsetSettings)
         {
             _offsetSettings = offsetSettings;
-            _transposer = virtualCamera
-                .ThrowIfNull()
-                .GetCinemachineComponent<CinemachineTransposer>();
+            _transposer = virtualCamera.ThrowIfNull().GetCinemachineComponent<CinemachineTransposer>();
 
             _aspect = (float)Screen.width / Screen.height;
             _transposer.m_FollowOffset = GetOffset();
@@ -49,8 +47,7 @@ namespace Assets.Scripts.Core
         {
             _tween?.Kill();
 
-            _tween = DOTween.To(
-                () => _transposer.m_FollowOffset,
+            _tween = DOTween.To(() => _transposer.m_FollowOffset,
                 value => _transposer.m_FollowOffset = value,
                 offset, _offsetSettings.TransitionDuration);
         }

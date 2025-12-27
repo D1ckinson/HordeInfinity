@@ -47,6 +47,18 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
         public event Action<Vector3> DirectionChanged;
         public event Action BackPressed;
 
+        public void Enable()
+        {
+            _inputControls.Enable();
+            _joystickCanvas.SetActive(true);
+        }
+
+        public void Disable()
+        {
+            _inputControls.Disable();
+            _joystickCanvas.SetActive(false);
+        }
+
         private void OnMovePerformed(InputAction.CallbackContext context)
         {
             Vector2 direction = context.ReadValue<Vector2>();
@@ -89,18 +101,6 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
         private void OnPausePerformed(InputAction.CallbackContext _)
         {
             BackPressed?.Invoke();
-        }
-
-        public void Enable()
-        {
-            _inputControls.Enable();
-            _joystickCanvas.SetActive(true);
-        }
-
-        public void Disable()
-        {
-            _inputControls.Disable();
-            _joystickCanvas.SetActive(false);
         }
     }
 }

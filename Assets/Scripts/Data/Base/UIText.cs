@@ -210,7 +210,6 @@ namespace Assets.Scripts.Data.Base
                 [BuffType.Armor] = "Damage resistance"
             };
 
-
             _floatStatName = new()
             {
                 [FloatStatType.Cooldown] = "Cooldown",

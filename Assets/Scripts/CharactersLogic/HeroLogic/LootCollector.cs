@@ -52,8 +52,7 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             _loots.Add(loot);
         }
 
-        public void Initialize(
-            IValueContainer attractionRadius,
+        public void Initialize(IValueContainer attractionRadius,
             float pullSpeed,
             IWalletService wallet,
             HeroLevel heroLevel)

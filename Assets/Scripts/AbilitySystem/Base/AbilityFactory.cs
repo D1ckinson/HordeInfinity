@@ -22,8 +22,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         private readonly ITimeService _timeService;
         private readonly BattleMetrics _battleMetrics;
 
-        public AbilityFactory(
-            AbilityConfig[] configs,
+        public AbilityFactory(AbilityConfig[] configs,
             Transform hero,
             Transform heroCenter,
             Dictionary<AbilityType, int> abilityUnlockLevel,

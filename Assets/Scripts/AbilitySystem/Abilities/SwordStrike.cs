@@ -10,15 +10,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 {
     public class SwordStrike : Ability
     {
+        private const int MaxTargetsCount = 50;
+
         private readonly ParticleSystem _swingEffect;
         private readonly LayerMask _damageLayer;
-        private readonly Collider[] _colliders = new Collider[50];
+        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
         private readonly Transform _heroCenter;
         private readonly Animator _animator;
         private readonly AudioSource _audioSource;
 
-        public SwordStrike(
-            AbilityConfig config,
+        public SwordStrike(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             Animator animator,

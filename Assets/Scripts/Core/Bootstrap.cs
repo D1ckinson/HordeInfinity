@@ -35,7 +35,8 @@ namespace Assets.Scripts.Core
             IWalletService walletService = new WalletService(playerData.Wallet);
 
             GameAreaSettings gameAreaSettings = _gameConfig.GameAreaSettings;
-            HeroComponents hero = _gameConfig.HeroConfig.Prefab
+            HeroComponents hero = _gameConfig.HeroConfig
+                .Prefab
                 .Instantiate(gameAreaSettings.Center, Quaternion.identity)
                 .GetComponentOrThrow<HeroComponents>()
                 .Initialize(inputService, _gameConfig.HeroConfig, heroLevel, walletService);
@@ -43,13 +44,20 @@ namespace Assets.Scripts.Core
             PresetCamera(hero);
 
             LootSpawner lootSpawner = new(_gameConfig.Loots, _gameConfig.LootSpawnSettings);
-            EnemyFactory enemyFactory = new(_gameConfig.EnemiesConfigs, lootSpawner,
-                hero.transform, _gameConfig.SocialConfig);
+            EnemyFactory enemyFactory = new(_gameConfig.EnemiesConfigs,
+                lootSpawner,
+                hero.transform,
+                _gameConfig.SocialConfig);
 
             AbilityConfig[] abilityConfigs = _gameConfig.AbilityConfigs;
-
-            AbilityFactory abilityFactory = new(abilityConfigs, hero.transform, hero.Center, playerData.AbilityUnlockLevel,
-                playerData.BattleMetrics, lootSpawner, hero.Animator, timeService);
+            AbilityFactory abilityFactory = new(abilityConfigs,
+                hero.transform,
+                hero.Center,
+                playerData.AbilityUnlockLevel,
+                playerData.BattleMetrics,
+                lootSpawner,
+                hero.Animator,
+                timeService);
 
             BuffConfig[] buffConfigs = _gameConfig.BuffConfigs;
             BuffFactory buffFactory = new(buffConfigs, hero);
@@ -66,15 +74,28 @@ namespace Assets.Scripts.Core
                 hero.transform, upgrader, upgradeGenerator, _uIConfig.LevelUpButton);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
-            EnemySpawner enemySpawner = new(enemyFactory, hero.transform, _gameConfig.SpawnTypeByTimes,
-                _gameConfig.EnemySpawnerSettings, _gameConfig.GameAreaSettings);
+            EnemySpawner enemySpawner = new(enemyFactory,
+                hero.transform,
+                _gameConfig.SpawnTypeByTimes,
+                _gameConfig.EnemySpawnerSettings,
+                _gameConfig.GameAreaSettings);
 
             StateMachine stateMachine = new();
 
             stateMachine
                 .AddState(new MenuState(stateMachine, uiFactory, _gameConfig.MenuMusic.Instantiate(hero.transform)))
-                .AddState(new GameState(stateMachine, hero, enemySpawner, abilityFactory, uiFactory,
-                playerData, inputService, timeService, levelUpHandler, _gameConfig.BackgroundMusic, bookSpawner, adRewarder));
+                .AddState(new GameState(stateMachine,
+                hero,
+                enemySpawner,
+                abilityFactory,
+                uiFactory,
+                playerData,
+                inputService,
+                timeService,
+                levelUpHandler,
+                _gameConfig.BackgroundMusic,
+                bookSpawner,
+                adRewarder));
 
             stateMachine.SetState<MenuState>();
         }

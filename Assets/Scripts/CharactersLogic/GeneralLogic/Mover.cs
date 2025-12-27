@@ -13,8 +13,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
 
         private Vector3 _direction;
 
-        public Mover(
-            ITellDirection directionSource,
+        public Mover(ITellDirection directionSource,
             Rigidbody rigidbody,
             Animator animator,
             ValueContainer speed)

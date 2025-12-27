@@ -21,14 +21,13 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Collider[] _colliders = new Collider[20];
         private readonly LayerMask _damageLayer;
 
-        public Fireball(
-            AbilityConfig config,
+        public Fireball(AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             ITimeService timeService,
             BattleMetrics battleMetrics,
-            int level = 1) :
-            base(config, abilityUnlockLevel, battleMetrics, level)
+            int level = 1)
+            : base(config, abilityUnlockLevel, battleMetrics, level)
         {
             _heroCenter = heroCenter.ThrowIfNull();
             _damageLayer = config.ThrowIfNull().DamageLayer;
@@ -40,13 +39,12 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
             FireballProjectile CreateProjectile()
             {
-                FireballProjectile projectile = config
-                    .ProjectilePrefab
+                FireballProjectile projectile = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<FireballProjectile>()
-                    .Initialize(_damageLayer, CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range),
-                    _explosionEffectPool, _explosionSoundPool, timeService);
+                    .Initialize(_damageLayer, _explosionEffectPool, _explosionSoundPool, timeService);
 
+                projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
                 projectile.Hit += RecordHitResult;
 
                 return projectile;
@@ -101,8 +99,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void OnStatsUpdate()
         {
-            _projectilePool.ForEach(projectile => projectile.SetStats(CurrentStats.Get(FloatStatType.Damage),
-                CurrentStats.Get(FloatStatType.Range)));
+            _projectilePool.ForEach(projectile =>
+            projectile.SetStats(CurrentStats.Get(FloatStatType.Damage),
+            CurrentStats.Get(FloatStatType.Range)));
         }
     }
 }

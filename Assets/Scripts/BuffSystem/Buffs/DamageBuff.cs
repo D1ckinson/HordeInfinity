@@ -10,7 +10,8 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IEffect _effect;
 
-        public DamageBuff(BuffConfig config, HeroComponents hero, int level = 1) : base(config, hero, level)
+        public DamageBuff(BuffConfig config, HeroComponents hero, int level = 1)
+            : base(config, hero, level)
         {
             _effect = new MultiplyEffect(CalculateValue(), FloatStatType.Damage, Constants.Two);
         }

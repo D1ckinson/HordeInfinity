@@ -11,12 +11,13 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
     public class Bomb : MonoBehaviour, IProjectile
     {
         private const float MidPointFactor = 0.5f;
+        private const int MaxTargetsCount = 20;
+
+        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
 
         [SerializeField][Min(1)] private float _arcHeight = 5f;
         [SerializeField][Min(0.01f)] private float _airTime = 1f;
         [SerializeField][Min(0.01f)] private float _rotationSpeed = 5f;
-
-        private readonly Collider[] _colliders = new Collider[20];
 
         private float _damage;
         private float _explosionRadius;
@@ -37,11 +38,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _currentTween?.Kill();
         }
 
-        public Bomb Initialize(float damage, float explosionRadius, LayerMask damageLayer,
-            Pool<ParticleSystem> visualEffectPool, Pool<AudioSource> soundEffectPool)
+        public Bomb Initialize(LayerMask damageLayer, Pool<ParticleSystem> visualEffectPool, Pool<AudioSource> soundEffectPool)
         {
-            SetStats(damage, explosionRadius);
-
             _visualEffectPool = visualEffectPool.ThrowIfNull();
             _soundEffectPool = soundEffectPool.ThrowIfNull();
             _damageLayer = damageLayer.ThrowIfNull();

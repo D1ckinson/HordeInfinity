@@ -39,8 +39,7 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             _defaultPosition = transform.position;
         }
 
-        public HeroComponents Initialize(
-            ITellDirection directionSource,
+        public HeroComponents Initialize(ITellDirection directionSource,
             CharacterConfig config,
             HeroLevel heroLevel,
             IWalletService wallet)

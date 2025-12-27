@@ -36,8 +36,7 @@ namespace Assets.Scripts.Ui.Windows
 
         private void Disable()
         {
-            _canvasGroup.DOFade(Constants.Zero, FadeTime)
-                    .OnComplete(() => this.SetActive(false));
+            _canvasGroup.DOFade(Constants.Zero, FadeTime).OnComplete(() => this.SetActive(false));
         }
     }
 }

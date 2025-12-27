@@ -34,7 +34,8 @@ namespace Assets.Scripts.Tools.Base
             return value / from;
         }
 
-        public static IEnumerable<T> GetEnums<T>() where T : Enum
+        public static IEnumerable<T> GetEnums<T>()
+            where T : Enum
         {
             return (IEnumerable<T>)Enum.GetValues(typeof(T));
         }

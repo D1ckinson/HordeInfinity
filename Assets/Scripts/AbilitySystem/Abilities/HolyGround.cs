@@ -13,7 +13,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
     {
         private readonly HolyRune _holyRune;
 
-        public HolyGround(AbilityConfig config,
+        public HolyGround(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             ITimeService timeService,

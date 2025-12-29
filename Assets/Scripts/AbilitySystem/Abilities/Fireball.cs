@@ -21,7 +21,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Collider[] _colliders = new Collider[20];
         private readonly LayerMask _damageLayer;
 
-        public Fireball(AbilityConfig config,
+        public Fireball(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             ITimeService timeService,
@@ -100,8 +101,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         protected override void OnStatsUpdate()
         {
             _projectilePool.ForEach(projectile =>
-            projectile.SetStats(CurrentStats.Get(FloatStatType.Damage),
-            CurrentStats.Get(FloatStatType.Range)));
+            projectile.SetStats(
+                CurrentStats.Get(FloatStatType.Damage),
+                CurrentStats.Get(FloatStatType.Range)));
         }
     }
 }

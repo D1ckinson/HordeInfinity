@@ -19,7 +19,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Animator _animator;
         private readonly AudioSource _audioSource;
 
-        public SwordStrike(AbilityConfig config,
+        public SwordStrike(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             Animator animator,

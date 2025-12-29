@@ -25,7 +25,6 @@ namespace Assets.Scripts.BuffSystem.Buffs
             _effect.SetValue(CalculateValue());
         }
 
-
         private float CalculateValue()
         {
             return (float)(Constants.One - Constants.PercentToMultiplier(Value));

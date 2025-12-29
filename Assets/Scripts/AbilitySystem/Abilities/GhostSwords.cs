@@ -18,7 +18,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly AudioSource _appearingSound;
 
-        public GhostSwords(AbilityConfig config,
+        public GhostSwords(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             BattleMetrics battleMetrics,
@@ -48,6 +49,22 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         protected override void Apply()
         {
             CoroutineService.StartCoroutine(SpawnSwords(), this);
+        }
+
+        protected override void OnDispose()
+        {
+            CoroutineService.StopAllCoroutines(this);
+
+            _pool.ForEach(sword => sword.Hit -= RecordHitResult);
+            _pool.DestroyAll();
+
+            _appearingSound.DestroyGameObject();
+            _throwSound.DestroyGameObject();
+        }
+
+        protected override void OnStatsUpdate()
+        {
+            _pool.ForEach(sword => sword.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(BoolStatType.IsPiercing)));
         }
 
         private IEnumerator SpawnSwords()
@@ -94,22 +111,6 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             }
 
             _spawnedSwords.Clear();
-        }
-
-        protected override void OnDispose()
-        {
-            CoroutineService.StopAllCoroutines(this);
-
-            _pool.ForEach(sword => sword.Hit -= RecordHitResult);
-            _pool.DestroyAll();
-
-            _appearingSound.DestroyGameObject();
-            _throwSound.DestroyGameObject();
-        }
-
-        protected override void OnStatsUpdate()
-        {
-            _pool.ForEach(sword => sword.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(BoolStatType.IsPiercing)));
         }
     }
 }

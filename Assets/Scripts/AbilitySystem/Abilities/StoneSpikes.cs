@@ -14,7 +14,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _hero;
         private readonly AudioSource _sound;
 
-        public StoneSpikes(AbilityConfig config,
+        public StoneSpikes(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             BattleMetrics battleMetrics,
@@ -49,7 +50,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
-                Vector3 position = _hero.position + Utilities.GenerateRandomDirection() * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.Range));
+                Vector3 position = _hero.position + (Utilities.GenerateRandomDirection() * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.Range)));
 
                 _pool.Get().Strike(position);
             }

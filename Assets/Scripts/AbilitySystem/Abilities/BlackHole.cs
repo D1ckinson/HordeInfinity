@@ -15,7 +15,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _heroCenter;
         private readonly Pool<ParticleSystem> _effectPool;
 
-        public BlackHole(AbilityConfig config,
+        public BlackHole(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform heroCenter,
             ITimeService timeService,
@@ -34,9 +35,10 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 .Instantiate(false)
                 .Initialize(config.DamageLayer, _effectPool, sound);
 
-            _projectile.SetStats(CurrentStats.Get(FloatStatType.Damage),
-            CurrentStats.Get(FloatStatType.Range),
-            CurrentStats.Get(FloatStatType.PullForce));
+            _projectile.SetStats(
+                CurrentStats.Get(FloatStatType.Damage),
+                CurrentStats.Get(FloatStatType.Range),
+                CurrentStats.Get(FloatStatType.PullForce));
 
             _projectile.Hit += RecordHitResult;
         }
@@ -55,7 +57,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void OnStatsUpdate()
         {
-            _projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range),
+            _projectile.SetStats(
+                CurrentStats.Get(FloatStatType.Damage),
+                CurrentStats.Get(FloatStatType.Range),
                 CurrentStats.Get(FloatStatType.PullForce));
         }
     }

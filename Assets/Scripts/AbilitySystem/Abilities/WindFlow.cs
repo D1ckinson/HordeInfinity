@@ -13,7 +13,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<WindWall> _pool;
         private readonly Transform _hero;
 
-        public WindFlow(AbilityConfig config,
+        public WindFlow(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform hero,
             BattleMetrics battleMetrics,

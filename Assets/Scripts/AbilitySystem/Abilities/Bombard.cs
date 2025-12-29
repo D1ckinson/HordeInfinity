@@ -19,7 +19,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _launchPoint;
         private readonly AudioSource _throwSound;
 
-        public Bombard(AbilityConfig config,
+        public Bombard(
+            AbilityConfig config,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             Transform launchPoint,
             BattleMetrics battleMetrics,
@@ -52,17 +53,6 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             CoroutineService.StartCoroutine(LaunchBombs(), this);
         }
 
-        private IEnumerator LaunchBombs()
-        {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
-            {
-                _bombPool.Get().Fly(_launchPoint.position, GenerateRandomPoint());
-                _throwSound.PlayRandomPitch();
-
-                yield return _delay;
-            }
-        }
-
         protected override void OnDispose()
         {
             CoroutineService.StopAllCoroutines(this);
@@ -75,17 +65,28 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             _visualEffectPool.DestroyAll();
         }
 
+        protected override void OnStatsUpdate()
+        {
+            _bombPool.ForEach(bomb => bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range)));
+        }
+
+        private IEnumerator LaunchBombs()
+        {
+            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            {
+                _bombPool.Get().Fly(_launchPoint.position, GenerateRandomPoint());
+                _throwSound.PlayRandomPitch();
+
+                yield return _delay;
+            }
+        }
+
         private Vector3 GenerateRandomPoint()
         {
             Vector3 distance = Utilities.GenerateRandomDirection() * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.ThrowDistance));
             Vector3 point = _launchPoint.position + distance;
 
             return point;
-        }
-
-        protected override void OnStatsUpdate()
-        {
-            _bombPool.ForEach(bomb => bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range)));
         }
     }
 }

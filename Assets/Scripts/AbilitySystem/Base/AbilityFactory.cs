@@ -22,7 +22,8 @@ namespace Assets.Scripts.AbilitySystem.Base
         private readonly ITimeService _timeService;
         private readonly BattleMetrics _battleMetrics;
 
-        public AbilityFactory(AbilityConfig[] configs,
+        public AbilityFactory(
+            AbilityConfig[] configs,
             Transform hero,
             Transform heroCenter,
             Dictionary<AbilityType, int> abilityUnlockLevel,
@@ -52,7 +53,7 @@ namespace Assets.Scripts.AbilitySystem.Base
                 [AbilityType.IceStaff] = CreateIceStaff,
                 [AbilityType.Shuriken] = CreateShuriken,
                 [AbilityType.Fireball] = CreateFireball,
-                [AbilityType.WindFlow] = CreateWindFlow
+                [AbilityType.WindFlow] = CreateWindFlow,
             };
         }
 

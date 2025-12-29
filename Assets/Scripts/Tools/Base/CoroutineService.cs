@@ -110,6 +110,8 @@ namespace Assets.Scripts.Tools.Base
             }
         }
 
-        private class CoroutineRunner : MonoBehaviour { }
+        private class CoroutineRunner : MonoBehaviour
+        {
+        }
     }
 }

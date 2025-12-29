@@ -10,14 +10,14 @@ namespace Assets.Scripts.Animation
         public readonly int Priority;
         public readonly int LayerIndex;
 
-        public static AnimationData Empty => new(Constants.Zero, Constants.Zero, Constants.Zero);
-
         private AnimationData(int hash, int priority, int layerIndex)
         {
             Hash = hash;
             Priority = priority.ThrowIfNegative();
             LayerIndex = layerIndex.ThrowIfNegative();
         }
+
+        public static AnimationData Empty => new(Constants.Zero, Constants.Zero, Constants.Zero);
 
         public static AnimationData Create(Enum name, int layerIndex)
         {

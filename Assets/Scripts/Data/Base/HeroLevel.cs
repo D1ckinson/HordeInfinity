@@ -20,11 +20,15 @@ namespace Assets.Scripts.Data.Base
         }
 
         public event Action<int> LevelChanged;
+
         public event Action ValueChanged;
 
         public int Level { get; private set; } = 1;
+
         public float Value { get; private set; } = 0;
+
         public float LevelUpValue { get; private set; }
+
         public int LevelUpsCount { get; private set; } = 0;
 
         public void Add(float value)
@@ -91,7 +95,7 @@ namespace Assets.Scripts.Data.Base
 
         private void CalculateTransferValue()
         {
-            _transferValue = DefaultTransferValue + DefaultTransferValue * Level;
+            _transferValue = DefaultTransferValue + (DefaultTransferValue * Level);
         }
     }
 }

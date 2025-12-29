@@ -84,18 +84,19 @@ namespace Assets.Scripts.Core
 
             stateMachine
                 .AddState(new MenuState(stateMachine, uiFactory, _gameConfig.MenuMusic.Instantiate(hero.transform)))
-                .AddState(new GameState(stateMachine,
-                hero,
-                enemySpawner,
-                abilityFactory,
-                uiFactory,
-                playerData,
-                inputService,
-                timeService,
-                levelUpHandler,
-                _gameConfig.BackgroundMusic,
-                bookSpawner,
-                adRewarder));
+                .AddState(new GameState(
+                    stateMachine,
+                    hero,
+                    enemySpawner,
+                    abilityFactory,
+                    uiFactory,
+                    playerData,
+                    inputService,
+                    timeService,
+                    levelUpHandler,
+                    _gameConfig.BackgroundMusic,
+                    bookSpawner,
+                    adRewarder));
 
             stateMachine.SetState<MenuState>();
         }

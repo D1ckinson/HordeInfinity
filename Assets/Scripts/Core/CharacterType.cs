@@ -10,6 +10,6 @@
         Enemy5,
         Enemy6,
         Enemy7,
-        GoldEnemy
+        GoldEnemy,
     }
 }

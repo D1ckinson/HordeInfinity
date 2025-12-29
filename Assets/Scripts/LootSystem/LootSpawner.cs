@@ -58,7 +58,7 @@ namespace Assets.Scripts.LootSystem
             Vector3 offset = new()
             {
                 x = Random.Range(-_settings.MaxOffset, _settings.MaxOffset),
-                z = Random.Range(-_settings.MaxOffset, _settings.MaxOffset)
+                z = Random.Range(-_settings.MaxOffset, _settings.MaxOffset),
             };
 
             return offset;

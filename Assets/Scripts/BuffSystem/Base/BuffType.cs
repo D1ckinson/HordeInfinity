@@ -10,6 +10,6 @@
         Extraction,
         Knowledge,
         Collection,
-        Armor
+        Armor,
     }
 }

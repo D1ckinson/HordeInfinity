@@ -5,9 +5,9 @@ namespace Assets.Scripts.SpellBooks.Base
 {
     public interface IEffect
     {
-        public int Priority { get; }
-
         public event Action ValueChanged;
+
+        public int Priority { get; }
 
         public AbilityStats Apply(AbilityStats stats);
 

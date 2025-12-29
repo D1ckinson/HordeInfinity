@@ -21,7 +21,8 @@ namespace Assets.Scripts.EnemySpawnLogic
 
         private int _socialSaturation;
 
-        public EnemyFactory(CharacterConfig[] enemiesConfigs,
+        public EnemyFactory(
+            CharacterConfig[] enemiesConfigs,
             LootSpawner lootSpawner,
             Transform hero,
             SocialDirectionTellerConfig socialConfig)

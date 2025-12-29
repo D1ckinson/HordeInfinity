@@ -6,9 +6,9 @@ namespace Assets.Scripts.Ui.Windows
 {
     public class FPSWindow : BaseWindow
     {
-        [SerializeField] private TMP_Text _quantityText;
-
         private readonly FPSCalculator _fpsView = new();
+
+        [SerializeField] private TMP_Text _quantityText;
 
         private void Update()
         {

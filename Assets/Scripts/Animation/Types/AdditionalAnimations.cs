@@ -2,6 +2,6 @@
 {
     public enum AdditionalAnimations
     {
-        HitEffect
+        HitEffect,
     }
 }

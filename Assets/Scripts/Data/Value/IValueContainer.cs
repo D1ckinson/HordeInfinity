@@ -4,10 +4,11 @@ namespace Assets.Scripts.Data.Value
 {
     public interface IValueContainer
     {
-        public float DefaultValue { get; }
-        public float Value { get; }
-
         public event Action<ValueContainer> ValueChanged;
+
+        public float DefaultValue { get; }
+
+        public float Value { get; }
 
         public void AddEffect(IValueEffect effect);
 

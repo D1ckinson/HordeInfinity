@@ -9,13 +9,21 @@ namespace Assets.Scripts.Ui.Windows
     public class ShopOption : MonoBehaviour
     {
         [field: SerializeField] public TMP_Text AbilityName { get; private set; }
+
         [field: SerializeField] public TMP_Text UpgradeText { get; private set; }
+
         [field: SerializeField] public TMP_Text Cost { get; private set; }
+
         [field: SerializeField] public TMP_Text LevelText { get; private set; }
+
         [field: SerializeField] public TMP_Text LevelNumber { get; private set; }
+
         [field: SerializeField] public TMP_Text LevelMaxText { get; private set; }
+
         [field: SerializeField] public Image AbilityIcon { get; private set; }
+
         [field: SerializeField] public RectTransform OfferDescription { get; private set; }
+
         [field: SerializeField] public Button UpgradeButton { get; private set; }
 
         public AbilityType AbilityType { get; private set; }

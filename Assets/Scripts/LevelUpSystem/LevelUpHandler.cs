@@ -26,7 +26,8 @@ namespace Assets.Scripts.LevelUpSystem
         private readonly IUpgradeGenerator _upgradeGenerator;
         private readonly LevelUpButton[] _levelUpButtons;
 
-        public LevelUpHandler(HeroLevel heroLevel,
+        public LevelUpHandler(
+            HeroLevel heroLevel,
             LevelUpWindow levelUpWindow,
             ITimeService timeService,
             LootSpawner lootSpawner,
@@ -91,7 +92,7 @@ namespace Assets.Scripts.LevelUpSystem
             {
                 buttonPrefab.Instantiate(_levelUpWindow.Content, false),
                 buttonPrefab.Instantiate(_levelUpWindow.Content, false),
-                buttonPrefab.Instantiate(_levelUpWindow.Content, false)
+                buttonPrefab.Instantiate(_levelUpWindow.Content, false),
             };
 
             foreach (LevelUpButton button in buttons)

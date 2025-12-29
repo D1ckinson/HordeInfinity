@@ -21,6 +21,7 @@ namespace Assets.Scripts.Ui.Windows
         private Action _onHide;
 
         private bool IsVisible => _image.color.a >= VisibleThreshold;
+
         private bool IsHidden => _image.color.a <= HiddenThreshold;
 
         private void Awake()
@@ -43,7 +44,6 @@ namespace Assets.Scripts.Ui.Windows
             _showSequence?.Kill();
             _hideSequence?.Kill();
         }
-
 
         public void Show(Action onComplete = null)
         {

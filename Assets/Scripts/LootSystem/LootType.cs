@@ -3,6 +3,6 @@
     public enum LootType
     {
         Coin,
-        Experience
+        Experience,
     }
 }

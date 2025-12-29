@@ -57,7 +57,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         {
             _currentTween?.Kill();
 
-            Vector3 controlPoint = (from + to) * MidPointFactor + Vector3.up * _arcHeight;
+            Vector3 controlPoint = ((from + to) * MidPointFactor) + (Vector3.up * _arcHeight);
             transform.position = from;
 
             _currentTween = transform.DOPath(new Vector3[] { from, controlPoint, to }, _airTime, PathType.CatmullRom)

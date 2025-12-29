@@ -31,6 +31,8 @@ namespace Assets.Scripts.Ui.Windows
             }
         }
 
-        protected virtual void OnEnableMethod() { }
+        protected virtual void OnEnableMethod()
+        {
+        }
     }
 }

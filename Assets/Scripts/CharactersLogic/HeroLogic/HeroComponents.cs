@@ -16,18 +16,26 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
     [RequireComponent(typeof(Rigidbody))]
     public class HeroComponents : MonoBehaviour
     {
-        [field: SerializeField] public Transform Center { get; private set; }
-        [field: SerializeField] public BuffView BuffView { get; private set; }
-
         private Vector3 _defaultPosition;
 
+        [field: SerializeField] public Transform Center { get; private set; }
+
+        [field: SerializeField] public BuffView BuffView { get; private set; }
+
         public AbilityContainer AbilityContainer { get; } = new();
+
         public BuffContainer BuffContainer { get; } = new();
+
         public Health Health { get; private set; }
+
         public LootCollector LootCollector { get; private set; }
+
         public HeroLevel HeroLevel { get; private set; }
+
         public Animator Animator { get; private set; }
+
         public Mover Mover { get; private set; }
+
         public Rotator Rotator { get; private set; }
 
         private void Awake()
@@ -39,7 +47,8 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             _defaultPosition = transform.position;
         }
 
-        public HeroComponents Initialize(ITellDirection directionSource,
+        public HeroComponents Initialize(
+            ITellDirection directionSource,
             CharacterConfig config,
             HeroLevel heroLevel,
             IWalletService wallet)

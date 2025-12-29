@@ -12,13 +12,19 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
         private Invincibility _invincibility;
 
         public event Action<Health> Died;
+
         public event Action<float> ValueChanged;
 
         public Regenerator Regenerator { get; private set; }
+
         public Resist Resist { get; private set; }
+
         public float DefaultMaxValue { get; private set; }
+
         public float Value { get; private set; }
+
         public float MaxValue { get; private set; }
+
         private bool IsDead => Value <= Constants.Zero;
 
         private void Awake()
@@ -38,7 +44,8 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             Regenerator.Stop();
         }
 
-        public void Initialize(float maxValue,
+        public void Initialize(
+            float maxValue,
             Invincibility invincibility,
             Regenerator regenerator,
             Resist resist)

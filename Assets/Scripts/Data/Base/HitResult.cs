@@ -8,7 +8,9 @@ namespace Assets.Scripts.Data.Base
         public readonly bool IsKilled;
 
         public HitResult(float dealtDamage, bool isKilled)
-            : this((int)dealtDamage, isKilled) { }
+            : this((int)dealtDamage, isKilled)
+        {
+        }
 
         public HitResult(int dealtDamage, bool isKilled)
         {

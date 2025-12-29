@@ -18,6 +18,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         }
 
         public Collider Target { get; private set; }
+
         public LayerMask DamageLayer { get; }
 
         public void FindTarget(Vector3 fromPosition)

@@ -17,7 +17,8 @@ namespace Assets.Scripts.EnemySpawnLogic
         private int _spawnTypeIndex = -1;
         private float _currentDelay;
 
-        public EnemySpawner(EnemyFactory enemyFactory,
+        public EnemySpawner(
+            EnemyFactory enemyFactory,
             Transform hero,
             SpawnTypeByTime[] spawnTypeByTime,
             EnemySpawnerSettings settings,
@@ -95,7 +96,7 @@ namespace Assets.Scripts.EnemySpawnLogic
             int time = _spawnTypeByTime[nextIndex].Time;
             _spawnTypeIndex = nextIndex;
 
-            _currentDelay = Mathf.Max(_settings.Delay - _settings.DelayDecreaseValue * _spawnTypeIndex, _settings.MinDelay);
+            _currentDelay = Mathf.Max(_settings.Delay - (_settings.DelayDecreaseValue * _spawnTypeIndex), _settings.MinDelay);
 
             TimerService.StartTimer(time, SetSpawnType, this, true);
             TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);

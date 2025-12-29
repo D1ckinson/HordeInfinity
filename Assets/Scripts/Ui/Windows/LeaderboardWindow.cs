@@ -12,6 +12,7 @@ namespace Assets.Scripts.Ui.Windows
         [SerializeField] private TMP_Text _leadersText;
 
         [field: SerializeField] public Button ExitButton { get; private set; }
+
         [field: SerializeField] public LeaderboardYG Leaderboard { get; private set; }
 
         private void Awake()

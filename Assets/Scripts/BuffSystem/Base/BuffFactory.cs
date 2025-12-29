@@ -28,7 +28,7 @@ namespace Assets.Scripts.BuffSystem.Base
                 [BuffType.Extraction] = CreateExtractionBuff,
                 [BuffType.Knowledge] = CreateKnowledgeBuff,
                 [BuffType.Collection] = CreateCollectionBuff,
-                [BuffType.Armor] = CreateArmorBuff
+                [BuffType.Armor] = CreateArmorBuff,
             };
         }
 

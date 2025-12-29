@@ -22,11 +22,13 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
         private IWalletService _wallet;
         private HeroLevel _heroLevel;
 
-        public LootAffecter LootAffecter { get; } = new();
-        public IValueContainer AttractionRadius { get; private set; }
-        public float CollectedGold { get; private set; }
-
         public event Action<int> GoldValueChanged;
+
+        public LootAffecter LootAffecter { get; } = new();
+
+        public IValueContainer AttractionRadius { get; private set; }
+
+        public float CollectedGold { get; private set; }
 
         private void Awake()
         {
@@ -52,7 +54,8 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             _loots.Add(loot);
         }
 
-        public void Initialize(IValueContainer attractionRadius,
+        public void Initialize(
+            IValueContainer attractionRadius,
             float pullSpeed,
             IWalletService wallet,
             HeroLevel heroLevel)

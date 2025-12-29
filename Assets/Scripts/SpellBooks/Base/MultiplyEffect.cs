@@ -19,9 +19,9 @@ namespace Assets.Scripts.SpellBooks.Base
             Priority = priority;
         }
 
-        [field: SerializeField][field: Min(0)] public int Priority { get; private set; }
-
         public event Action ValueChanged;
+
+        [field: SerializeField][field: Min(0)] public int Priority { get; private set; }
 
         public AbilityStats Apply(AbilityStats stats)
         {

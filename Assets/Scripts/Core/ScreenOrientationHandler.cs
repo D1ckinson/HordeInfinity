@@ -47,9 +47,11 @@ namespace Assets.Scripts.Core
         {
             _tween?.Kill();
 
-            _tween = DOTween.To(() => _transposer.m_FollowOffset,
+            _tween = DOTween.To(
+                () => _transposer.m_FollowOffset,
                 value => _transposer.m_FollowOffset = value,
-                offset, _offsetSettings.TransitionDuration);
+                offset,
+                _offsetSettings.TransitionDuration);
         }
 
         private Vector3 GetOffset()

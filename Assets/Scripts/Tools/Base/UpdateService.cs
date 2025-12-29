@@ -19,7 +19,9 @@ namespace Assets.Scripts.Tools.Base
         }
 
         private static event Action<float> OnTimeUpdate;
+
         private static event Action OnUpdate;
+
         private static event Action<float> OnFixedUpdate;
 
         public static void RegisterUpdate(Action<float> updateMethod)

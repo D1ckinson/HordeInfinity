@@ -17,9 +17,13 @@ namespace Assets.Scripts.BuffSystem.Base
         }
 
         public BuffType Type => _config.Type;
+
         public bool IsMaxed => Level == _config.MaxLevel;
+
         public int Level { get; private set; }
+
         public int Value { get; private set; }
+
         public HeroComponents Hero { get; private set; }
 
         public void LevelUp()

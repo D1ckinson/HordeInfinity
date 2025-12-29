@@ -7,6 +7,7 @@ namespace Assets.Scripts.LootSystem
     public class Loot : MonoBehaviour
     {
         [field: SerializeField][field: Min(1)] public int Value { get; private set; } = 1;
+
         [field: SerializeField] public LootType Type { get; private set; }
 
         public Rigidbody Rigidbody { get; private set; }

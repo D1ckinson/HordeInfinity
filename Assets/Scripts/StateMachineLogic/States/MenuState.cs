@@ -15,7 +15,7 @@ namespace Assets.Scripts.StateMachineLogic.States
         private readonly AudioSource _backgroundMusic;
         private readonly float _musicVolume;
 
-        public MenuState(StateMachine stateMachine, UiFactory uiFactory, AudioSource music) 
+        public MenuState(StateMachine stateMachine, UiFactory uiFactory, AudioSource music)
             : base(stateMachine)
         {
             _uiFactory = uiFactory.ThrowIfNull();
@@ -46,6 +46,20 @@ namespace Assets.Scripts.StateMachineLogic.States
             menuWindow.LeaderboardButton.Subscribe(ShowLeaderboard);
         }
 
+        public override void Exit()
+        {
+            _uiFactory.Create<ShopWindow>(false).ExitButton.Unsubscribe(ShowMenu);
+            _uiFactory.Create<LeaderboardWindow>(false).ExitButton.Unsubscribe(ShowMenu);
+
+            MenuWindow menuWindow = _uiFactory.Create<MenuWindow>(false);
+            menuWindow.ShopButton.Unsubscribe(ShowShop);
+            menuWindow.PlayButton.Unsubscribe(SetState<GameState>);
+            menuWindow.LeaderboardButton.Unsubscribe(ShowLeaderboard);
+
+            CoroutineService.StopAllCoroutines(this);
+            CoroutineService.StartCoroutine(TurnOffMusic(), this);
+        }
+
         private void ShowMenu()
         {
             _uiFactory.Create<MenuWindow>();
@@ -60,20 +74,6 @@ namespace Assets.Scripts.StateMachineLogic.States
         {
             LeaderboardWindow leaderboard = _uiFactory.Create<LeaderboardWindow>();
             leaderboard.Leaderboard.UpdateLB();
-        }
-
-        public override void Exit()
-        {
-            _uiFactory.Create<ShopWindow>(false).ExitButton.Unsubscribe(ShowMenu);
-            _uiFactory.Create<LeaderboardWindow>(false).ExitButton.Unsubscribe(ShowMenu);
-
-            MenuWindow menuWindow = _uiFactory.Create<MenuWindow>(false);
-            menuWindow.ShopButton.Unsubscribe(ShowShop);
-            menuWindow.PlayButton.Unsubscribe(SetState<GameState>);
-            menuWindow.LeaderboardButton.Unsubscribe(ShowLeaderboard);
-
-            CoroutineService.StopAllCoroutines(this);
-            CoroutineService.StartCoroutine(TurnOffMusic(), this);
         }
 
         private IEnumerator TurnOnMusic()

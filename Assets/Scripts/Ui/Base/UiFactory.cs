@@ -22,7 +22,8 @@ namespace Assets.Scripts.Ui.Base
         private readonly LootCollector _lootCollector;
         private readonly IWalletService _walletService;
 
-        public UiFactory(UIConfig uIConfig,
+        public UiFactory(
+            UIConfig uIConfig,
             AbilityConfig[] abilityConfigs,
             HeroLevel heroLevel,
             PlayerData playerData,
@@ -47,7 +48,7 @@ namespace Assets.Scripts.Ui.Base
                 [typeof(PauseWindow)] = CreatePauseWindow,
                 [typeof(GameWindow)] = CreateGameWindow,
                 [typeof(ShopWindow)] = CreateShopWindow,
-                [typeof(LevelUpWindow)] = CreateLevelUpWindow
+                [typeof(LevelUpWindow)] = CreateLevelUpWindow,
             };
         }
 

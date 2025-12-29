@@ -7,6 +7,6 @@
         Range,
         HealthPercent,
         PullForce,
-        ThrowDistance
+        ThrowDistance,
     }
 }

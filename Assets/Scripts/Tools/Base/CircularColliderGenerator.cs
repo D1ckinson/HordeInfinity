@@ -13,6 +13,8 @@ namespace Assets.Scripts.Tools.Base
         private const int GizmoSegments = 32;
         private const float GizmoCubeSize = 0.3f;
 
+        private readonly List<GameObject> _colliderObjects = new();
+
         [Header("Circle Settings")]
         [SerializeField] private float _radius = 5f;
         [SerializeField][Range(MinCollidersCount, MaxCollidersCount)] private int _colliderCount = 8;
@@ -23,8 +25,6 @@ namespace Assets.Scripts.Tools.Base
         [SerializeField] private bool _showGizmos = true;
         [SerializeField] private Color _gizmoColor = Color.green;
         [SerializeField] private Color _colliderGizmoColor = Color.red;
-
-        private readonly List<GameObject> _colliderObjects = new();
 
         [ContextMenu("Generate Colliders")]
         public void GenerateColliders()
@@ -129,7 +129,7 @@ namespace Assets.Scripts.Tools.Base
             Debug.Log("Cleared all colliders");
         }
 
-        void OnValidate()
+        private void OnValidate()
         {
             _radius = Mathf.Max(MinRadius, _radius);
             _colliderCount = Mathf.Clamp(_colliderCount, MinCollidersCount, MaxCollidersCount);
@@ -137,9 +137,12 @@ namespace Assets.Scripts.Tools.Base
             _colliderDepth = Mathf.Max(MinCollidersDepth, _colliderDepth);
         }
 
-        void OnDrawGizmos()
+        private void OnDrawGizmos()
         {
-            if (!_showGizmos) return;
+            if (_showGizmos == false)
+            {
+                return;
+            }
 
             Gizmos.color = _gizmoColor;
             Gizmos.matrix = transform.localToWorldMatrix;
@@ -178,25 +181,6 @@ namespace Assets.Scripts.Tools.Base
             }
         }
 
-        private void DrawColliderGizmo(Vector3 center, float angle, float width, float height, float depth)
-        {
-            Matrix4x4 originalMatrix = Gizmos.matrix;
-
-            Matrix4x4 colliderMatrix = Matrix4x4.TRS(
-                transform.TransformPoint(center),
-                transform.rotation * Quaternion.Euler(0, angle, 0),
-                Vector3.one
-            );
-
-            Gizmos.matrix = colliderMatrix;
-
-            Vector3 colliderCenter = new(0, 0, -depth * 0.5f);
-            Vector3 colliderSize = new(width, height, depth);
-
-            Gizmos.DrawWireCube(colliderCenter, colliderSize);
-            Gizmos.matrix = originalMatrix;
-        }
-
         [ContextMenu("Check Existing Colliders")]
         public void CheckExistingColliders()
         {
@@ -211,6 +195,24 @@ namespace Assets.Scripts.Tools.Base
             }
 
             Debug.Log($"Found {existingCount} existing colliders");
+        }
+
+        private void DrawColliderGizmo(Vector3 center, float angle, float width, float height, float depth)
+        {
+            Matrix4x4 originalMatrix = Gizmos.matrix;
+
+            Matrix4x4 colliderMatrix = Matrix4x4.TRS(
+                transform.TransformPoint(center),
+                transform.rotation * Quaternion.Euler(0, angle, 0),
+                Vector3.one);
+
+            Gizmos.matrix = colliderMatrix;
+
+            Vector3 colliderCenter = new(0, 0, -depth * 0.5f);
+            Vector3 colliderSize = new(width, height, depth);
+
+            Gizmos.DrawWireCube(colliderCenter, colliderSize);
+            Gizmos.matrix = originalMatrix;
         }
     }
 }

@@ -12,6 +12,7 @@ namespace Assets.Scripts.BuffSystem.Base
         public Sprite Icon;
 
         [field: SerializeField] public bool IsMultiplier { get; private set; } = false;
+
         [field: SerializeField] public bool IsPositive { get; private set; } = true;
 
         public int MaxLevel => _value.Length;

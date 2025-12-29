@@ -41,7 +41,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             TimerService.StopTimer(this, Explode);
         }
 
-        public FireballProjectile Initialize(LayerMask damageLayer,
+        public FireballProjectile Initialize(
+            LayerMask damageLayer,
             Pool<ParticleSystem> explosionEffectPool,
             Pool<AudioSource> explosionSoundPool,
             ITimeService timeService)

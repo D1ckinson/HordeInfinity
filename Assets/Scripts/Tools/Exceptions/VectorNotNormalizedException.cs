@@ -2,5 +2,7 @@
 
 namespace Assets.Scripts.Tools.Exceptions
 {
-    public class VectorNotNormalizedException : ArgumentException { }
+    public class VectorNotNormalizedException : ArgumentException
+    {
+    }
 }

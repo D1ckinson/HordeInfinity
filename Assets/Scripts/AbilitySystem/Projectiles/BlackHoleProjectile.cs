@@ -80,7 +80,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
                     continue;
                 }
 
-                float damage = (_baseDamage + _damage * _enemies.Count) * Time.fixedDeltaTime;
+                float damage = (_baseDamage + (_damage * _enemies.Count)) * Time.fixedDeltaTime;
                 Hit?.Invoke(enemy.Health.TakeDamage(damage));
 
                 Vector3 directionToCenter = (transform.position - enemy.transform.position).normalized;
@@ -123,7 +123,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void SetShape()
         {
-            float radius = _radius + _radiusForEnemy * _enemies.Count;
+            float radius = _radius + (_radiusForEnemy * _enemies.Count);
 
             _effectZone.radius = radius;
             _effectPool?.ForEach(effect => effect.SetShapeRadius(radius));

@@ -7,6 +7,7 @@ namespace Assets.Scripts.Ui.Windows
     public class PauseWindow : BaseWindow
     {
         [field: SerializeField] public Button ContinueButton { get; private set; }
+
         [field: SerializeField] public Button ExitButton { get; private set; }
 
         private void Awake()

@@ -35,7 +35,7 @@ namespace Assets.Scripts.Tools.Base
 
             Vector3 CalculatePoint(float angle)
             {
-                Vector3 point = center + new Vector3(Mathf.Cos(angle), Zero, Mathf.Sin(angle)) * radius;
+                Vector3 point = center + (new Vector3(Mathf.Cos(angle), Zero, Mathf.Sin(angle)) * radius);
 
                 return point;
             }
@@ -55,16 +55,16 @@ namespace Assets.Scripts.Tools.Base
             Vector3 rightDirection = Quaternion.Euler(Zero, halfAngle, Zero) * direction;
             Vector3 leftDirection = Quaternion.Euler(Zero, -halfAngle, Zero) * direction;
 
-            Gizmos.DrawLine(center, center + rightDirection * radius);
-            Gizmos.DrawLine(center, center + leftDirection * radius);
+            Gizmos.DrawLine(center, center + (rightDirection * radius));
+            Gizmos.DrawLine(center, center + (leftDirection * radius));
 
             float angleStep = angle / ConeSegmentsCount;
-            Vector3 previousPoint = center + leftDirection * radius;
+            Vector3 previousPoint = center + (leftDirection * radius);
 
             for (int i = One; i <= ConeSegmentsCount; i++)
             {
                 float currentAngle = -halfAngle + angleStep * i;
-                Vector3 nextPoint = center + Quaternion.Euler(Zero, currentAngle, Zero) * direction * radius;
+                Vector3 nextPoint = center + (Quaternion.Euler(Zero, currentAngle, Zero) * direction * radius);
 
                 Gizmos.DrawLine(previousPoint, nextPoint);
 

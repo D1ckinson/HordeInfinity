@@ -29,7 +29,8 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             }
         }
 
-        public void Initialize(Health health,
+        public void Initialize(
+            Health health,
             Mover mover,
             Rotator rotator,
             LootSpawner lootSpawner,

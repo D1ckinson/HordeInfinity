@@ -15,8 +15,11 @@ namespace Assets.Scripts.Ui.Windows
         [SerializeField] private TMP_Text _menuText;
 
         [field: SerializeField] public TMP_Text CoinsQuantity { get; private set; }
+
         [field: SerializeField] public TMP_Text MinutesQuantity { get; private set; }
+
         [field: SerializeField] public Button ContinueForAddButton { get; private set; }
+
         [field: SerializeField] public Button BackToMenuButton { get; private set; }
 
         private void Awake()

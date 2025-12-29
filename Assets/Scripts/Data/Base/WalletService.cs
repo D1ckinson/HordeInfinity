@@ -12,9 +12,9 @@ namespace Assets.Scripts.Data.Base
             _wallet = wallet.ThrowIfNull();
         }
 
-        public int CoinsQuantity => _wallet.Value;
-
         public event Action<int> ValueChanged;
+
+        public int CoinsQuantity => _wallet.Value;
 
         public void Add(int value)
         {

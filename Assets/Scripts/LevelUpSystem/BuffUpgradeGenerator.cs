@@ -62,7 +62,7 @@ namespace Assets.Scripts.LevelUpSystem
 
             List<string> statsDescription = new()
             {
-                $"{UIText.BuffStatDescription[type]} {sign}{statDescription}"
+                $"{UIText.BuffStatDescription[type]} {sign}{statDescription}",
             };
 
             return new(type, level, statsDescription, config.Icon, UIText.BuffName[type]);

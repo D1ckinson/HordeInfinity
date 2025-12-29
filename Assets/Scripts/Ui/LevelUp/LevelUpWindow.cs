@@ -13,7 +13,9 @@ namespace Assets.Scripts.Ui.LevelUp
         [SerializeField] private TMP_Text _claimAllButtonText;
 
         [field: SerializeField] public Transform Content { get; private set; }
+
         [field: SerializeField] public Button RerollButton { get; private set; }
+
         [field: SerializeField] public Button ClaimAllButton { get; private set; }
 
         private void Awake()

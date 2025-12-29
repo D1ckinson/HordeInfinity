@@ -8,9 +8,9 @@ namespace Assets.Scripts.SpellBooks.Books
 {
     public class MagnetBook : SpellBook
     {
-        [SerializeField][Min(1f)] private float _additionalRadius = 150f;
-
         private readonly WaitForSeconds _wait = new(1);
+
+        [SerializeField][Min(1f)] private float _additionalRadius = 150f;
 
         protected override void Apply(HeroComponents hero)
         {

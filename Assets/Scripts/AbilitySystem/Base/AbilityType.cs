@@ -12,6 +12,6 @@
         IceStaff,
         Shuriken,
         Fireball,
-        WindFlow
+        WindFlow,
     }
 }

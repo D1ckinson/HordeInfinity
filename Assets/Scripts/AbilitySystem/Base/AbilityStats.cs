@@ -83,8 +83,8 @@ namespace Assets.Scripts.AbilitySystem.Base
             {
                 BoolStatType statType = boolStatTypes.ElementAt(i);
 
-                if (_boolStats.TryGetValue(statType, out bool currentValue) == false 
-                    || stats._boolStats.TryGetValue(statType, out bool nextValue) == false 
+                if (_boolStats.TryGetValue(statType, out bool currentValue) == false
+                    || stats._boolStats.TryGetValue(statType, out bool nextValue) == false
                     || currentValue == nextValue)
                 {
                     continue;
@@ -108,6 +108,15 @@ namespace Assets.Scripts.AbilitySystem.Base
             return description;
         }
 
+        public void Multiply(FloatStatType type, float multiplier)
+        {
+            if (_floatStats.TryGetValue(type, out float stat))
+            {
+                stat *= multiplier;
+                _floatStats[type] = stat;
+            }
+        }
+
         private void AddIfNotZero(List<string> list, string statName, float value)
         {
             if (value == Constants.Zero)
@@ -120,15 +129,6 @@ namespace Assets.Scripts.AbilitySystem.Base
                 : value.ToString("+0.0;-0.0");
 
             list.Add($"{statName} {formattedValue}");
-        }
-
-        public void Multiply(FloatStatType type, float multiplier)
-        {
-            if (_floatStats.TryGetValue(type, out float stat))
-            {
-                stat *= multiplier;
-                _floatStats[type] = stat;
-            }
         }
     }
 }

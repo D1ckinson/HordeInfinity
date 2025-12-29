@@ -7,6 +7,6 @@
         Attack,
         Die,
         DieRecover,
-        HitEffect
+        HitEffect,
     }
 }

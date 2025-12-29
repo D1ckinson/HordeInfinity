@@ -28,8 +28,6 @@ namespace Assets.Scripts.SpellBooks.Base
             }
         }
 
-        protected abstract void Apply(HeroComponents hero);
-
         private void OnEnable()
         {
             _startPosition = transform.position;
@@ -41,9 +39,11 @@ namespace Assets.Scripts.SpellBooks.Base
             _duration += Time.deltaTime;
 
             float yOffset = Mathf.Sin(_duration * _floatSpeed) * _floatHeight;
-            transform.position = _startPosition + Vector3.up * yOffset;
+            transform.position = _startPosition + (Vector3.up * yOffset);
 
             transform.Rotate(0, _rotationSpeed * Time.deltaTime, Constants.Zero);
         }
+
+        protected abstract void Apply(HeroComponents hero);
     }
 }

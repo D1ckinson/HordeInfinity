@@ -36,7 +36,8 @@ namespace Assets.Scripts.StateMachineLogic.States
         private readonly AdRewarder _adRewarder;
         private readonly AdEnabler _adEnabler;
 
-        public GameState(StateMachine stateMachine,
+        public GameState(
+            StateMachine stateMachine,
             HeroComponents heroComponents,
             EnemySpawner enemySpawner,
             AbilityFactory abilityFactory,
@@ -47,7 +48,7 @@ namespace Assets.Scripts.StateMachineLogic.States
             LevelUpHandler levelUpHandler,
             AudioSource backgroundMusic,
             SpellBookSpawner bookSpawner,
-            AdRewarder adRewarder) 
+            AdRewarder adRewarder)
             : base(stateMachine)
         {
             _hero = heroComponents.ThrowIfNull();

@@ -2,6 +2,6 @@
 {
     public enum BoolStatType
     {
-        IsPiercing
+        IsPiercing,
     }
 }

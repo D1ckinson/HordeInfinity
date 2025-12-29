@@ -16,7 +16,8 @@ namespace Assets.Scripts.LevelUpSystem
 
         private List<AbilityType> _availableAbilities;
 
-        public AbilityUpgradeGenerator(AbilityContainer container,
+        public AbilityUpgradeGenerator(
+            AbilityContainer container,
             Dictionary<AbilityType, int> abilityUnlockLevel,
             AbilityConfig[] configs)
         {

@@ -13,7 +13,8 @@ namespace Assets.Scripts.LevelUpSystem
         public readonly Sprite Icon;
         public readonly string Name;
 
-        public UpgradeOption(Enum type,
+        public UpgradeOption(
+            Enum type,
             int level,
             List<string> statsDescription,
             Sprite icon,

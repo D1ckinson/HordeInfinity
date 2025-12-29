@@ -45,6 +45,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
         }
 
         public event Action<Vector3> DirectionChanged;
+
         public event Action BackPressed;
 
         public void Enable()
@@ -85,9 +86,9 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 
         private void ToggleJoystick()
         {
-            bool IsTimeStop = _timeService.TimeScale == Constants.Zero;
+            bool isTimeStop = _timeService.TimeScale == Constants.Zero;
 
-            _joystickCanvas.SetActive(IsTimeStop == false);
+            _joystickCanvas.SetActive(isTimeStop == false);
         }
 
         private void ToggleJoystick(bool isStopping)

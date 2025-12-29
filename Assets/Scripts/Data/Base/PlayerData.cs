@@ -33,7 +33,7 @@ namespace Assets.Scripts.Data.Base
                 [AbilityType.IceStaff] = 0,
                 [AbilityType.Shuriken] = 0,
                 [AbilityType.Fireball] = 0,
-                [AbilityType.WindFlow] = 0
+                [AbilityType.WindFlow] = 0,
             };
 
             UnlockDamage = new()

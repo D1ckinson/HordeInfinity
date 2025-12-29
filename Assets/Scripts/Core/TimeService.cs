@@ -12,15 +12,16 @@ namespace Assets.Scripts.Core
 
         private readonly float _originalFixedDeltaTime;
 
-        public float TimeScale => Time.timeScale;
-
         public TimeService()
         {
             _originalFixedDeltaTime = Time.fixedDeltaTime;
         }
 
         public event Action TimeChanged;
+
         public event Action<bool> TimeChanging;
+
+        public float TimeScale => Time.timeScale;
 
         public void Pause()
         {

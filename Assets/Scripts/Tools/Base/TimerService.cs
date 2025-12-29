@@ -44,7 +44,7 @@ namespace Assets.Scripts.Tools.Base
                 Elapsed = Zero,
                 OnComplete = onComplete,
                 IsLooping = isLooping,
-                Owner = owner
+                Owner = owner,
             };
 
             _activeTimers.Add(key, timerData);
@@ -71,7 +71,7 @@ namespace Assets.Scripts.Tools.Base
                 Elapsed = Zero,
                 OnComplete = null,
                 IsLooping = true,
-                Owner = owner
+                Owner = owner,
             };
 
             _ownerTimers.Add(owner, timerData);
@@ -103,7 +103,7 @@ namespace Assets.Scripts.Tools.Base
                 OnComplete = onComplete,
                 OnUpdate = onUpdate,
                 IsLooping = isLooping,
-                Owner = owner
+                Owner = owner,
             };
 
             _activeTimers.Add(key, timerData);

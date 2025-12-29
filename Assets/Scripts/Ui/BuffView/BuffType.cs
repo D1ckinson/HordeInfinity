@@ -3,6 +3,6 @@
     public enum BuffType
     {
         Power,
-        Armor
+        Armor,
     }
 }

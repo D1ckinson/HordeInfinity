@@ -10,7 +10,9 @@ namespace Assets.Scripts.AbilitySystem.Base
         private readonly Dictionary<AbilityType, Ability> _abilities = new();
         private readonly List<IEffect> _effects = new();
 
-        public IEnumerable<AbilityType> MaxedAbilities => _abilities.Values.Where(ability => ability.IsMaxed).Select(ability => ability.Type);
+        public IEnumerable<AbilityType> MaxedAbilities => _abilities.Values
+            .Where(ability => ability.IsMaxed)
+            .Select(ability => ability.Type);
 
         public void Run()
         {

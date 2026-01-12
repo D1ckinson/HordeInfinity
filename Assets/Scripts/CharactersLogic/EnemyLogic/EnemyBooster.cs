@@ -1,5 +1,4 @@
-﻿using System;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 

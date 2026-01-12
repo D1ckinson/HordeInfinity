@@ -66,7 +66,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void OnStatsUpdate()
         {
-            _bombPool.ForEach(bomb => bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range)));
+            _bombPool.ForEach(bomb
+                => bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range)));
         }
 
         private IEnumerator LaunchBombs()
@@ -82,7 +83,8 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         private Vector3 GenerateRandomPoint()
         {
-            Vector3 distance = Utilities.GenerateRandomDirection() * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.ThrowDistance));
+            Vector3 distance = Utilities.GenerateRandomDirection()
+                * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.ThrowDistance));
             Vector3 point = _launchPoint.position + distance;
 
             return point;

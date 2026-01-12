@@ -50,7 +50,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
-                Vector3 position = _hero.position + (Utilities.GenerateRandomDirection() * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.Range)));
+                Vector3 position = _hero.position
+                    + (Utilities.GenerateRandomDirection()
+                    * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.Range)));
 
                 _pool.Get().Strike(position);
             }

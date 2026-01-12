@@ -42,7 +42,12 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void Apply()
         {
-            int count = Physics.OverlapSphereNonAlloc(_heroCenter.position, CurrentStats.Get(FloatStatType.Range), _colliders, _damageLayer);
+            int count = Physics.OverlapSphereNonAlloc(
+                _heroCenter.position,
+                CurrentStats.Get(FloatStatType.Range),
+                _colliders,
+                _damageLayer);
+
             float distance = float.MaxValue;
             Collider closest = null;
 

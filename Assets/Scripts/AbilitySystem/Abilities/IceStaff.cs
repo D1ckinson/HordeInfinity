@@ -74,7 +74,12 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
-                int count = Physics.OverlapSphereNonAlloc(_heroCenter.position, CurrentStats.Get(FloatStatType.Range), _colliders, _damageLayer);
+                int count = Physics.OverlapSphereNonAlloc(
+                    _heroCenter.position,
+                    CurrentStats.Get(FloatStatType.Range),
+                    _colliders,
+                    _damageLayer);
+
                 Vector3 direction;
 
                 if (count == Constants.Zero)

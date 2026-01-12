@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -8,7 +7,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class Spike : MonoBehaviour, IProjectile
+    public class Spike : MonoBehaviour
     {
         [SerializeField][Min(0.1f)] private float _appendInterval = 0.3f;
         [SerializeField][Min(0.5f)] private float _revealDuration = 2f;

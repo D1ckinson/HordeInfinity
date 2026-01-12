@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
@@ -10,7 +9,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class HolyRune : MonoBehaviour, IProjectile
+    public class HolyRune : MonoBehaviour
     {
         private readonly List<Health> _health = new();
 

@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -7,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class WindWall : MonoBehaviour, IProjectile
+    public class WindWall : MonoBehaviour
     {
         [SerializeField][Min(1f)] private float _speed = 10f;
         [SerializeField][Min(1f)] private float _lifeTime = 2f;

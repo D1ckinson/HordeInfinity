@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class ShurikenProjectile : MonoBehaviour, IProjectile
+    public class ShurikenProjectile : MonoBehaviour
     {
         [SerializeField][Min(5f)] private float _speed = 40f;
         [SerializeField][Min(1f)] private float _lifeTime = 3f;

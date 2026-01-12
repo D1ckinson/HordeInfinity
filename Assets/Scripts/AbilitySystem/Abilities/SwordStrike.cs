@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
@@ -39,78 +38,24 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             _audioSource = config.HitSound.Instantiate();
         }
 
-        private SwordStrike(
-            AbilityConfig config,
-            IReadOnlyDictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            Animator animator,
-            BattleMetrics battleMetrics,
-            int level = 1,
-            int test = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
-        {
-            _heroCenter = heroCenter.ThrowIfNull();
-            _swingEffect = config.ThrowIfNull().Effect.Instantiate(_heroCenter);
-            _damageLayer = config.DamageLayer;
-
-            _swingEffect.SetShapeRadius(CurrentStats.Get(FloatStatType.Range));
-
-            _animator = animator.ThrowIfNull();
-            _audioSource = config.HitSound.Instantiate();
-        }
-
-        public static Ability Create(AbilityData abilityData)
+        private SwordStrike(AbilityData abilityData)
+            : base(
+                  abilityData.GetConfig(AbilityType.SwordStrike),
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
             abilityData.ThrowIfNull();
+            AbilityConfig config = abilityData.GetConfig(AbilityType.SwordStrike);
 
-            return new SwordStrike(
-                abilityData.GetConfig(AbilityType.SwordStrike),
-                abilityData.AbilityUnlockLevel,
-                abilityData.HeroCenter,
-                abilityData.Animator,
-                abilityData.BattleMetrics,
-                abilityData.StartLevel,
-                1);
-        }
+            _heroCenter = abilityData.HeroCenter;
+            _swingEffect = config.Effect.Instantiate(_heroCenter);
+            _damageLayer = config.DamageLayer;
 
-        public class AbilityData
-        {
-            private readonly Dictionary<AbilityType, AbilityConfig> _configs;
+            _animator = abilityData.Animator;
+            _audioSource = config.HitSound.Instantiate();
 
-            public AbilityData(
-                AbilityConfig[] configs,
-                Dictionary<AbilityType, int> abilityUnlockLevel,
-                Transform heroCenter,
-                Animator animator,
-                BattleMetrics battleMetrics,
-                Transform hero,
-                int startLevel = 1)
-            {
-                _configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
-                AbilityUnlockLevel = abilityUnlockLevel;
-                HeroCenter = heroCenter.ThrowIfNull();
-                Animator = animator.ThrowIfNull();
-                BattleMetrics = battleMetrics.ThrowIfNull();
-                Hero = hero.ThrowIfNull();
-                StartLevel = startLevel.ThrowIfNegative();
-            }
-
-            public Transform HeroCenter { get; }
-
-            public Transform Hero { get; }
-
-            public Animator Animator { get; }
-
-            public BattleMetrics BattleMetrics { get; }
-
-            public int StartLevel { get; }
-
-            public IReadOnlyDictionary<AbilityType, int> AbilityUnlockLevel { get; }
-
-            public AbilityConfig GetConfig(AbilityType type)
-            {
-                return _configs[type];
-            }
+            _swingEffect.SetShapeRadius(CurrentStats.Get(FloatStatType.Range));
         }
 
         protected override void OnDispose()

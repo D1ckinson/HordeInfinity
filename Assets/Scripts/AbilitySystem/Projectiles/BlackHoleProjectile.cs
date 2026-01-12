@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Data.Base;
@@ -10,7 +9,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class BlackHoleProjectile : MonoBehaviour, IProjectile
+    public class BlackHoleProjectile : MonoBehaviour
     {
         private readonly Dictionary<Health, EnemyComponents> _enemies = new();
 

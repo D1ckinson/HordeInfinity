@@ -5,11 +5,10 @@ using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.SpellBooks.Base;
 using Assets.Scripts.Tools.Base;
-using static Assets.Scripts.AbilitySystem.Abilities.SwordStrike;
 
 namespace Assets.Scripts.AbilitySystem.Base
 {
-    public abstract class Ability : IDisposable
+    public abstract class Ability : FactoryObject<Ability, AbilityData>, IDisposable
     {
         private readonly AbilityConfig _config;
         private readonly IReadOnlyDictionary<AbilityType, int> _abilityUnlockLevel;
@@ -90,11 +89,6 @@ namespace Assets.Scripts.AbilitySystem.Base
 
             _effects.Remove(effect);
             ModifyStats();
-        }
-
-        public static Ability Create(AbilityData abilityData)
-        {
-            return null;
         }
 
         protected void RecordHitResult(HitResult result)

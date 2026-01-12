@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
@@ -8,7 +7,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class FireballProjectile : MonoBehaviour, IProjectile
+    public class FireballProjectile : MonoBehaviour
     {
         private const int MaxTargetsCount = 30;
 

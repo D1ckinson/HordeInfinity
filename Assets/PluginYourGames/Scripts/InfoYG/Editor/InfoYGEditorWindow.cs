@@ -10,6 +10,10 @@ namespace YG.EditorScr
     using YG.Insides;
     using YG.EditorScr.BuildModify;
 
+#pragma warning disable IDE1006
+#pragma warning disable IDE0057
+#pragma warning disable IDE0090
+#pragma warning disable CS0649
     public class InfoYGEditorWindow : EditorWindow
     {
         private InfoYG scr;
@@ -217,7 +221,7 @@ namespace YG.EditorScr
             GUIStyle styleHeader2 = TextStyles.Gray();
             styleHeader2.fontSize = 11;
             styleHeader2.fontStyle = FontStyle.Bold;
-            
+
             if (iconPluginYG2)
             {
                 GUILayout.Space(20);
@@ -557,4 +561,8 @@ namespace YG.EditorScr
             public bool noEngineReferences;
         }
     }
+#pragma warning restore IDE1006
+#pragma warning restore IDE0057
+#pragma warning restore IDE0090
+#pragma warning restore CS0649
 }

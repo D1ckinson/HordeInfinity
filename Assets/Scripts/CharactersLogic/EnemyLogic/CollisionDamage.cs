@@ -26,11 +26,6 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
             _damageLayer = damageLayer.ThrowIfNull();
         }
 
-        public void SetDamage(float damage)
-        {
-            _damage = damage.ThrowIfNegative();
-        }
-
         private void HandleCollision(Collision collision)
         {
             GameObject gameObject = collision.ThrowIfNull().gameObject;

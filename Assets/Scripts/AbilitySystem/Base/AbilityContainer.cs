@@ -77,11 +77,6 @@ namespace Assets.Scripts.AbilitySystem.Base
             }
         }
 
-        public bool HasEffect(IEffect effect)
-        {
-            return _effects.Contains(effect);
-        }
-
         private void RemoveEffect(IEffect effect)
         {
             _effects.Remove(effect);

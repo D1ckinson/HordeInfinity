@@ -60,12 +60,6 @@ namespace Assets.Scripts.Data.Value
             UpdateValue();
         }
 
-        public void IncreaseMax(float value)
-        {
-            _additionalMaxValue += value.ThrowIfNegative();
-            UpdateValue();
-        }
-
         public void Reset()
         {
             Value = DefaultValue;

@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -7,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class IceSpike : MonoBehaviour, IProjectile
+    public class IceSpike : MonoBehaviour
     {
         [SerializeField][Min(0.5f)] private float _lifeTime = 3f;
         [SerializeField][Min(1f)] private float _speed = 30f;

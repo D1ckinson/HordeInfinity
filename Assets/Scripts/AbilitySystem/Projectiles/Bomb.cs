@@ -1,5 +1,4 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -8,7 +7,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.AbilitySystem.Projectiles
 {
-    public class Bomb : MonoBehaviour, IProjectile
+    public class Bomb : MonoBehaviour
     {
         private const float MidPointFactor = 0.5f;
         private const int MaxTargetsCount = 20;

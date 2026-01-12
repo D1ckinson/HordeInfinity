@@ -57,37 +57,23 @@ namespace Assets.Scripts.AbilitySystem.Base
             };
         }
 
+        public AbilityFactory(AbilityData abilityData)
+        {
+            abilityData.ThrowIfNull();
+
+            IEnumerable<AbilityType> abilityTypes = Constants.GetEnums<AbilityType>();
+            IEnumerable<Type> subclasses = Constants.GetSubclases<Ability>();
+
+            foreach (AbilityType abilityType in abilityTypes)
+            {
+                Type type = subclasses.Single(type => type.Name == abilityType.ToString());
+                _createFunctions.Add(abilityType, () => (Ability)Activator.CreateInstance(type, abilityData));
+            }
+        }
+
         public Ability Create(AbilityType abilityType)
         {
             return _createFunctions[abilityType].Invoke();
-
-            switch (abilityType)
-            {
-                case AbilityType.SwordStrike:
-                    return new SwordStrike(_configs[AbilityType.SwordStrike], _abilityUnlockLevel, _heroCenter, _animator, _battleMetrics);
-                case AbilityType.GhostSwords:
-                    break;
-                case AbilityType.HolyGround:
-                    break;
-                case AbilityType.MidasHand:
-                    break;
-                case AbilityType.Bombard:
-                    break;
-                case AbilityType.BlackHole:
-                    break;
-                case AbilityType.StoneSpikes:
-                    break;
-                case AbilityType.IceStaff:
-                    break;
-                case AbilityType.Shuriken:
-                    break;
-                case AbilityType.Fireball:
-                    break;
-                case AbilityType.WindFlow:
-                    break;
-                default:
-                    break;
-            }
         }
 
         private SwordStrike CreateSwordStrike()

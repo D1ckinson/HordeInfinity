@@ -1,8 +1,8 @@
 ﻿using System;
-using Assets.Scripts.Core;
+using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
-namespace Assets.Scripts.Tools.Base
+namespace Assets.Scripts.Core
 {
     public class SoundPause : MonoBehaviour
     {

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 
 namespace Assets.Scripts.Tools.Base
 {
@@ -36,7 +38,19 @@ namespace Assets.Scripts.Tools.Base
         public static IEnumerable<T> GetEnums<T>()
             where T : Enum
         {
-            return (IEnumerable<T>)Enum.GetValues(typeof(T));
+            return Enum.GetValues(typeof(T)).Cast<T>();
+        }
+
+        public static IEnumerable<Type> GetSubclases<T>()
+        {
+            static bool Predicate(Type type)
+            {
+                return type.IsAbstract == false && type.IsSubclassOf(typeof(T));
+            }
+
+            return Assembly.GetAssembly(typeof(T))
+                .GetTypes()
+                .Where(Predicate);
         }
     }
 }

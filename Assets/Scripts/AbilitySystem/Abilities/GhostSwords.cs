@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -18,17 +17,17 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly AudioSource _appearingSound;
 
-        public GhostSwords(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public GhostSwords(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.GhostSwords],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _heroCenter = heroCenter.ThrowIfNull();
-            _throwSound = config.ThrowSound.Instantiate(heroCenter.transform);
-            _appearingSound = config.AppearingSound.Instantiate(heroCenter.transform);
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.GhostSwords];
+            _heroCenter = abilityData.HeroCenter;
+            _throwSound = config.ThrowSound.Instantiate(_heroCenter);
+            _appearingSound = config.AppearingSound.Instantiate(_heroCenter);
 
             GhostSword CreateSword()
             {

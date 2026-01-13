@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -14,15 +12,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _hero;
         private readonly AudioSource _sound;
 
-        public StoneSpikes(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform hero,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public StoneSpikes(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.StoneSpikes],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _hero = hero.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.StoneSpikes];
+
+            _hero = abilityData.Hero;
             _sound = config.ThrowIfNull().AppearingSound.Instantiate(_hero);
             _pool = new(CreateSpike);
 

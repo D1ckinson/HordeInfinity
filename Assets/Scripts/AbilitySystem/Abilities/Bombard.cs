@@ -1,9 +1,7 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -18,16 +16,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _launchPoint;
         private readonly AudioSource _throwSound;
 
-        public Bombard(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform launchPoint,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public Bombard(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.Bombard],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _launchPoint = launchPoint.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.Bombard];
 
+            _launchPoint = abilityData.Hero;
             _visualEffectPool = new(() => config.Effect.Instantiate());
             _hitSoundPool = new(() => config.HitSound.Instantiate());
             _bombPool = new(CreateBomb);

@@ -1,10 +1,7 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Core;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -16,17 +13,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<ShurikenProjectile> _projectilePool;
         private readonly Pool<AudioSource> _hitSoundPool;
 
-        public Shuriken(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            ITimeService timeService,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public Shuriken(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.Shuriken],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _heroCenter = heroCenter.ThrowIfNull();
-            config.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.Shuriken];
+
+            _heroCenter = abilityData.HeroCenter;
             _hitSoundPool = new(() => config.HitSound.Instantiate());
             _projectilePool = new(CreateShurikenProjectile);
 
@@ -37,7 +33,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 ShurikenProjectile projectile = config.ProjectilePrefab
                     .Instantiate(false)
                     .GetComponentOrThrow<ShurikenProjectile>()
-                    .Initialize(targetSelector, _hitSoundPool, timeService);
+                    .Initialize(targetSelector, _hitSoundPool, abilityData.TimeService);
 
                 projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(IntStatType.BouncesQuantity));
                 projectile.Hit += RecordHitResult;

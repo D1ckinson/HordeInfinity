@@ -1,6 +1,7 @@
 ﻿using System;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
+using Assets.Scripts.Core;
 using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.LevelUpSystem
@@ -8,15 +9,15 @@ namespace Assets.Scripts.LevelUpSystem
     public class Upgrader
     {
         private readonly AbilityContainer _abilityContainer;
-        private readonly AbilityFactory _abilityFactory;
+        private readonly Factory<Ability, AbilityType, AbilityData> _abilityFactory;
         private readonly BuffContainer _buffContainer;
-        private readonly BuffFactory _buffFactory;
+        private readonly Factory<Buff, BuffType, BuffData> _buffFactory;
 
         public Upgrader(
             AbilityContainer container,
-            AbilityFactory abilityFactory,
+            Factory<Ability, AbilityType, AbilityData> abilityFactory,
             BuffContainer buffContainer,
-            BuffFactory buffFactory)
+            Factory<Buff, BuffType, BuffData> buffFactory)
         {
             _abilityContainer = container.ThrowIfNull();
             _abilityFactory = abilityFactory.ThrowIfNull();

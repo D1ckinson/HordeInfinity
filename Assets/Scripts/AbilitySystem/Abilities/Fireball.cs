@@ -1,9 +1,6 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Core;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -21,19 +18,18 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Collider[] _colliders = new Collider[20];
         private readonly LayerMask _damageLayer;
 
-        public Fireball(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            ITimeService timeService,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public Fireball(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.Fireball],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _heroCenter = heroCenter.ThrowIfNull();
-            _damageLayer = config.ThrowIfNull().DamageLayer;
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.Fireball];
+            _heroCenter = abilityData.HeroCenter.ThrowIfNull();
 
-            _throwSound = config.ThrowSound.Instantiate(heroCenter.transform);
+            _damageLayer = config.ThrowIfNull().DamageLayer;
+            _throwSound = config.ThrowSound.Instantiate(_heroCenter);
             _explosionEffectPool = new(() => config.Effect.Instantiate(), Constants.One);
             _explosionSoundPool = new(() => config.HitSound.Instantiate(), Constants.One);
             _projectilePool = new(CreateProjectile, Constants.One);
@@ -43,7 +39,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 FireballProjectile projectile = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<FireballProjectile>()
-                    .Initialize(_damageLayer, _explosionEffectPool, _explosionSoundPool, timeService);
+                    .Initialize(_damageLayer, _explosionEffectPool, _explosionSoundPool, abilityData.TimeService);
 
                 projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
                 projectile.Hit += RecordHitResult;

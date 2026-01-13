@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using Assets.Scripts.Ui.LevelUp;
 using Assets.Scripts.Ui.Windows;
+using Unity.VisualScripting;
 
 namespace Assets.Scripts.Ui.Base
 {
@@ -16,7 +16,7 @@ namespace Assets.Scripts.Ui.Base
         private readonly Dictionary<Type, Func<BaseWindow>> _createMethods;
         private readonly UiCanvas _canvas;
         private readonly UIConfig _uIConfig;
-        private readonly Dictionary<AbilityType, AbilityConfig> _abilityConfigs;
+        private readonly AbilityConfig[] _abilityConfigs;
         private readonly HeroLevel _heroLevel;
         private readonly PlayerData _playerData;
         private readonly LootCollector _lootCollector;
@@ -31,7 +31,7 @@ namespace Assets.Scripts.Ui.Base
             IWalletService walletService)
         {
             _uIConfig = uIConfig.ThrowIfNull();
-            _abilityConfigs = abilityConfigs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
+            _abilityConfigs = abilityConfigs.ThrowIfNullOrEmpty();
             _canvas = _uIConfig.UiCanvas.Instantiate();
             _heroLevel = heroLevel.ThrowIfNull();
             _playerData = playerData.ThrowIfNull();
@@ -96,35 +96,14 @@ namespace Assets.Scripts.Ui.Base
 
         private BaseWindow CreateShopWindow()
         {
-            Dictionary<AbilityType, int> abilityMaxLevel = _abilityConfigs.ToDictionary(pair => pair.Key, pair => pair.Value.MaxLevel);
-            Dictionary<AbilityType, int[]> upgradeCost = _abilityConfigs.ToDictionary(config => config.Key, config => config.Value.UpgradesCost);
-
             ShopWindow shopWindow = _uIConfig.ShopWindow
                 .Instantiate(_canvas.Container, false)
-                .Initialize(abilityMaxLevel, upgradeCost, _playerData, _walletService);
-
-            foreach (AbilityType abilityType in Constants.GetEnums<AbilityType>())
-            {
-                ShopOption shopOption = _uIConfig.ShopOption.Instantiate().Initialize(abilityType);
-                shopOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
-
-                shopWindow.AddOption(shopOption);
-
-                if (_playerData.UnlockDamage.ContainsKey(abilityType) == false)
-                {
-                    continue;
-                }
-
-                StartAbilityOption startAbilityOption = _uIConfig.StartAbilityOption.Instantiate().Initialize(abilityType);
-                startAbilityOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
-
-                if (abilityType == AbilityType.SwordStrike)
-                {
-                    startAbilityOption.Progress.SetActive(false);
-                }
-
-                shopWindow.AddStartAbilityOption(startAbilityOption);
-            }
+                .Initialize(
+                _abilityConfigs,
+                _playerData,
+                _walletService,
+                _uIConfig.ShopOption,
+                _uIConfig.StartAbilityOption);
 
             return shopWindow;
         }

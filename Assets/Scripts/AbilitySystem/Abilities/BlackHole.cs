@@ -1,9 +1,7 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Core;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -15,20 +13,19 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Transform _heroCenter;
         private readonly Pool<ParticleSystem> _effectPool;
 
-        public BlackHole(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            ITimeService timeService,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public BlackHole(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.BlackHole],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _heroCenter = heroCenter.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.BlackHole];
+            _heroCenter = abilityData.HeroCenter;
             _effectPool = new(() => config.Effect.Instantiate(), Constants.One);
 
             AudioSource sound = config.ProjectileSound.Instantiate();
-            sound.GetComponentOrThrow<SoundPause>().Initialize(timeService);
+            sound.GetComponentOrThrow<SoundPause>().Initialize(abilityData.TimeService);
 
             _projectile = config.ProjectilePrefab
                 .GetComponentOrThrow<BlackHoleProjectile>()

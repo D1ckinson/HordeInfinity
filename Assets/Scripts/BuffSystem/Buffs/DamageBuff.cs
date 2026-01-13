@@ -1,6 +1,5 @@
 ﻿using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.BuffSystem.Base;
-using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.SpellBooks.Base;
 using Assets.Scripts.Tools.Base;
 
@@ -10,8 +9,11 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IEffect _effect;
 
-        public DamageBuff(BuffConfig config, HeroComponents hero, int level = 1)
-            : base(config, hero, level)
+        public DamageBuff(BuffData buffData)
+            : base(
+                  buffData.Configs[BuffType.DamageBuff],
+                  buffData.Hero,
+                  buffData.StartLevel)
         {
             _effect = new MultiplyEffect(CalculateValue(), FloatStatType.Damage, Constants.Two);
         }

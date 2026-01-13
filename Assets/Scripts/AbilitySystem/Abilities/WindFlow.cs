@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -13,15 +11,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<WindWall> _pool;
         private readonly Transform _hero;
 
-        public WindFlow(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform hero,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public WindFlow(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.WindFlow],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _hero = hero.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.WindFlow];
+
+            _hero = abilityData.Hero;
             _pool = new(CreateWindWall);
 
             WindWall CreateWindWall()

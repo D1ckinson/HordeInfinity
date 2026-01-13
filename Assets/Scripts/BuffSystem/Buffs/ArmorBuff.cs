@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.BuffSystem.Base;
-using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Data.Value;
 using Assets.Scripts.Tools.Base;
 
@@ -9,8 +8,11 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IValueEffect _effect;
 
-        public ArmorBuff(BuffConfig config, HeroComponents hero, int level = 1)
-            : base(config, hero, level)
+        public ArmorBuff(BuffData buffData)
+            : base(
+                  buffData.Configs[BuffType.ArmorBuff],
+                  buffData.Hero,
+                  buffData.StartLevel)
         {
             _effect = new MultiplyEffect(CalculateValue());
         }

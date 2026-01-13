@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.BuffSystem.Base;
-using Assets.Scripts.CharactersLogic.HeroLogic;
 using Assets.Scripts.Data.Value;
 
 namespace Assets.Scripts.BuffSystem.Buffs
@@ -8,8 +7,11 @@ namespace Assets.Scripts.BuffSystem.Buffs
     {
         private readonly IValueEffect _effect;
 
-        public RegenerationBuff(BuffConfig config, HeroComponents hero, int level = 1)
-            : base(config, hero, level)
+        public RegenerationBuff(BuffData buffData)
+            : base(
+                  buffData.Configs[BuffType.RegenerationBuff],
+                  buffData.Hero,
+                  buffData.StartLevel)
         {
             _effect = new SumEffect(Value);
         }

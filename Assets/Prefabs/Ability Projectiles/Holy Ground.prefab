@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 7914997671473648032}
   - component: {fileID: 6134192584677054328}
   - component: {fileID: 376879225382709776}
+  - component: {fileID: -196136441220745514}
   - component: {fileID: -6336085243600157239}
   - component: {fileID: 14767512120911807}
   - component: {fileID: -1401172506285740500}
-  - component: {fileID: -6912290768518316531}
   m_Layer: 0
   m_Name: Holy Ground
   m_TagString: Untagged
@@ -73,7 +73,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _scaleChangeDuration: 0.7
   _follower: {fileID: 376879225382709776}
-  _soundPause: {fileID: -6912290768518316531}
+  _soundPause: {fileID: -196136441220745514}
   _scaleFactor: 1.5
 --- !u!114 &376879225382709776
 MonoBehaviour:
@@ -89,6 +89,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _offset: {x: 0, y: 0.01, z: 0}
   _offsetChangeDuration: 0.5
+--- !u!114 &-196136441220745514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5129522221272591626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 055492ab7ccb6394ba3194a98a3d7422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioSources:
+  - {fileID: -1401172506285740500}
 --- !u!198 &-6336085243600157239
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5058,17 +5072,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &-6912290768518316531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5129522221272591626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c2cd43e967858546bcad3a69ac414fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _audioSources:
-  - {fileID: -1401172506285740500}

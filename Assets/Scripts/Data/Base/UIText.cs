@@ -124,28 +124,28 @@ namespace Assets.Scripts.Data.Base
 
             _buffName = new()
             {
-                [BuffType.Health] = "Усиление Здоровья",
-                [BuffType.Regeneration] = "Усиление Регенерации",
-                [BuffType.Damage] = "Усиление Урона",
-                [BuffType.Cooldown] = "Усиление Перезарядки",
-                [BuffType.Speed] = "Усиление Скорости",
-                [BuffType.Extraction] = "Усиление Добычи",
-                [BuffType.Knowledge] = "Усиление Знания",
-                [BuffType.Collection] = "Усиление Сбора",
-                [BuffType.Armor] = "Усиление Брони",
+                [BuffType.HealthBuff] = "Усиление Здоровья",
+                [BuffType.RegenerationBuff] = "Усиление Регенерации",
+                [BuffType.DamageBuff] = "Усиление Урона",
+                [BuffType.CooldownBuff] = "Усиление Перезарядки",
+                [BuffType.SpeedBuff] = "Усиление Скорости",
+                [BuffType.ExtractionBuff] = "Усиление Добычи",
+                [BuffType.KnowledgeBuff] = "Усиление Знания",
+                [BuffType.CollectionBuff] = "Усиление Сбора",
+                [BuffType.ArmorBuff] = "Усиление Брони",
             };
 
             _buffStatDescription = new()
             {
-                [BuffType.Health] = "Здоровье",
-                [BuffType.Regeneration] = "Регенерация",
-                [BuffType.Damage] = "Урон способностей",
-                [BuffType.Cooldown] = "Перезарядка способностей",
-                [BuffType.Speed] = "Скорость движения",
-                [BuffType.Extraction] = "Получаемое золото",
-                [BuffType.Knowledge] = "Получаемый опыт",
-                [BuffType.Collection] = "Радиус сбора",
-                [BuffType.Armor] = "Сопротивление урону",
+                [BuffType.HealthBuff] = "Здоровье",
+                [BuffType.RegenerationBuff] = "Регенерация",
+                [BuffType.DamageBuff] = "Урон способностей",
+                [BuffType.CooldownBuff] = "Перезарядка способностей",
+                [BuffType.SpeedBuff] = "Скорость движения",
+                [BuffType.ExtractionBuff] = "Получаемое золото",
+                [BuffType.KnowledgeBuff] = "Получаемый опыт",
+                [BuffType.CollectionBuff] = "Радиус сбора",
+                [BuffType.ArmorBuff] = "Сопротивление урону",
             };
 
             _floatStatName = new()
@@ -208,28 +208,28 @@ namespace Assets.Scripts.Data.Base
 
             _buffName = new()
             {
-                [BuffType.Health] = "Health Boost",
-                [BuffType.Regeneration] = "Regeneration Boost",
-                [BuffType.Damage] = "Damage Boost",
-                [BuffType.Cooldown] = "Cooldown Boost",
-                [BuffType.Speed] = "Speed Boost",
-                [BuffType.Extraction] = "Extraction Boost",
-                [BuffType.Knowledge] = "Knowledge Boost",
-                [BuffType.Collection] = "Collection Boost",
-                [BuffType.Armor] = "Armor Boost",
+                [BuffType.HealthBuff] = "Health Boost",
+                [BuffType.RegenerationBuff] = "Regeneration Boost",
+                [BuffType.DamageBuff] = "Damage Boost",
+                [BuffType.CooldownBuff] = "Cooldown Boost",
+                [BuffType.SpeedBuff] = "Speed Boost",
+                [BuffType.ExtractionBuff] = "Extraction Boost",
+                [BuffType.KnowledgeBuff] = "Knowledge Boost",
+                [BuffType.CollectionBuff] = "Collection Boost",
+                [BuffType.ArmorBuff] = "Armor Boost",
             };
 
             _buffStatDescription = new()
             {
-                [BuffType.Health] = "Health",
-                [BuffType.Regeneration] = "Regeneration",
-                [BuffType.Damage] = "Ability damage",
-                [BuffType.Cooldown] = "Ability cooldown",
-                [BuffType.Speed] = "Movement speed",
-                [BuffType.Extraction] = "Gold received",
-                [BuffType.Knowledge] = "Experience received",
-                [BuffType.Collection] = "Collection radius",
-                [BuffType.Armor] = "Damage resistance",
+                [BuffType.HealthBuff] = "Health",
+                [BuffType.RegenerationBuff] = "Regeneration",
+                [BuffType.DamageBuff] = "Ability damage",
+                [BuffType.CooldownBuff] = "Ability cooldown",
+                [BuffType.SpeedBuff] = "Movement speed",
+                [BuffType.ExtractionBuff] = "Gold received",
+                [BuffType.KnowledgeBuff] = "Experience received",
+                [BuffType.CollectionBuff] = "Collection radius",
+                [BuffType.ArmorBuff] = "Damage resistance",
             };
 
             _floatStatName = new()
@@ -277,28 +277,28 @@ namespace Assets.Scripts.Data.Base
 
             _buffName = new()
             {
-                [BuffType.Health] = "Sağlık Güçlendirme",
-                [BuffType.Regeneration] = "Yenilenme Güçlendirme",
-                [BuffType.Damage] = "Hasar Güçlendirme",
-                [BuffType.Cooldown] = "Bekleme Süresi Güçlendirme",
-                [BuffType.Speed] = "Hız Güçlendirme",
-                [BuffType.Extraction] = "Çıkarma Güçlendirme",
-                [BuffType.Knowledge] = "Bilgi Güçlendirme",
-                [BuffType.Collection] = "Toplama Güçlendirme",
-                [BuffType.Armor] = "Zırh Güçlendirme",
+                [BuffType.HealthBuff] = "Sağlık Güçlendirme",
+                [BuffType.RegenerationBuff] = "Yenilenme Güçlendirme",
+                [BuffType.DamageBuff] = "Hasar Güçlendirme",
+                [BuffType.CooldownBuff] = "Bekleme Süresi Güçlendirme",
+                [BuffType.SpeedBuff] = "Hız Güçlendirme",
+                [BuffType.ExtractionBuff] = "Çıkarma Güçlendirme",
+                [BuffType.KnowledgeBuff] = "Bilgi Güçlendirme",
+                [BuffType.CollectionBuff] = "Toplama Güçlendirme",
+                [BuffType.ArmorBuff] = "Zırh Güçlendirme",
             };
 
             _buffStatDescription = new()
             {
-                [BuffType.Health] = "Sağlık",
-                [BuffType.Regeneration] = "Yenilenme",
-                [BuffType.Damage] = "Yetenek hasarı",
-                [BuffType.Cooldown] = "Yetenek bekleme süresi",
-                [BuffType.Speed] = "Hareket hızı",
-                [BuffType.Extraction] = "Alınan altın",
-                [BuffType.Knowledge] = "Alınan deneyim",
-                [BuffType.Collection] = "Toplama yarıçapı",
-                [BuffType.Armor] = "Hasar direnci",
+                [BuffType.HealthBuff] = "Sağlık",
+                [BuffType.RegenerationBuff] = "Yenilenme",
+                [BuffType.DamageBuff] = "Yetenek hasarı",
+                [BuffType.CooldownBuff] = "Yetenek bekleme süresi",
+                [BuffType.SpeedBuff] = "Hareket hızı",
+                [BuffType.ExtractionBuff] = "Alınan altın",
+                [BuffType.KnowledgeBuff] = "Alınan deneyim",
+                [BuffType.CollectionBuff] = "Toplama yarıçapı",
+                [BuffType.ArmorBuff] = "Hasar direnci",
             };
 
 

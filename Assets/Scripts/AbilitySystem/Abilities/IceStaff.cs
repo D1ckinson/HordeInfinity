@@ -1,10 +1,8 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -20,18 +18,18 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
         private readonly Collider[] _colliders = new Collider[10];
 
-        public IceStaff(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenterPoint,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public IceStaff(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.IceStaff],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _heroCenter = heroCenterPoint.ThrowIfNull();
-            _damageLayer = config.ThrowIfNull().DamageLayer;
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.IceStaff];
+            _heroCenter = abilityData.HeroCenter;
+            _damageLayer = config.DamageLayer;
 
-            _throwSound = config.ThrowSound.Instantiate(heroCenterPoint);
+            _throwSound = config.ThrowSound.Instantiate(_heroCenter);
             _hitSoundPool = new(() => config.HitSound.Instantiate());
             _projectilePool = new(CreateIceSpike);
 

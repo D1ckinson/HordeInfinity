@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -30,8 +31,7 @@ namespace Assets.Scripts.Ui.Windows
         [SerializeField] private Button _enableUpgradeButton;
         [SerializeField] private Button _enableStartAbilityButton;
 
-        private Dictionary<AbilityType, int> _abilityMaxLevel;
-        private Dictionary<AbilityType, int[]> _upgradeCost;
+        private Dictionary<AbilityType, AbilityConfig> _abilityConfigs;
         private PlayerData _playerData;
         private IWalletService _walletService;
 
@@ -72,13 +72,13 @@ namespace Assets.Scripts.Ui.Windows
         }
 
         public ShopWindow Initialize(
-            Dictionary<AbilityType, int> abilityMaxLevel,
-            Dictionary<AbilityType, int[]> upgradeCost,
+            AbilityConfig[] configs,
             PlayerData playerData,
-            IWalletService walletService)
+            IWalletService walletService,
+            ShopOption shopOptionPrefab,
+            StartAbilityOption startAbilityPrefab)
         {
-            _abilityMaxLevel = abilityMaxLevel.ThrowIfNullOrEmpty();
-            _upgradeCost = upgradeCost.ThrowIfNullOrEmpty();
+            _abilityConfigs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
             _playerData = playerData.ThrowIfNull();
             _walletService = walletService.ThrowIfNull();
 
@@ -87,10 +87,46 @@ namespace Assets.Scripts.Ui.Windows
 
             _tipText.SetText(UIText.Tip);
 
+            CreateOptions(shopOptionPrefab, startAbilityPrefab);
+
             return this;
         }
 
-        public void AddOption(ShopOption option)
+        protected override void OnEnableMethod()
+        {
+            UpdateAllStartOptions();
+        }
+
+        private void CreateOptions(ShopOption shopOptionPrefab, StartAbilityOption startAbilityPrefab)
+        {
+            shopOptionPrefab.ThrowIfNull();
+            startAbilityPrefab.ThrowIfNull();
+
+            foreach (AbilityType abilityType in Constants.GetEnums<AbilityType>())
+            {
+                ShopOption shopOption = shopOptionPrefab.Instantiate().Initialize(abilityType);
+                shopOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
+
+                AddOption(shopOption);
+
+                if (_playerData.UnlockDamage.ContainsKey(abilityType) == false)
+                {
+                    continue;
+                }
+
+                StartAbilityOption startAbilityOption = startAbilityPrefab.Instantiate().Initialize(abilityType);
+                startAbilityOption.AbilityIcon.sprite = _abilityConfigs[abilityType].Icon;
+
+                if (abilityType == AbilityType.SwordStrike)
+                {
+                    startAbilityOption.Progress.SetActive(false);
+                }
+
+                AddStartAbilityOption(startAbilityOption);
+            }
+        }
+
+        private void AddOption(ShopOption option)
         {
             option.ThrowIfNull().transform.SetParent(_upgradeGroup, false);
             AbilityType abilityType = option.AbilityType;
@@ -102,7 +138,7 @@ namespace Assets.Scripts.Ui.Windows
             _options.Add(option.AbilityType, option);
         }
 
-        public void AddStartAbilityOption(StartAbilityOption option)
+        private void AddStartAbilityOption(StartAbilityOption option)
         {
             option.ThrowIfNull().transform.SetParent(_startAbilityGroup, false);
 
@@ -112,11 +148,6 @@ namespace Assets.Scripts.Ui.Windows
             option.ChoseButton.Subscribe(() => SetStartAbility(option));
 
             _startOptions.Add(option.AbilityType, option);
-        }
-
-        protected override void OnEnableMethod()
-        {
-            UpdateAllStartOptions();
         }
 
         private void SetStartAbility(StartAbilityOption option)
@@ -179,7 +210,7 @@ namespace Assets.Scripts.Ui.Windows
         {
             AbilityType abilityType = option.AbilityType;
             int unlockLevel = _playerData.AbilityUnlockLevel[abilityType];
-            int maxLevel = _abilityMaxLevel[abilityType];
+            int maxLevel = _abilityConfigs[abilityType].MaxLevel;
 
             if (unlockLevel == maxLevel)
             {
@@ -190,7 +221,7 @@ namespace Assets.Scripts.Ui.Windows
             }
             else if (unlockLevel < maxLevel)
             {
-                int[] cost = _upgradeCost[abilityType];
+                int[] cost = _abilityConfigs[abilityType].UpgradesCost;
                 int upgradeCost = cost[unlockLevel];
                 option.Cost.SetText(upgradeCost);
 
@@ -214,7 +245,9 @@ namespace Assets.Scripts.Ui.Windows
         private void IncreaseUnlockLevel(AbilityType abilityType)
         {
             int unlockLevel = _playerData.AbilityUnlockLevel[abilityType];
-            _walletService.Spend(_upgradeCost[abilityType][unlockLevel]);
+            int cost = _abilityConfigs[abilityType].UpgradesCost[unlockLevel];
+
+            _walletService.Spend(cost);
             _playerData.AbilityUnlockLevel[abilityType] = ++unlockLevel;
             _options[abilityType].LevelNumber.SetText(unlockLevel);
 

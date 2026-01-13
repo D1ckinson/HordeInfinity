@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 8252897396995693357}
   - component: {fileID: 1109237984582622402}
+  - component: {fileID: 2180850354796548881}
   - component: {fileID: 6458923231519713695}
   - component: {fileID: 7493270700880113393}
   - component: {fileID: 1657387205519472463}
   - component: {fileID: -6728671650569128260}
-  - component: {fileID: 2180850354796548881}
   m_Layer: 0
   m_Name: Fireball
   m_TagString: Untagged
@@ -52,6 +52,20 @@ MonoBehaviour:
   _speed: 30
   _lifeTime: 3
   _soundPause: {fileID: 2180850354796548881}
+--- !u!114 &2180850354796548881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3947774192206336087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 055492ab7ccb6394ba3194a98a3d7422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioSources:
+  - {fileID: -6728671650569128260}
 --- !u!135 &6458923231519713695
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4966,17 +4980,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2180850354796548881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3947774192206336087}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c2cd43e967858546bcad3a69ac414fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _audioSources:
-  - {fileID: -6728671650569128260}

@@ -22,7 +22,7 @@ namespace Assets.Scripts.StateMachineLogic.States
         private const float ToggleMusicDuration = 5f;
 
         private readonly HeroComponents _hero;
-        private readonly AbilityFactory _abilityFactory;
+        private readonly Factory<Ability, AbilityType, AbilityData> _abilityFactory;
         private readonly EnemySpawner _enemySpawner;
         private readonly UiFactory _uiFactory;
         private readonly string _resurrectRewardId = "resurrect";
@@ -40,7 +40,7 @@ namespace Assets.Scripts.StateMachineLogic.States
             StateMachine stateMachine,
             HeroComponents heroComponents,
             EnemySpawner enemySpawner,
-            AbilityFactory abilityFactory,
+            Factory<Ability, AbilityType, AbilityData> abilityFactory,
             UiFactory uiFactory,
             PlayerData playerData,
             IInputService inputService,

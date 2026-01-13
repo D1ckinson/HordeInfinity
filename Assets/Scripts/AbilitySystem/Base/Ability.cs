@@ -8,7 +8,7 @@ using Assets.Scripts.Tools.Base;
 
 namespace Assets.Scripts.AbilitySystem.Base
 {
-    public abstract class Ability : FactoryObject<Ability, AbilityData>, IDisposable
+    public abstract class Ability : IDisposable
     {
         private readonly AbilityConfig _config;
         private readonly IReadOnlyDictionary<AbilityType, int> _abilityUnlockLevel;
@@ -98,9 +98,11 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         protected abstract void OnDispose();
 
-        protected abstract void OnStatsUpdate();
-
         protected abstract void Apply();
+
+        protected virtual void OnStatsUpdate()
+        {
+        }
 
         private void ModifyStats()
         {

@@ -2,14 +2,14 @@
 {
     public enum BuffType
     {
-        Health,
-        Regeneration,
-        Damage,
-        Cooldown,
-        Speed,
-        Extraction,
-        Knowledge,
-        Collection,
-        Armor,
+        HealthBuff,
+        RegenerationBuff,
+        DamageBuff,
+        CooldownBuff,
+        SpeedBuff,
+        ExtractionBuff,
+        KnowledgeBuff,
+        CollectionBuff,
+        ArmorBuff,
     }
 }

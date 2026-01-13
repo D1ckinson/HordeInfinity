@@ -49,18 +49,23 @@ namespace Assets.Scripts.Core
                 hero.transform,
                 _gameConfig.SocialConfig);
 
+            BuffConfig[] buffConfigs = _gameConfig.BuffConfigs;
             AbilityConfig[] abilityConfigs = _gameConfig.AbilityConfigs;
-            AbilityFactory abilityFactory = new(abilityConfigs,
-                hero.transform,
-                hero.Center,
+
+            BuffData buffData = new(buffConfigs, hero);
+            AbilityData abilityData = new(
+                abilityConfigs,
                 playerData.AbilityUnlockLevel,
-                playerData.BattleMetrics,
-                lootSpawner,
+                hero.Center,
                 hero.Animator,
+                playerData.BattleMetrics,
+                hero.transform,
+                lootSpawner,
                 timeService);
 
-            BuffConfig[] buffConfigs = _gameConfig.BuffConfigs;
-            BuffFactory buffFactory = new(buffConfigs, hero);
+            Factory<Ability, AbilityType, AbilityData> abilityFactory = new(abilityData);
+            Factory<Buff, BuffType, BuffData> buffFactory = new(buffData);
+
             AbilityUpgradeGenerator abilityGenerator = new(hero.AbilityContainer, playerData.AbilityUnlockLevel, abilityConfigs);
             BuffUpgradeGenerator buffGenerator = new(hero.BuffContainer, buffConfigs);
 

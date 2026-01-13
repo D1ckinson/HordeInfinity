@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -19,41 +17,21 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Animator _animator;
         private readonly AudioSource _audioSource;
 
-        public SwordStrike(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            Animator animator,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
-        {
-            _heroCenter = heroCenter.ThrowIfNull();
-            _swingEffect = config.ThrowIfNull().Effect.Instantiate(_heroCenter);
-            _damageLayer = config.DamageLayer;
-
-            _swingEffect.SetShapeRadius(CurrentStats.Get(FloatStatType.Range));
-
-            _animator = animator.ThrowIfNull();
-            _audioSource = config.HitSound.Instantiate();
-        }
-
-        private SwordStrike(AbilityData abilityData)
+        public SwordStrike(AbilityData abilityData)
             : base(
-                  abilityData.GetConfig(AbilityType.SwordStrike),
+                  abilityData.Configs[AbilityType.SwordStrike],
                   abilityData.AbilityUnlockLevel,
                   abilityData.BattleMetrics,
                   abilityData.StartLevel)
         {
-            abilityData.ThrowIfNull();
-            AbilityConfig config = abilityData.GetConfig(AbilityType.SwordStrike);
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.SwordStrike];
 
             _heroCenter = abilityData.HeroCenter;
-            _swingEffect = config.Effect.Instantiate(_heroCenter);
-            _damageLayer = config.DamageLayer;
-
             _animator = abilityData.Animator;
+
+            _swingEffect = config.Effect.Instantiate(_heroCenter);
             _audioSource = config.HitSound.Instantiate();
+            _damageLayer = config.DamageLayer;
 
             _swingEffect.SetShapeRadius(CurrentStats.Get(FloatStatType.Range));
         }

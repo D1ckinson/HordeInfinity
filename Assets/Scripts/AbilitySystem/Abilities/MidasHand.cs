@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using Assets.Scripts.AbilitySystem.Base;
+﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
-using Assets.Scripts.Data.Base;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -19,20 +17,20 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly LootSpawner _lootSpawner;
         private readonly AudioSource _hitSound;
 
-        public MidasHand(
-            AbilityConfig config,
-            Dictionary<AbilityType, int> abilityUnlockLevel,
-            Transform heroCenter,
-            LootSpawner lootSpawner,
-            BattleMetrics battleMetrics,
-            int level = 1)
-            : base(config, abilityUnlockLevel, battleMetrics, level)
+        public MidasHand(AbilityData abilityData)
+            : base(
+                  abilityData.Configs[AbilityType.MidasHand],
+                  abilityData.AbilityUnlockLevel,
+                  abilityData.BattleMetrics,
+                  abilityData.StartLevel)
         {
-            _damageLayer = config.DamageLayer.ThrowIfNull();
-            _heroCenter = heroCenter.ThrowIfNull();
-            _lootSpawner = lootSpawner.ThrowIfNull();
+            AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.MidasHand];
 
-            _hitSound = config.HitSound.Instantiate(heroCenter);
+            _damageLayer = config.DamageLayer;
+            _heroCenter = abilityData.HeroCenter;
+            _lootSpawner = abilityData.LootSpawner;
+
+            _hitSound = config.HitSound.Instantiate(_heroCenter);
         }
 
         protected override void OnDispose()
@@ -73,10 +71,6 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 _lootSpawner.Spawn(LootType.Coin, closest.transform.position, coinsCount);
                 _hitSound.Play();
             }
-        }
-
-        protected override void OnStatsUpdate()
-        {
         }
     }
 }

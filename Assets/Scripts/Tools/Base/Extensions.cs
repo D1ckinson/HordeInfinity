@@ -109,11 +109,6 @@ namespace Assets.Scripts.Tools.Base
 
         public static int LastIndex<T>(this ICollection<T> collection)
         {
-            if (collection is IDictionary dictionary)
-            {
-                return dictionary.Values.Count - One;
-            }
-
             return collection.Count - One;
         }
 

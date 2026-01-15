@@ -1,34 +1,40 @@
-﻿using Assets.Scripts.CharactersLogic.EnemyLogic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.SettingsStructures;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Assets.Scripts.EnemySpawnLogic
 {
     public class EnemySpawner
     {
-        private readonly EnemyFactory _enemyFactory;
-        private readonly Transform _hero;
-        private readonly SpawnTypeByTime[] _spawnTypeByTime;
+        private readonly Dictionary<CharacterType, int> _weight = new();
         private readonly EnemySpawnerSettings _settings;
+        private readonly Wave[] _waves;
+        private readonly EnemyFactory _enemyFactory;
         private readonly GameAreaSettings _gameAreaSettings;
+        private readonly Transform _hero;
 
-        private int _spawnTypeIndex = -1;
+        private int _waveIndesx = 0;
         private float _currentDelay;
 
         public EnemySpawner(
-            EnemyFactory enemyFactory,
-            Transform hero,
-            SpawnTypeByTime[] spawnTypeByTime,
+            Wave[] waves,
             EnemySpawnerSettings settings,
-            GameAreaSettings gameAreaSettings)
+            EnemyFactory enemyFactory,
+            GameAreaSettings gameAreaSettings,
+            Transform hero)
         {
+            _waves = waves.ThrowIfNullOrEmpty();
+            _settings = settings.ThrowIfNull();
             _enemyFactory = enemyFactory.ThrowIfNull();
-            _hero = hero.ThrowIfNull();
-            _spawnTypeByTime = spawnTypeByTime.ThrowIfNullOrEmpty();
-            _settings = settings;
             _gameAreaSettings = gameAreaSettings;
+            _hero = hero.ThrowIfNull();
+            _currentDelay = _settings.Delay;
         }
 
         ~EnemySpawner()
@@ -38,37 +44,65 @@ namespace Assets.Scripts.EnemySpawnLogic
 
         public void Run()
         {
-            SetSpawnType();
-            int goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
-            TimerService.StartTimer(goldEnemySpawnDelay, SpawnGoldEnemy, this, true);
+            SetWaveWeight();
+            Wave wave = _waves[_waveIndesx];
+
+            TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
+            TimerService.StartTimer(wave.Duration, UpgradeWave, this, true);
+
+            int spawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
+            TimerService.StartTimer(spawnDelay, SpawnGoldEnemy, this, true);
         }
 
         public void Pause()
         {
             _enemyFactory.StopAll();
 
-            TimerService.PauseTimer(this, SetSpawnType);
             TimerService.PauseTimer(this, SpawnEnemy);
-            TimerService.PauseTimer(this, SpawnGoldEnemy);
+            TimerService.PauseTimer(this, UpgradeWave);
         }
 
         public void Continue()
         {
             _enemyFactory.ContinueAll();
 
-            TimerService.ResumeTimer(this, SetSpawnType);
             TimerService.ResumeTimer(this, SpawnEnemy);
-            TimerService.ResumeTimer(this, SpawnGoldEnemy);
+            TimerService.ResumeTimer(this, UpgradeWave);
         }
 
         public void Reset()
         {
-            TimerService.StopTimer(this, SetSpawnType);
-            TimerService.StopTimer(this, SpawnEnemy);
-            TimerService.StopTimer(this, SpawnGoldEnemy);
+            TimerService.StopAllTimersForOwner(this);
 
-            _spawnTypeIndex = -Constants.One;
+            _waveIndesx = Constants.Zero;
             _enemyFactory.DisableAll();
+
+            _weight.Clear();
+        }
+
+        private void UpgradeWave()
+        {
+            if (_waveIndesx == _waves.LastIndex())
+            {
+                TimerService.StopTimer(this, UpgradeWave);
+
+                return;
+            }
+
+            float currentDelay = _settings.Delay - (_settings.DelayDecreaseValue * _waveIndesx);
+            _currentDelay = Mathf.Max(currentDelay, _settings.MinDelay);
+            _waveIndesx++;
+
+            TimerService.StartTimer(_waves[_waveIndesx].Duration, UpgradeWave, this, true);
+            TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
+
+            SetWaveWeight();
+        }
+
+        private void SetWaveWeight()
+        {
+            _weight.Clear();
+            _waves[_waveIndesx].Weight.ForEach(pair => _weight[pair.Key] = pair.Value);
         }
 
         private void SpawnEnemy()
@@ -78,38 +112,36 @@ namespace Assets.Scripts.EnemySpawnLogic
                 return;
             }
 
-            EnemyComponents enemy = _enemyFactory.Create(_spawnTypeByTime[_spawnTypeIndex].Type);
-            SetTransform(enemy.transform);
-        }
+            int maxWeight = _weight.Sum(pair => pair.Value);
+            int currentWeight = Constants.Zero;
+            int randomWeight = Random.Range(Constants.Zero, maxWeight + Constants.One);
 
-        private void SetSpawnType()
-        {
-            int nextIndex = _spawnTypeIndex + Constants.One;
-
-            if (_spawnTypeByTime.Length == nextIndex)
+            foreach (KeyValuePair<CharacterType, int> pair in _weight)
             {
-                TimerService.StopTimer(this, SetSpawnType);
+                currentWeight += pair.Value;
+
+                if (currentWeight < randomWeight)
+                {
+                    continue;
+                }
+
+                EnemyComponents enemy = _enemyFactory.Create(pair.Key);
+                SetTransform(enemy.transform);
 
                 return;
             }
 
-            int time = _spawnTypeByTime[nextIndex].Time;
-            _spawnTypeIndex = nextIndex;
-
-            _currentDelay = Mathf.Max(_settings.Delay - (_settings.DelayDecreaseValue * _spawnTypeIndex), _settings.MinDelay);
-
-            TimerService.StartTimer(time, SetSpawnType, this, true);
-            TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
+            throw new NotImplementedException();
         }
 
         private void SpawnGoldEnemy()
         {
-            int goldEnemySpawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
+            int spawnDelay = Random.Range(_settings.GoldEnemyMinSpawnDelay, _settings.GoldEnemyMaxSpawnDelay);
 
             EnemyComponents enemy = _enemyFactory.Create(CharacterType.GoldEnemy);
             SetTransform(enemy.transform);
 
-            TimerService.StartTimer(goldEnemySpawnDelay, SpawnGoldEnemy, this, true);
+            TimerService.StartTimer(spawnDelay, SpawnGoldEnemy, this, true);
         }
 
         private void SetTransform(Transform enemy)

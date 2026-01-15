@@ -12,11 +12,12 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CollisionDamage))]
     [RequireComponent(typeof(DeathTriger))]
-    [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(EnemyBooster))]
     public class EnemyComponents : MonoBehaviour
     {
+        [SerializeField] private Animator _animator;
+
         [field: SerializeField] public Collider Collider { get; private set; }
 
         public Health Health { get; private set; }
@@ -49,7 +50,7 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
             config.ThrowIfNull();
 
             ValueContainer speed = new(config.MoveSpeed);
-            Mover = new(directionSource, Rigidbody, GetComponent<Animator>(), speed);
+            Mover = new(directionSource, Rigidbody, _animator, speed);
             Rotator = new(directionSource, Rigidbody, config.RotationSpeed);
 
             Regenerator regenerator = new(Health, config.Regeneration);
@@ -57,7 +58,7 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
 
             float triggerValue = config.MaxHealth * Constants.PercentToMultiplier(config.InvincibilityTriggerPercent);
             Invincibility invincibility = new(config.InvincibilityDuration, triggerValue);
-            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist);
+            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist, _animator);
 
             CollisionDamage.Initialize(config.Damage, config.DamageLayer);
             DeathTriger.Initialize(Health, Mover, Rotator, lootSpawner, config.Loot);

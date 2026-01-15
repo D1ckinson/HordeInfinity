@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
-    [RequireComponent(typeof(Animator))]
     public class Health : MonoBehaviour
     {
         private Animator _animator;
@@ -27,11 +26,6 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
 
         private bool IsDead => Value <= Constants.Zero;
 
-        private void Awake()
-        {
-            _animator = GetComponent<Animator>();
-        }
-
         private void OnEnable()
         {
             Value = MaxValue;
@@ -48,13 +42,15 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             float maxValue,
             Invincibility invincibility,
             Regenerator regenerator,
-            Resist resist)
+            Resist resist,
+            Animator animator)
         {
             DefaultMaxValue = maxValue.ThrowIfZeroOrLess();
             MaxValue = DefaultMaxValue;
             Value = MaxValue;
 
             ValueChanged?.Invoke(Value);
+            _animator = animator.ThrowIfNull();
             _animator.SetBool(AnimationParameters.IsAlive, Value >= Constants.Zero);
 
             _invincibility = invincibility.ThrowIfNull();

@@ -47,10 +47,7 @@ namespace Assets.Scripts.LootSystem
 
         public void DisableAll()
         {
-            foreach (LootPoolsContainer container in _lootContainers.Values)
-            {
-                container.DisableAll();
-            }
+            _lootContainers.ForEachValues(container => container.DisableAll());
         }
 
         private Vector3 GenerateOffset()
@@ -66,7 +63,10 @@ namespace Assets.Scripts.LootSystem
 
         private Quaternion GenerateRotation()
         {
-            return Quaternion.Euler(Constants.Zero, Random.Range(Constants.Zero, Constants.FullCircleDegrees), Constants.Zero);
+            return Quaternion.Euler(
+                Constants.Zero,
+                Random.Range(Constants.Zero, Constants.FullCircleDegrees),
+                Constants.Zero);
         }
     }
 }

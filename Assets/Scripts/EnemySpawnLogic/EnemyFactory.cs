@@ -40,6 +40,8 @@ namespace Assets.Scripts.EnemySpawnLogic
 
         public int ActiveCount => _pools.Values.Sum(pool => pool.ReleaseCount);
 
+        private IEnumerable<EnemyComponents> Active => _pools.Values.SelectMany(pool => pool.GetAllActive());
+
         public EnemyComponents Create(CharacterType characterType)
         {
             EnemyComponents enemy = _pools[characterType].Get();
@@ -52,21 +54,23 @@ namespace Assets.Scripts.EnemySpawnLogic
 
         public void DisableAll()
         {
-            _pools.ForEachValues(pool => pool.DisableAll());
-            _pools.ForEachValues(pool => pool.ForEach(enemy => enemy.Booster.ResetHealthBoost()));
+            foreach (Pool<EnemyComponents> pool in _pools.Values)
+            {
+                pool.DisableAll();
+                pool.ForEach(enemy => enemy.Booster.ResetHealthBoost());
+            }
+
             _lootSpawner.DisableAll();
         }
 
         public void StopAll()
         {
-            IEnumerable<EnemyComponents> enemyComponents = _pools.Values.SelectMany(pool => pool.GetAllActive());
-            enemyComponents.ForEach(enemyComponent => enemyComponent.Mover.Stop());
+            Active.ForEach(enemyComponent => enemyComponent.Mover.Stop());
         }
 
         public void ContinueAll()
         {
-            IEnumerable<EnemyComponents> enemyComponents = _pools.Values.SelectMany(pool => pool.GetAllActive());
-            enemyComponents.ForEach(enemyComponent => enemyComponent.Mover.Run());
+            Active.ForEach(enemyComponent => enemyComponent.Mover.Run());
         }
 
         private EnemyComponents Create(CharacterConfig config)

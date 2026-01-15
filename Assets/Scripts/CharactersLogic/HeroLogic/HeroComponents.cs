@@ -22,21 +22,21 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
 
         [field: SerializeField] public BuffView BuffView { get; private set; }
 
+        [field: SerializeField] public Animator Animator { get; private set; }
+
         public AbilityContainer AbilityContainer { get; } = new();
 
         public BuffContainer BuffContainer { get; } = new();
-
-        public Health Health { get; private set; }
 
         public LootCollector LootCollector { get; private set; }
 
         public HeroLevel HeroLevel { get; private set; }
 
-        public Animator Animator { get; private set; }
+        public Rotator Rotator { get; private set; }
+
+        public Health Health { get; private set; }
 
         public Mover Mover { get; private set; }
-
-        public Rotator Rotator { get; private set; }
 
         private void Awake()
         {
@@ -64,7 +64,7 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             Resist resist = new(config.Resist);
             float triggerValue = config.MaxHealth * Constants.PercentToMultiplier(config.InvincibilityTriggerPercent);
             Invincibility invincibility = new(config.InvincibilityDuration, triggerValue);
-            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist);
+            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist, Animator);
 
             IValueContainer attractionRadius = new ValueContainer(config.AttractionRadius, Constants.One);
             LootCollector.Initialize(attractionRadius, config.PullSpeed, wallet, heroLevel);

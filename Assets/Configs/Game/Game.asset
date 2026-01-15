@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 994975da4b7a7f849acc04ca7960f8ac, type: 3}
   m_Name: Game
   m_EditorClassIdentifier: 
+  _fixedExperience: 85
+  _experienceCoefficient: 46
+  _degree: 1.3
   <EnemiesConfigs>k__BackingField:
   - {fileID: 11400000, guid: 607ebda76c4a6104a9c32d54cb275c9f, type: 2}
   - {fileID: 11400000, guid: e9234968c6a07bb449d16371522ca3b4, type: 2}
@@ -56,6 +59,27 @@ MonoBehaviour:
     <Type>k__BackingField: 6
   - <Time>k__BackingField: 300
     <Type>k__BackingField: 7
+  <Waves>k__BackingField:
+  - _weight:
+      _serializedList:
+      - Key: 1
+        Value: 10
+      - Key: 2
+        Value: 10
+    <Duration>k__BackingField: 10
+  - _weight:
+      _serializedList:
+      - Key: 3
+        Value: 50
+      - Key: 4
+        Value: 40
+      - Key: 5
+        Value: 30
+      - Key: 6
+        Value: 20
+      - Key: 7
+        Value: 10
+    <Duration>k__BackingField: 5
   <SocialConfig>k__BackingField: {fileID: 11400000, guid: 2c6247ead12ced9489932a04a75f4cb2, type: 2}
   <BooksSpawnerSettings>k__BackingField:
     MinDelay: 60
@@ -98,6 +122,3 @@ MonoBehaviour:
     Vertical: {x: 0, y: 30, z: -16}
     TransitionDuration: 0.5
   <CameraPrefab>k__BackingField: {fileID: 1222014557108269407, guid: 85d261a773aba7f4091af984f68bdfda, type: 3}
-  _fixedExperience: 85
-  _experienceCoefficient: 46
-  _degree: 1.3

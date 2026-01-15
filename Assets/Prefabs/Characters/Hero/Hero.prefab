@@ -1000,6 +1000,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Center>k__BackingField: {fileID: 7567980103716653656}
   <BuffView>k__BackingField: {fileID: 9180281269588634178}
+  <Animator>k__BackingField: {fileID: 3512424937851314634}
 --- !u!136 &8721791577964659855
 CapsuleCollider:
   m_ObjectHideFlags: 0

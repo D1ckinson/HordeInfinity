@@ -92,7 +92,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             Vector3 alignmentForce = Vector3.zero;
             Vector3 separationForce = Vector3.zero;
 
-            for (int i = 0; i < count; i++)
+            for (int i = Constants.Zero; i < count; i++)
             {
                 Collider collider = _neighbors[i];
                 averagePosition += collider.transform.position;
@@ -106,7 +106,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
                 Vector3 direction = collider.transform.position - _owner.position;
                 float distance = direction.magnitude;
 
-                if (distance > 0)
+                if (distance > Constants.Zero)
                 {
                     separationForce += -direction.normalized / distance * _config.SeparationWeight;
                 }

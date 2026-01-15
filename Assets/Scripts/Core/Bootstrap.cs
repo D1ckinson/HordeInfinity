@@ -79,11 +79,12 @@ namespace Assets.Scripts.Core
                 hero.transform, upgrader, upgradeGenerator, _uIConfig.LevelUpButton);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
-            EnemySpawner enemySpawner = new(enemyFactory,
-                hero.transform,
-                _gameConfig.SpawnTypeByTimes,
+            EnemySpawner enemySpawner = new(
+                _gameConfig.Waves,
                 _gameConfig.EnemySpawnerSettings,
-                _gameConfig.GameAreaSettings);
+                enemyFactory,
+                _gameConfig.GameAreaSettings,
+                hero.transform);
 
             StateMachine stateMachine = new();
 

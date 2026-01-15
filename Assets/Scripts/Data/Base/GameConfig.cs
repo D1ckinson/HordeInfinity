@@ -3,6 +3,7 @@ using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.CharactersLogic.Movement.Configs;
 using Assets.Scripts.Data.SettingsStructures;
+using Assets.Scripts.EnemySpawnLogic;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.SpellBooks.Base;
 using Assets.Scripts.Tools.Base;
@@ -33,6 +34,8 @@ namespace Assets.Scripts.Data.Base
         [field: SerializeField] public EnemySpawnerSettings EnemySpawnerSettings { get; private set; }
 
         [field: SerializeField] public SpawnTypeByTime[] SpawnTypeByTimes { get; private set; }
+
+        [field: SerializeField] public Wave[] Waves { get; private set; }
 
         [field: SerializeField] public SocialDirectionTellerConfig SocialConfig { get; private set; }
 

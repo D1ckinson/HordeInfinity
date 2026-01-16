@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 5
   <Prefab>k__BackingField: {fileID: 3207581003718073074, guid: 1c65d726639e9a84aa68df0978c707ca, type: 3}
-  <MaxHealth>k__BackingField: 800
+  <MaxHealth>k__BackingField: 200
   <Regeneration>k__BackingField: 0
   <InvincibilityDuration>k__BackingField: 0.1
   <InvincibilityTriggerPercent>k__BackingField: 50
   <Resist>k__BackingField: 0
-  <MoveSpeed>k__BackingField: 7
+  <MoveSpeed>k__BackingField: 7.8
   <RotationSpeed>k__BackingField: 300
-  <Damage>k__BackingField: 30
+  <Damage>k__BackingField: 19
   <DamageLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 128
@@ -30,7 +30,7 @@ MonoBehaviour:
   <Loot>k__BackingField:
   - <Type>k__BackingField: 0
     <Value>k__BackingField: 8
-    <DropChance>k__BackingField: 5
+    <DropChance>k__BackingField: 13
   - <Type>k__BackingField: 1
-    <Value>k__BackingField: 60
+    <Value>k__BackingField: 55
     <DropChance>k__BackingField: 100

@@ -52,68 +52,167 @@ MonoBehaviour:
     <GoldEnemyMinSpawnDelay>k__BackingField: 120
     <GoldEnemyMaxSpawnDelay>k__BackingField: 300
     <DelayDecreaseValue>k__BackingField: 0.05
-  <SpawnTypeByTimes>k__BackingField:
-  - <Time>k__BackingField: 120
-    <Type>k__BackingField: 1
-  - <Time>k__BackingField: 240
-    <Type>k__BackingField: 2
-  - <Time>k__BackingField: 240
-    <Type>k__BackingField: 3
-  - <Time>k__BackingField: 360
-    <Type>k__BackingField: 4
-  - <Time>k__BackingField: 360
-    <Type>k__BackingField: 5
-  - <Time>k__BackingField: 300
-    <Type>k__BackingField: 6
-  - <Time>k__BackingField: 300
-    <Type>k__BackingField: 7
   <Waves>k__BackingField:
   - _weight:
       _serializedList:
       - Key: 1
-        Value: 1
-      - Key: 16
-        Value: 1
-      - Key: 15
-        Value: 1
-      - Key: 14
-        Value: 1
-      - Key: 13
-        Value: 1
-      - Key: 12
-        Value: 1
-      - Key: 10
-        Value: 1
-      - Key: 11
-        Value: 1
-      - Key: 9
-        Value: 1
-      - Key: 7
-        Value: 1
-      - Key: 6
-        Value: 1
-      - Key: 5
-        Value: 1
+        Value: 10
+    <Duration>k__BackingField: 60
+  - _weight:
+      _serializedList:
+      - Key: 1
+        Value: 8
       - Key: 2
-        Value: 1
+        Value: 2
+    <Duration>k__BackingField: 120
+  - _weight:
+      _serializedList:
+      - Key: 1
+        Value: 6
+      - Key: 2
+        Value: 3
       - Key: 3
-        Value: 1
-      - Key: 4
         Value: 1
     <Duration>k__BackingField: 120
   - _weight:
       _serializedList:
+      - Key: 1
+        Value: 4
+      - Key: 2
+        Value: 3
       - Key: 3
-        Value: 50
+        Value: 3
       - Key: 4
-        Value: 40
+        Value: 1
+    <Duration>k__BackingField: 150
+  - _weight:
+      _serializedList:
+      - Key: 1
+        Value: 2
+      - Key: 2
+        Value: 2
+      - Key: 3
+        Value: 2
+      - Key: 4
+        Value: 2
       - Key: 5
-        Value: 30
+        Value: 1
       - Key: 6
-        Value: 20
+        Value: 1
+    <Duration>k__BackingField: 180
+  - _weight:
+      _serializedList:
+      - Key: 4
+        Value: 3
+      - Key: 5
+        Value: 3
+      - Key: 6
+        Value: 2
       - Key: 7
-        Value: 10
-    <Duration>k__BackingField: 5
+        Value: 2
+    <Duration>k__BackingField: 180
+  - _weight:
+      _serializedList:
+      - Key: 4
+        Value: 2
+      - Key: 5
+        Value: 2
+      - Key: 6
+        Value: 2
+      - Key: 7
+        Value: 2
+      - Key: 9
+        Value: 2
+    <Duration>k__BackingField: 210
+  - _weight:
+      _serializedList:
+      - Key: 5
+        Value: 2
+      - Key: 6
+        Value: 2
+      - Key: 7
+        Value: 2
+      - Key: 9
+        Value: 2
+      - Key: 10
+        Value: 1
+      - Key: 11
+        Value: 1
+    <Duration>k__BackingField: 240
+  - _weight:
+      _serializedList:
+      - Key: 9
+        Value: 3
+      - Key: 10
+        Value: 3
+      - Key: 11
+        Value: 2
+      - Key: 12
+        Value: 2
+    <Duration>k__BackingField: 270
+  - _weight:
+      _serializedList:
+      - Key: 10
+        Value: 2
+      - Key: 11
+        Value: 2
+      - Key: 12
+        Value: 2
+      - Key: 13
+        Value: 2
+      - Key: 14
+        Value: 1
+      - Key: 15
+        Value: 1
+    <Duration>k__BackingField: 300
+  - _weight:
+      _serializedList:
+      - Key: 11
+        Value: 2
+      - Key: 12
+        Value: 2
+      - Key: 13
+        Value: 2
+      - Key: 14
+        Value: 2
+      - Key: 15
+        Value: 1
+      - Key: 16
+        Value: 1
+    <Duration>k__BackingField: 300
+  - _weight:
+      _serializedList:
+      - Key: 13
+        Value: 3
+      - Key: 14
+        Value: 3
+      - Key: 15
+        Value: 2
+      - Key: 16
+        Value: 2
+    <Duration>k__BackingField: 300
+  - _weight:
+      _serializedList:
+      - Key: 13
+        Value: 2
+      - Key: 14
+        Value: 2
+      - Key: 15
+        Value: 3
+      - Key: 16
+        Value: 3
+    <Duration>k__BackingField: 300
+  - _weight:
+      _serializedList:
+      - Key: 13
+        Value: 1
+      - Key: 14
+        Value: 1
+      - Key: 15
+        Value: 4
+      - Key: 16
+        Value: 4
+    <Duration>k__BackingField: 1
   <SocialConfig>k__BackingField: {fileID: 11400000, guid: 2c6247ead12ced9489932a04a75f4cb2, type: 2}
   <BooksSpawnerSettings>k__BackingField:
     MinDelay: 60

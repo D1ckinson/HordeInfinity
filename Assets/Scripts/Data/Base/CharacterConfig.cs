@@ -28,7 +28,7 @@ namespace Assets.Scripts.Data.Base
         [field: SerializeField][field: Min(1f)] public float RotationSpeed { get; private set; } = 200;
 
         [field: Header("Contact Damage Settings")]
-        [field: SerializeField][field: Min(10)] public int Damage { get; private set; } = 10;
+        [field: SerializeField][field: Min(1)] public int Damage { get; private set; } = 10;
 
         [field: SerializeField] public LayerMask DamageLayer { get; private set; }
 

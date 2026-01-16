@@ -33,8 +33,6 @@ namespace Assets.Scripts.Data.Base
         [field: Header("Enemy Spawn Settings")]
         [field: SerializeField] public EnemySpawnerSettings EnemySpawnerSettings { get; private set; }
 
-        [field: SerializeField] public SpawnTypeByTime[] SpawnTypeByTimes { get; private set; }
-
         [field: SerializeField] public Wave[] Waves { get; private set; }
 
         [field: SerializeField] public SocialDirectionTellerConfig SocialConfig { get; private set; }

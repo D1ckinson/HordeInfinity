@@ -3,13 +3,21 @@
     public enum CharacterType
     {
         Hero,
-        Enemy1,
-        Enemy2,
-        Enemy3,
-        Enemy4,
-        Enemy5,
-        Enemy6,
-        Enemy7,
+        GreenBlob,
+        BlueDemon,
+        GreenSpikyBlob,
+        Wizard,
+        Pigeon,
+        Mushnub,
+        DragonEvolved,
         GoldEnemy,
+        Orc,
+        OrcSkull,
+        Yeti,
+        MushnubEvolved,
+        Tribal,
+        Ghost,
+        GhostSkull,
+        Demon,
     }
 }

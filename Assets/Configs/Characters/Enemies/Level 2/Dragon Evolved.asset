@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c2d8fa1d4871247af14705210a2940, type: 3}
+  m_Name: Dragon Evolved
+  m_EditorClassIdentifier: 
+  <Type>k__BackingField: 7
+  <Prefab>k__BackingField: {fileID: 3207581003718073074, guid: 1cf6b59f215214d409df7d5929270ed5, type: 3}
+  <MaxHealth>k__BackingField: 1400
+  <Regeneration>k__BackingField: 0
+  <InvincibilityDuration>k__BackingField: 0.1
+  <InvincibilityTriggerPercent>k__BackingField: 50
+  <Resist>k__BackingField: 0
+  <MoveSpeed>k__BackingField: 7.5
+  <RotationSpeed>k__BackingField: 300
+  <Damage>k__BackingField: 40
+  <DamageLayer>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 128
+  <AttractionRadius>k__BackingField: 10
+  <PullSpeed>k__BackingField: 5
+  <Loot>k__BackingField:
+  - <Type>k__BackingField: 0
+    <Value>k__BackingField: 10
+    <DropChance>k__BackingField: 7
+  - <Type>k__BackingField: 1
+    <Value>k__BackingField: 150
+    <DropChance>k__BackingField: 100

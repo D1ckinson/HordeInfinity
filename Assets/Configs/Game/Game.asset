@@ -24,6 +24,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4d9c3023ce4e09544b3d3857607f88d0, type: 2}
   - {fileID: 11400000, guid: 39621402c91580f45ae29115b7cbc051, type: 2}
   - {fileID: 11400000, guid: 45ee0fb9f383e30478ef607f14c07b40, type: 2}
+  - {fileID: 11400000, guid: 6432cb1ff52811f4e9cbebaa0327062e, type: 2}
+  - {fileID: 11400000, guid: ab3ceeeee38395c4c9902ca4420c34f6, type: 2}
+  - {fileID: 11400000, guid: 7680ed0509fd40144a07dc8bcf28bc2d, type: 2}
+  - {fileID: 11400000, guid: e3100367859ce5740846a09f73ae4983, type: 2}
+  - {fileID: 11400000, guid: 44e164c29080cf940a5e03cb814e14e3, type: 2}
+  - {fileID: 11400000, guid: c2ba68f8de599ef4b91293042cf8772b, type: 2}
+  - {fileID: 11400000, guid: 324c3ba82fd5dd643b3a496dc8f1097a, type: 2}
+  - {fileID: 11400000, guid: c14c69c1d647fa843bf1eb0684b750b7, type: 2}
   <HeroConfig>k__BackingField: {fileID: 11400000, guid: eb372052ffe188444a7ed3f183ab727a, type: 2}
   <Loots>k__BackingField:
   - {fileID: 2222460358713310578, guid: 5db2f447d243c08459d9fa2297a94ed9, type: 3}
@@ -63,10 +71,36 @@ MonoBehaviour:
   - _weight:
       _serializedList:
       - Key: 1
-        Value: 10
+        Value: 1
+      - Key: 16
+        Value: 1
+      - Key: 15
+        Value: 1
+      - Key: 14
+        Value: 1
+      - Key: 13
+        Value: 1
+      - Key: 12
+        Value: 1
+      - Key: 10
+        Value: 1
+      - Key: 11
+        Value: 1
+      - Key: 9
+        Value: 1
+      - Key: 7
+        Value: 1
+      - Key: 6
+        Value: 1
+      - Key: 5
+        Value: 1
       - Key: 2
-        Value: 10
-    <Duration>k__BackingField: 10
+        Value: 1
+      - Key: 3
+        Value: 1
+      - Key: 4
+        Value: 1
+    <Duration>k__BackingField: 120
   - _weight:
       _serializedList:
       - Key: 3

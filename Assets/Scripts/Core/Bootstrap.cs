@@ -33,7 +33,7 @@ namespace Assets.Scripts.Core
             ITimeService timeService = new TimeService();
             IInputService inputService = new InputReader(_uIConfig.JoystickCanvas.Instantiate(), timeService);
             IWalletService walletService = new WalletService(playerData.Wallet);
-            walletService.Add(900000);
+
             GameAreaSettings gameAreaSettings = _gameConfig.GameAreaSettings;
             HeroComponents hero = _gameConfig.HeroConfig
                 .Prefab

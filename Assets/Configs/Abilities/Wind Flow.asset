@@ -12,75 +12,128 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9991a76461c89994f8532b77f0319b6e, type: 3}
   m_Name: Wind Flow
   m_EditorClassIdentifier: 
-  <ProjectilePrefab>k__BackingField: {fileID: 3278944937019395304, guid: 301d45a9b53ad2e45b0cddf3d6edf4b0, type: 3}
-  <Effect>k__BackingField: {fileID: 0}
-  <DamageLayer>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 64
-  <Type>k__BackingField: 10
-  <Icon>k__BackingField: {fileID: 21300000, guid: c736e0e6f06c7d942aedc3163ccd088b, type: 3}
-  <ThrowSound>k__BackingField: {fileID: 0}
-  <AppearingSound>k__BackingField: {fileID: 0}
-  <HitSound>k__BackingField: {fileID: 0}
-  <ProjectileSound>k__BackingField: {fileID: 0}
   _abilityStats:
-  - <Cost>k__BackingField: 10
-    _floatStats:
+  - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 10
+        Value: 8
       - Key: 1
-        Value: 0
+        Value: 2
     _boolStats:
       _serializedList: []
     _intStats:
       _serializedList:
       - Key: 0
-        Value: 3
-  - <Cost>k__BackingField: 20
-    _floatStats:
+        Value: 1
+    <Cost>k__BackingField: 10
+  - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 9.6
+        Value: 7.6
       - Key: 1
-        Value: 0
+        Value: 3
     _boolStats:
       _serializedList: []
     _intStats:
       _serializedList:
       - Key: 0
-        Value: 3
-  - <Cost>k__BackingField: 30
-    _floatStats:
+        Value: 1
+    <Cost>k__BackingField: 200
+  - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 9.3
+        Value: 7.2
       - Key: 1
-        Value: 10
+        Value: 4
     _boolStats:
       _serializedList: []
     _intStats:
       _serializedList:
       - Key: 0
-        Value: 3
-  - <Cost>k__BackingField: 40
-    _floatStats:
+        Value: 1
+    <Cost>k__BackingField: 450
+  - _floatStats:
       _serializedList:
       - Key: 0
+        Value: 6.8
+      - Key: 1
+        Value: 5
+    _boolStats:
+      _serializedList: []
+    _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 2
+    <Cost>k__BackingField: 900
+  - _floatStats:
+      _serializedList:
+      - Key: 0
+        Value: 6.4
+      - Key: 1
+        Value: 7
+    _boolStats:
+      _serializedList: []
+    _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 2
+    <Cost>k__BackingField: 1800
+  - _floatStats:
+      _serializedList:
+      - Key: 0
+        Value: 6
+      - Key: 1
         Value: 9
-      - Key: 1
-        Value: 10
     _boolStats:
       _serializedList: []
     _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 2
+    <Cost>k__BackingField: 3000
+  - _floatStats:
+      _serializedList:
+      - Key: 0
+        Value: 5.6
+      - Key: 1
+        Value: 12
+    _boolStats:
+      _serializedList: []
+    _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 2
+    <Cost>k__BackingField: 5000
+  - _floatStats:
+      _serializedList:
+      - Key: 0
+        Value: 5.2
+      - Key: 1
+        Value: 16
+    _boolStats:
+      _serializedList: []
+    _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 2
+    <Cost>k__BackingField: 7500
+  - _floatStats:
+      _serializedList:
+      - Key: 0
+        Value: 4.6
+      - Key: 1
+        Value: 21
+    _boolStats:
+      _serializedList: []
+    _intStats:
+      _serializedList:
+      - Key: 0
+        Value: 3
+    <Cost>k__BackingField: 11000
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 4
-  - <Cost>k__BackingField: 50
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 8.7
       - Key: 1
         Value: 20
     _boolStats:
@@ -88,69 +141,17 @@ MonoBehaviour:
     _intStats:
       _serializedList:
       - Key: 0
-        Value: 4
-  - <Cost>k__BackingField: 300
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 8.5
-      - Key: 1
-        Value: 25
-    _boolStats:
-      _serializedList: []
-    _intStats:
-      _serializedList:
-      - Key: 0
-        Value: 4
-  - <Cost>k__BackingField: 350
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 8
-      - Key: 1
-        Value: 30
-    _boolStats:
-      _serializedList: []
-    _intStats:
-      _serializedList:
-      - Key: 0
-        Value: 5
-  - <Cost>k__BackingField: 400
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 8
-      - Key: 1
-        Value: 30
-    _boolStats:
-      _serializedList: []
-    _intStats:
-      _serializedList:
-      - Key: 0
-        Value: 5
-  - <Cost>k__BackingField: 450
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 7
-      - Key: 1
-        Value: 30
-    _boolStats:
-      _serializedList: []
-    _intStats:
-      _serializedList:
-      - Key: 0
-        Value: 5
-  - <Cost>k__BackingField: 500
-    _floatStats:
-      _serializedList:
-      - Key: 0
-        Value: 6
-      - Key: 1
-        Value: 50
-    _boolStats:
-      _serializedList: []
-    _intStats:
-      _serializedList:
-      - Key: 0
-        Value: 6
+        Value: 3
+    <Cost>k__BackingField: 15000
+  <ProjectilePrefab>k__BackingField: {fileID: 3278944937019395304, guid: 301d45a9b53ad2e45b0cddf3d6edf4b0, type: 3}
+  <Effect>k__BackingField: {fileID: 0}
+  <DamageLayer>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 64
+  <Type>k__BackingField: 10
+  <Icon>k__BackingField: {fileID: 21300000, guid: c736e0e6f06c7d942aedc3163ccd088b, type: 3}
+  <SearchRadius>k__BackingField: 0
+  <ThrowSound>k__BackingField: {fileID: 0}
+  <AppearingSound>k__BackingField: {fileID: 0}
+  <HitSound>k__BackingField: {fileID: 0}
+  <ProjectileSound>k__BackingField: {fileID: 0}

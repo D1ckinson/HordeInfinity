@@ -60,10 +60,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.6
-  m_Height: 2.5817614
+  m_Radius: 0.687262
+  m_Height: 1.7148175
   m_Direction: 1
-  m_Center: {x: 0, y: 1.2908807, z: 0}
+  m_Center: {x: 0, y: 0.85740876, z: 0}
 --- !u!54 &3678721594773319974
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -129,10 +129,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad9ade4597296d469b660f03dab4628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speedBoost: 0.3
-  _healthBoost: 15
+  _speedBoost: 0.2
+  _healthBoost: 0
   _healthBoostTime: 10
-  _speedBoostTime: 8
+  _speedBoostTime: 10
 --- !u!114 &2714567282262177081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +184,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.05, z: 0}
-  m_LocalScale: {x: 1.1999999, y: 1.1999999, z: 1.1999999}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3207581003718073074}

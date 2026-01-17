@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0f974ac0eb6b0e4688e2b78c62cceb7, type: 3}
   m_Name: Speed
   m_EditorClassIdentifier: 
-  _value: 05000000080000000d000000140000001e000000
+  _value:
+  - 2
+  - 4
+  - 6
+  - 8
+  - 10
   Type: 4
   Icon: {fileID: 21300000, guid: d47557dc80783f84fa50bb2d4ff83934, type: 3}
   <IsMultiplier>k__BackingField: 1

@@ -55,7 +55,7 @@ namespace Assets.Scripts.LevelUpSystem
             BuffConfig config = _configs[type];
 
             int level = _container.GetBuffLevel(type);
-            int stat = config.GetValue(level + Constants.One);
+            float stat = config.GetValue(level + Constants.One);
 
             string statDescription = config.IsMultiplier ? $"{stat}%" : stat.ToString();
             char sign = config.IsPositive ? Plus : Minus;

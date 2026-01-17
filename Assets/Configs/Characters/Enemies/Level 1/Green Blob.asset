@@ -21,7 +21,7 @@ MonoBehaviour:
   <Resist>k__BackingField: 0
   <MoveSpeed>k__BackingField: 6
   <RotationSpeed>k__BackingField: 300
-  <Damage>k__BackingField: 6
+  <Damage>k__BackingField: 5
   <DamageLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 128

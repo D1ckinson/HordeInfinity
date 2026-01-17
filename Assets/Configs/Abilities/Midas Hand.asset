@@ -12,20 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9991a76461c89994f8532b77f0319b6e, type: 3}
   m_Name: Midas Hand
   m_EditorClassIdentifier: 
-  <ProjectilePrefab>k__BackingField: {fileID: 0}
-  <Effect>k__BackingField: {fileID: 0}
-  <DamageLayer>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 64
-  <Type>k__BackingField: 3
-  <Icon>k__BackingField: {fileID: 21300000, guid: 7784dd26695d4c744b2da21eaadcf0b9, type: 3}
-  <ThrowSound>k__BackingField: {fileID: 0}
-  <AppearingSound>k__BackingField: {fileID: 0}
-  <HitSound>k__BackingField: {fileID: 6479885650959680342, guid: 4eb2b34b779815740893183d10041327, type: 3}
-  <ProjectileSound>k__BackingField: {fileID: 0}
   _abilityStats:
-  - <Cost>k__BackingField: 500
-    _floatStats:
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 150
@@ -39,8 +27,8 @@ MonoBehaviour:
       _serializedList: []
     _intStats:
       _serializedList: []
-  - <Cost>k__BackingField: 800
-    _floatStats:
+    <Cost>k__BackingField: 500
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 140
@@ -54,8 +42,8 @@ MonoBehaviour:
       _serializedList: []
     _intStats:
       _serializedList: []
-  - <Cost>k__BackingField: 1200
-    _floatStats:
+    <Cost>k__BackingField: 1000
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 120
@@ -69,8 +57,8 @@ MonoBehaviour:
       _serializedList: []
     _intStats:
       _serializedList: []
-  - <Cost>k__BackingField: 1800
-    _floatStats:
+    <Cost>k__BackingField: 2500
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 100
@@ -84,8 +72,8 @@ MonoBehaviour:
       _serializedList: []
     _intStats:
       _serializedList: []
-  - <Cost>k__BackingField: 2500
-    _floatStats:
+    <Cost>k__BackingField: 5000
+  - _floatStats:
       _serializedList:
       - Key: 0
         Value: 70
@@ -99,3 +87,16 @@ MonoBehaviour:
       _serializedList: []
     _intStats:
       _serializedList: []
+    <Cost>k__BackingField: 10000
+  <ProjectilePrefab>k__BackingField: {fileID: 0}
+  <Effect>k__BackingField: {fileID: 0}
+  <DamageLayer>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 64
+  <Type>k__BackingField: 3
+  <Icon>k__BackingField: {fileID: 21300000, guid: 7784dd26695d4c744b2da21eaadcf0b9, type: 3}
+  <SearchRadius>k__BackingField: 0
+  <ThrowSound>k__BackingField: {fileID: 0}
+  <AppearingSound>k__BackingField: {fileID: 0}
+  <HitSound>k__BackingField: {fileID: 6479885650959680342, guid: 4eb2b34b779815740893183d10041327, type: 3}
+  <ProjectileSound>k__BackingField: {fileID: 0}

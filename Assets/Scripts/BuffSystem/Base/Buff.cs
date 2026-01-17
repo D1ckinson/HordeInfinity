@@ -22,7 +22,7 @@ namespace Assets.Scripts.BuffSystem.Base
 
         public int Level { get; private set; }
 
-        public int Value { get; private set; }
+        public float Value { get; private set; }
 
         public HeroComponents Hero { get; private set; }
 

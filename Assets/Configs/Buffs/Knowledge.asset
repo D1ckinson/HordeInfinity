@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0f974ac0eb6b0e4688e2b78c62cceb7, type: 3}
   m_Name: Knowledge
   m_EditorClassIdentifier: 
-  _value: 070000000b00000010000000160000001e000000
+  _value:
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
   Type: 6
   Icon: {fileID: 21300000, guid: b4e159dd13d43d64fb98ba13ac5c10c5, type: 3}
   <IsMultiplier>k__BackingField: 1

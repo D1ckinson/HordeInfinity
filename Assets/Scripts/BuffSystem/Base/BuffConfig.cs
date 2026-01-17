@@ -6,7 +6,7 @@ namespace Assets.Scripts.BuffSystem.Base
     [CreateAssetMenu(menuName = "Game/BuffConfig")]
     public class BuffConfig : ScriptableObject
     {
-        [SerializeField] private int[] _value;
+        [SerializeField] private float[] _value;
 
         public BuffType Type;
         public Sprite Icon;
@@ -17,7 +17,7 @@ namespace Assets.Scripts.BuffSystem.Base
 
         public int MaxLevel => _value.Length;
 
-        public int GetValue(int level)
+        public float GetValue(int level)
         {
             level.ThrowIfZeroOrLess().ThrowIfMoreThan(MaxLevel);
 

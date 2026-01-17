@@ -61,9 +61,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.6
-  m_Height: 2.5817614
+  m_Height: 1.9023633
   m_Direction: 1
-  m_Center: {x: 0, y: 1.2908807, z: 0}
+  m_Center: {x: 0, y: 0.95118165, z: 0}
 --- !u!54 &3678721594773319974
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad9ade4597296d469b660f03dab4628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speedBoost: 0.1
+  _speedBoost: 0.2
   _healthBoost: 0
   _healthBoostTime: 10
   _speedBoostTime: 10

@@ -19,9 +19,9 @@ MonoBehaviour:
   <InvincibilityDuration>k__BackingField: 0.1
   <InvincibilityTriggerPercent>k__BackingField: 50
   <Resist>k__BackingField: 0
-  <MoveSpeed>k__BackingField: 6.5
+  <MoveSpeed>k__BackingField: 6.3
   <RotationSpeed>k__BackingField: 300
-  <Damage>k__BackingField: 8
+  <Damage>k__BackingField: 7
   <DamageLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 128

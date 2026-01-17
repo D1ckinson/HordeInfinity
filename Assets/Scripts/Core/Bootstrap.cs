@@ -75,8 +75,15 @@ namespace Assets.Scripts.Core
             UiFactory uiFactory = new(_uIConfig, abilityConfigs, heroLevel, playerData, hero.LootCollector, walletService);
             AdRewarder adRewarder = new(hero);
 
-            LevelUpHandler levelUpHandler = new(heroLevel, uiFactory.Create<LevelUpWindow>(false), timeService, lootSpawner,
-                hero.transform, upgrader, upgradeGenerator, _uIConfig.LevelUpButton);
+            LevelUpHandler levelUpHandler = new(
+                heroLevel,
+                uiFactory.Create<LevelUpWindow>(false),
+                timeService,
+                lootSpawner,
+                hero.transform,
+                upgrader,
+                upgradeGenerator,
+                _uIConfig.LevelUpButton);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
             EnemySpawner enemySpawner = new(
@@ -102,9 +109,8 @@ namespace Assets.Scripts.Core
                     levelUpHandler,
                     _gameConfig.BackgroundMusic,
                     bookSpawner,
-                    adRewarder));
-
-            stateMachine.SetState<MenuState>();
+                    adRewarder))
+                .SetState<MenuState>();
         }
 
         private void PresetCamera(HeroComponents hero)

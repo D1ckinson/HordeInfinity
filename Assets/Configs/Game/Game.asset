@@ -40,6 +40,8 @@ MonoBehaviour:
   - {fileID: 8928563365460296970, guid: 8c7580ed5a56c9c4eb243ca3369efe52, type: 3}
   - {fileID: 6495596829396910992, guid: fc777ba7b0d31544ea1b3e7c772350b2, type: 3}
   - {fileID: 4336972402655538217, guid: 8a6a64931f889084898f7f1cf244f517, type: 3}
+  - {fileID: 4336972402655538217, guid: 38107ed92e17e094e8ad931282b5bcd0, type: 3}
+  - {fileID: 2791511439903819293, guid: 01cf9fa0c8e993b4babeb837d97fffcd, type: 3}
   <LootSpawnSettings>k__BackingField:
     <MaxOffset>k__BackingField: 2
     <LootAirTime>k__BackingField: 0.5

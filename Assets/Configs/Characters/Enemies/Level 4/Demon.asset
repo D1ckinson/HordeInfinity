@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 16
   <Prefab>k__BackingField: {fileID: 3207581003718073074, guid: e43fff3a5f9f278438e14377d016c7a2, type: 3}
-  <MaxHealth>k__BackingField: 15000
+  <MaxHealth>k__BackingField: 11000
   <Regeneration>k__BackingField: 0
   <InvincibilityDuration>k__BackingField: 0.1
   <InvincibilityTriggerPercent>k__BackingField: 50

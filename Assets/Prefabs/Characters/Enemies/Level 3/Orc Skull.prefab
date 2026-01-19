@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8173078710308518488}
   - component: {fileID: -1042777546000177590}
   - component: {fileID: 2714567282262177081}
-  - component: {fileID: 3216941387947368854}
   m_Layer: 6
   m_Name: Orc Skull
   m_TagString: Untagged
@@ -143,18 +142,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9963dada1a41d143b57989313d2118e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &3216941387947368854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 409786301891173979}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdd8bc43c27b6f947be5fdb334496785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &6541576405556731989

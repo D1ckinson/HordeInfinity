@@ -1,51 +1,28 @@
-﻿using Assets.Scripts.Data.Base;
+﻿using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Data.Base;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
 namespace Assets.Scripts.CharactersLogic.GeneralLogic
 {
-    public class DeathTriger : MonoBehaviour
+    public class DeathTriger
     {
-        private Health _health;
-        private LootSpawner _lootSpawner;
-        private LootDropInfo[] _loots;
-        private Mover _mover;
-        private Rotator _rotator;
+        private readonly LootSpawner _lootSpawner;
+        private readonly LootDropInfo[] _loots;
+        private readonly EnemyComponents _owner;
 
-        private void OnEnable()
-        {
-            if (_health.IsNotNull())
-            {
-                _health.Died += OnDeath;
-            }
-        }
-
-        private void OnDisable()
-        {
-            if (_health.IsNotNull())
-            {
-                _health.Died -= OnDeath;
-            }
-        }
-
-        public void Initialize(
-            Health health,
-            Mover mover,
-            Rotator rotator,
+        public DeathTriger(
             LootSpawner lootSpawner,
-            LootDropInfo[] loots)
+            LootDropInfo[] loots,
+            EnemyComponents owner)
         {
-            _health = health.ThrowIfNull();
             _lootSpawner = lootSpawner.ThrowIfNull();
             _loots = loots.ThrowIfNullOrEmpty();
-            _mover = mover.ThrowIfNull();
-            _rotator = rotator.ThrowIfNull();
-
-            _health.Died += OnDeath;
+            _owner = owner.ThrowIfNull();
         }
 
-        private void OnDeath(Health health)
+        public void OnDeath(DeathAffect deathAffect = default)
         {
             foreach (LootDropInfo lootConfig in _loots)
             {
@@ -54,12 +31,12 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
                     continue;
                 }
 
-                _lootSpawner.Spawn(lootConfig.Type, transform.position, lootConfig.Value);
+                _lootSpawner.Spawn(lootConfig.Type, _owner.transform.position, lootConfig.Value);
             }
 
-            this.SetActive(false);
-            _mover.Stop();
-            _rotator.Stop();
+            _owner.SetActive(false);
+            _owner.Mover.Stop();
+            _owner.Rotator.Stop();
         }
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 3
+        Value: 5
       - Key: 2
         Value: 5
     _boolStats:
@@ -31,7 +31,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 4
+        Value: 7
       - Key: 2
         Value: 5.3
     _boolStats:
@@ -44,7 +44,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 5
+        Value: 9
       - Key: 2
         Value: 5.6
     _boolStats:
@@ -57,7 +57,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 7
+        Value: 12
       - Key: 2
         Value: 5.9
     _boolStats:
@@ -70,7 +70,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 9
+        Value: 16
       - Key: 2
         Value: 6.2
     _boolStats:
@@ -83,7 +83,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 12
+        Value: 21
       - Key: 2
         Value: 6.5
     _boolStats:
@@ -96,7 +96,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 16
+        Value: 28
       - Key: 2
         Value: 6.8
     _boolStats:
@@ -109,7 +109,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 21
+        Value: 37
       - Key: 2
         Value: 7.1
     _boolStats:
@@ -122,7 +122,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 27
+        Value: 43
       - Key: 2
         Value: 7.4
     _boolStats:
@@ -135,7 +135,7 @@ MonoBehaviour:
       - Key: 0
         Value: 0.3
       - Key: 1
-        Value: 30
+        Value: 50
       - Key: 2
         Value: 8
     _boolStats:

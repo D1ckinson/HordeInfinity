@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -294,6 +294,48 @@ namespace Assets.Scripts.Tools.Base
         {
             system.transform.position = position;
             system.Play();
+        }
+
+        public static bool Approximately(this Vector3 vector, Vector3 value)
+        {
+            return Mathf.Approximately(vector.x, value.x) &&
+                Mathf.Approximately(vector.y, value.y) &&
+                Mathf.Approximately(vector.z, value.z);
+        }
+
+        public static bool ApproximatelyOrLess(this float value, float argument)
+        {
+            return value.Approximately(argument) || value < argument;
+        }
+
+        public static float DistanceTo(this Vector3 from, Vector3 to)
+        {
+            return (to - from).magnitude;
+        }
+
+        public static Vector3 DirectionTo(this Vector3 from, Vector3 to)
+        {
+            return (to - from).normalized;
+        }
+
+        public static float SqrDistanceTo(this Transform transform, Transform target)
+        {
+            return (target.position - transform.position).sqrMagnitude;
+        }
+
+        public static float SqrDistanceTo(this Transform transform, Vector3 position)
+        {
+            return (position - transform.position).sqrMagnitude;
+        }
+
+        public static float DistanceTo(this Transform transform, Transform target)
+        {
+            return (target.position - transform.position).magnitude;
+        }
+
+        public static float DistanceTo(this Transform transform, Vector3 position)
+        {
+            return (position - transform.position).magnitude;
         }
     }
 }

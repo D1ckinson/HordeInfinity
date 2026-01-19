@@ -11,20 +11,19 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
 {
     [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CollisionDamage))]
-    [RequireComponent(typeof(DeathTriger))]
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(EnemyBooster))]
     public class EnemyComponents : MonoBehaviour
     {
         [SerializeField] private Animator _animator;
 
+        private DeathTriger _deathTriger;
+
         [field: SerializeField] public Collider Collider { get; private set; }
 
         public Health Health { get; private set; }
 
         public CollisionDamage CollisionDamage { get; private set; }
-
-        public DeathTriger DeathTriger { get; private set; }
 
         public CharacterType CharacterType { get; private set; }
 
@@ -40,7 +39,6 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
         {
             Health = GetComponent<Health>();
             CollisionDamage = GetComponent<CollisionDamage>();
-            DeathTriger = GetComponent<DeathTriger>();
             Rigidbody = GetComponent<Rigidbody>();
             Booster = GetComponent<EnemyBooster>();
         }
@@ -58,10 +56,10 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
 
             float triggerValue = config.MaxHealth * Constants.PercentToMultiplier(config.InvincibilityTriggerPercent);
             Invincibility invincibility = new(config.InvincibilityDuration, triggerValue);
-            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist, _animator);
+            _deathTriger = new(lootSpawner, config.Loot, this);
+            Health.Initialize(config.MaxHealth, invincibility, regenerator, resist, _animator, _deathTriger);
 
             CollisionDamage.Initialize(config.Damage, config.DamageLayer);
-            DeathTriger.Initialize(Health, Mover, Rotator, lootSpawner, config.Loot);
             Booster.Initialize(Mover, Health);
             CharacterType = config.Type;
         }

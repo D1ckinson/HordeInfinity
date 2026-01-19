@@ -9,6 +9,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
     {
         private Animator _animator;
         private Invincibility _invincibility;
+        private DeathTriger _deathTriger;
 
         public event Action<Health> Died;
 
@@ -43,7 +44,8 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             Invincibility invincibility,
             Regenerator regenerator,
             Resist resist,
-            Animator animator)
+            Animator animator,
+            DeathTriger deathTriger = null)
         {
             DefaultMaxValue = maxValue.ThrowIfZeroOrLess();
             MaxValue = DefaultMaxValue;
@@ -59,9 +61,10 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             Regenerator.Run();
 
             Resist = resist.ThrowIfNull();
+            _deathTriger = deathTriger;
         }
 
-        public HitResult TakeDamage(float damage)
+        public HitResult TakeDamage(float damage, DeathAffect deathAffect = default)
         {
             if (_invincibility.IsOn || IsDead)
             {
@@ -81,6 +84,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             {
                 Value = Constants.Zero;
                 Died?.Invoke(this);
+                _deathTriger?.OnDeath(deathAffect);
 
                 return new(resultDamage, true);
             }

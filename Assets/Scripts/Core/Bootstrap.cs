@@ -60,7 +60,6 @@ namespace Assets.Scripts.Core
                 hero.Animator,
                 playerData.BattleMetrics,
                 hero.transform,
-                lootSpawner,
                 timeService);
 
             Factory<Ability, AbilityType, AbilityData> abilityFactory = new(abilityData);

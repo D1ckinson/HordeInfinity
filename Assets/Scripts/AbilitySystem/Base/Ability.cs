@@ -10,23 +10,17 @@ namespace Assets.Scripts.AbilitySystem.Base
 {
     public abstract class Ability : IDisposable
     {
-        private readonly AbilityConfig _config;
-        private readonly IReadOnlyDictionary<AbilityType, int> _abilityUnlockLevel;
-        private readonly BattleMetrics _battleMetrics;
         private readonly List<IEffect> _effects = new();
+        private readonly AbilityData _abilityData;
 
-        protected Ability(
-            AbilityConfig config,
-            IReadOnlyDictionary<AbilityType, int> abilityUnlockLevel,
-            BattleMetrics battleMetrics,
-            int level = 1)
+        protected Ability(AbilityData abilityData)
         {
-            _config = config.ThrowIfNull();
-            Level = level.ThrowIfZeroOrLess().ThrowIfMoreThan(_config.MaxLevel);
-            _abilityUnlockLevel = abilityUnlockLevel.ThrowIfNull();
-            _battleMetrics = battleMetrics.ThrowIfNull();
+            _abilityData = abilityData.ThrowIfNull();
 
-            BaseStats = _config.GetStats(Level);
+            Type = Constants.GetCoincidence<AbilityType>(GetType());
+            Level = abilityData.StartLevel;
+
+            BaseStats = _abilityData.Configs[Type].GetStats(Level);
             CurrentStats = new(BaseStats);
         }
 
@@ -34,11 +28,11 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         public AbilityStats BaseStats { get; private set; }
 
-        public AbilityType Type => _config.Type;
-
         public int Level { get; private set; }
 
-        public bool IsMaxed => Level >= _abilityUnlockLevel[_config.Type];
+        public AbilityType Type { get; }
+
+        public bool IsMaxed => Level >= _abilityData.AbilityUnlockLevel[Type];
 
         public void Run()
         {
@@ -53,7 +47,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         public void LevelUp()
         {
             Level++;
-            BaseStats = _config.GetStats(Level);
+            BaseStats = _abilityData.Configs[Type].GetStats(Level);
             CurrentStats = new AbilityStats(BaseStats);
             ModifyStats();
 
@@ -93,16 +87,14 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         protected void RecordHitResult(HitResult result)
         {
-            _battleMetrics.Record(result, Type);
+            _abilityData.BattleMetrics.Record(result, Type);
         }
 
         protected abstract void OnDispose();
 
         protected abstract void Apply();
 
-        protected virtual void OnStatsUpdate()
-        {
-        }
+        protected abstract void OnStatsUpdate();
 
         private void ModifyStats()
         {

@@ -2,19 +2,17 @@
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class HolyGround : Ability
     {
         private readonly HolyRune _holyRune;
 
         public HolyGround(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.HolyGround],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.HolyGround];
 

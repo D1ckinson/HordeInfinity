@@ -4,9 +4,11 @@ using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class Bombard : Ability
     {
         private readonly WaitForSeconds _delay = new(0.1f);
@@ -17,11 +19,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _throwSound;
 
         public Bombard(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.Bombard],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.Bombard];
 

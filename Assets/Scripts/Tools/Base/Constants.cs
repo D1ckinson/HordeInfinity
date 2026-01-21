@@ -52,5 +52,19 @@ namespace Assets.Scripts.Tools.Base
                 .GetTypes()
                 .Where(Predicate);
         }
+
+        public static TEnum GetCoincidence<TEnum>(Type type)
+            where TEnum : Enum
+        {
+            foreach (TEnum @enum in GetEnums<TEnum>())
+            {
+                if (type.Name == @enum.ToString())
+                {
+                    return @enum;
+                }
+            }
+
+            return default;
+        }
     }
 }

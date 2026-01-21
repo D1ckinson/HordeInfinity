@@ -1,36 +1,34 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System.Collections.Generic;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class MidasHand : Ability
     {
-        private const int MaxCoins = 100;
-
         private readonly LayerMask _damageLayer;
         private readonly Collider[] _colliders = new Collider[50];
         private readonly Transform _heroCenter;
-        private readonly LootSpawner _lootSpawner;
         private readonly AudioSource _hitSound;
+        private readonly Dictionary<LootType, LootDropAffect> _dropAffects = new();
 
         public MidasHand(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.MidasHand],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.MidasHand];
 
             _damageLayer = config.DamageLayer;
             _heroCenter = abilityData.HeroCenter;
-            _lootSpawner = abilityData.LootSpawner;
 
             _hitSound = config.HitSound.Instantiate(_heroCenter);
+            _dropAffects.Add(LootType.Coin, default);
+            OnStatsUpdate();
         }
 
         protected override void OnDispose()
@@ -63,14 +61,17 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
             if (closest.IsNotNull() && closest.TryGetComponent(out Health health))
             {
-                RecordHitResult(health.TakeDamage(CurrentStats.Get(FloatStatType.Damage)));
-
-                float floatPercent = CurrentStats.Get(FloatStatType.HealthPercent) / Constants.Hundred;
-                int coinsCount = (int)(health.MaxValue * floatPercent).Clamp(Constants.One, MaxCoins);
-
-                _lootSpawner.Spawn(LootType.Coin, closest.transform.position, coinsCount);
+                RecordHitResult(health.TakeDamage(CurrentStats.Get(FloatStatType.Damage), _dropAffects));
                 _hitSound.Play();
             }
+        }
+
+        protected override void OnStatsUpdate()
+        {
+            _dropAffects[LootType.Coin] = new(
+                LootType.Coin,
+                CurrentStats.Get(FloatStatType.GoldPercent),
+                Constants.Hundred);
         }
     }
 }

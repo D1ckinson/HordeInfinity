@@ -4,9 +4,11 @@ using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Core;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class BlackHole : Ability
     {
         private readonly BlackHoleProjectile _projectile;
@@ -14,11 +16,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Pool<ParticleSystem> _effectPool;
 
         public BlackHole(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.BlackHole],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+                : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.BlackHole];
             _heroCenter = abilityData.HeroCenter;

@@ -5,9 +5,11 @@ using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class IceStaff : Ability
     {
         private readonly WaitForSeconds _delay = new(0.2f);
@@ -19,11 +21,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly Collider[] _colliders = new Collider[10];
 
         public IceStaff(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.IceStaff],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.IceStaff];
             _heroCenter = abilityData.HeroCenter;

@@ -3,20 +3,18 @@ using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class WindFlow : Ability
     {
         private readonly Pool<WindWall> _pool;
         private readonly Transform _hero;
 
         public WindFlow(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.WindFlow],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.WindFlow];
 

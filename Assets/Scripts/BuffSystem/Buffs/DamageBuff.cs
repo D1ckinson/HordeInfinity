@@ -2,18 +2,17 @@
 using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.SpellBooks.Base;
 using Assets.Scripts.Tools.Base;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.BuffSystem.Buffs
 {
+    [Preserve]
     public class DamageBuff : Buff
     {
         private readonly IEffect _effect;
 
         public DamageBuff(BuffData buffData)
-            : base(
-                  buffData.Configs[BuffType.DamageBuff],
-                  buffData.Hero,
-                  buffData.StartLevel)
+            : base(buffData)
         {
             _effect = new MultiplyEffect(CalculateValue(), FloatStatType.Damage, Constants.Two);
         }

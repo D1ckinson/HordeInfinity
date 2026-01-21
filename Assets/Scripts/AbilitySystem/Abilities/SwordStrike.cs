@@ -3,9 +3,11 @@ using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class SwordStrike : Ability
     {
         private const int MaxTargetsCount = 50;
@@ -18,11 +20,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _audioSource;
 
         public SwordStrike(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.SwordStrike],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.SwordStrike];
 

@@ -2,18 +2,17 @@
 using Assets.Scripts.Data.Value;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.BuffSystem.Buffs
 {
+    [Preserve]
     public class KnowledgeBuff : Buff
     {
         private readonly IValueEffect _effect;
 
         public KnowledgeBuff(BuffData buffData)
-            : base(
-                  buffData.Configs[BuffType.KnowledgeBuff],
-                  buffData.Hero,
-                  buffData.StartLevel)
+            : base(buffData)
         {
             _effect = new MultiplyEffect(CalculateValue());
         }

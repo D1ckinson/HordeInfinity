@@ -6,8 +6,6 @@ namespace Assets.Scripts.Data.Value
     {
         public event Action<ValueContainer> ValueChanged;
 
-        public float DefaultValue { get; }
-
         public float Value { get; }
 
         public void AddEffect(IValueEffect effect);
@@ -15,8 +13,6 @@ namespace Assets.Scripts.Data.Value
         public void Decrease(float value);
 
         public void Increase(float value);
-
-        public void RemoveEffect(IValueEffect effect);
 
         public void Reset();
     }

@@ -61,7 +61,10 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             TimerService.StopTimer(this, Disable);
         }
 
-        public ShurikenProjectile Initialize(ITargetSelector targetSelector, Pool<AudioSource> hitSound, ITimeService timeService)
+        public ShurikenProjectile Initialize(
+            ITargetSelector targetSelector,
+            Pool<AudioSource> hitSound,
+            ITimeService timeService)
         {
             _targetSelector = targetSelector.ThrowIfNull();
             _soundPause.Initialize(timeService);
@@ -93,7 +96,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private bool TryDamage(Collider collider)
         {
-            if (_targetSelector.DamageLayer.Contains(collider.gameObject.layer) && collider.TryGetComponent(out Health health))
+            if (_targetSelector.DamageLayer.Contains(collider.gameObject.layer)
+                && collider.TryGetComponent(out Health health))
             {
                 ApplyDamage(health);
 

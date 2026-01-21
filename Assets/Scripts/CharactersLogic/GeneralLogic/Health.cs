@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Assets.Scripts.Data.Base;
+using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -64,7 +66,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             _deathTriger = deathTriger;
         }
 
-        public HitResult TakeDamage(float damage, DeathAffect deathAffect = default)
+        public HitResult TakeDamage(float damage, Dictionary<LootType, LootDropAffect> dropAffects = null)
         {
             if (_invincibility.IsOn || IsDead)
             {
@@ -84,7 +86,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             {
                 Value = Constants.Zero;
                 Died?.Invoke(this);
-                _deathTriger?.OnDeath(deathAffect);
+                _deathTriger?.OnDeath(dropAffects);
 
                 return new(resultDamage, true);
             }

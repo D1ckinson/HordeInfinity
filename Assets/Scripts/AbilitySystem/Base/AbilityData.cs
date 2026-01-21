@@ -2,7 +2,6 @@
 using System.Linq;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
-using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 
@@ -17,7 +16,6 @@ namespace Assets.Scripts.AbilitySystem.Base
             Animator animator,
             BattleMetrics battleMetrics,
             Transform hero,
-            LootSpawner lootSpawner,
             ITimeService timeService,
             int startLevel = 1)
         {
@@ -28,7 +26,6 @@ namespace Assets.Scripts.AbilitySystem.Base
             BattleMetrics = battleMetrics.ThrowIfNull();
             Hero = hero.ThrowIfNull();
             StartLevel = startLevel.ThrowIfNegative();
-            LootSpawner = lootSpawner.ThrowIfNull();
             TimeService = timeService.ThrowIfNull();
         }
 
@@ -45,8 +42,6 @@ namespace Assets.Scripts.AbilitySystem.Base
         public IReadOnlyDictionary<AbilityType, int> AbilityUnlockLevel { get; }
 
         public IReadOnlyDictionary<AbilityType, AbilityConfig> Configs { get; }
-
-        public LootSpawner LootSpawner { get; }
 
         public ITimeService TimeService { get; }
     }

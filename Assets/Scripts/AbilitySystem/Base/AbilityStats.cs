@@ -51,38 +51,28 @@ namespace Assets.Scripts.AbilitySystem.Base
         {
             List<string> description = new();
 
-            IEnumerable<FloatStatType> floatStatTypes = Constants.GetEnums<FloatStatType>();
-
-            for (int i = Constants.Zero; i < floatStatTypes.Count(); i++)
+            foreach (FloatStatType statType in Constants.GetEnums<FloatStatType>())
             {
-                FloatStatType statType = floatStatTypes.ElementAt(i);
-
-                if (_floatStats.TryGetValue(statType, out float currentValue) && stats._floatStats.TryGetValue(statType, out float nextValue))
+                if (_floatStats.TryGetValue(statType, out float currentValue)
+                    && stats._floatStats.TryGetValue(statType, out float nextValue))
                 {
                     float resultValue = nextValue - currentValue;
                     AddIfNotZero(description, UIText.FloatStatName[statType], resultValue);
                 }
             }
 
-            IEnumerable<IntStatType> intStatTypes = Constants.GetEnums<IntStatType>();
-
-            for (int i = Constants.Zero; i < intStatTypes.Count(); i++)
+            foreach (IntStatType statType in Constants.GetEnums<IntStatType>())
             {
-                IntStatType statType = intStatTypes.ElementAt(i);
-
-                if (_intStats.TryGetValue(statType, out int currentValue) && stats._intStats.TryGetValue(statType, out int nextValue))
+                if (_intStats.TryGetValue(statType, out int currentValue) != false
+                    && stats._intStats.TryGetValue(statType, out int nextValue) != false)
                 {
                     int resultValue = nextValue - currentValue;
                     AddIfNotZero(description, UIText.IntStatName[statType], resultValue);
                 }
             }
 
-            IEnumerable<BoolStatType> boolStatTypes = Constants.GetEnums<BoolStatType>();
-
-            for (int i = Constants.Zero; i < boolStatTypes.Count(); i++)
+            foreach (BoolStatType statType in Constants.GetEnums<BoolStatType>())
             {
-                BoolStatType statType = boolStatTypes.ElementAt(i);
-
                 if (_boolStats.TryGetValue(statType, out bool currentValue) == false
                     || stats._boolStats.TryGetValue(statType, out bool nextValue) == false
                     || currentValue == nextValue)

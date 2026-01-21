@@ -156,12 +156,14 @@ namespace Assets.Scripts.Data.Base
                 [FloatStatType.PullForce] = "Сила притяжения",
                 [FloatStatType.Range] = "Дальность",
                 [FloatStatType.ThrowDistance] = "Дистанция броска",
+                [FloatStatType.GoldPercent] = "Процент золота",
             };
 
             _intStatName = new()
             {
                 [IntStatType.ProjectilesCount] = "Количество снарядов",
                 [IntStatType.BouncesQuantity] = "Количество отскоков",
+                [IntStatType.TargetsCount] = "Количество целей",
             };
 
             _boolStatName = new()
@@ -240,12 +242,14 @@ namespace Assets.Scripts.Data.Base
                 [FloatStatType.PullForce] = "Pull force",
                 [FloatStatType.Range] = "Range",
                 [FloatStatType.ThrowDistance] = "Throw distance",
+                [FloatStatType.GoldPercent] = "Extra gold percent",
             };
 
             _intStatName = new()
             {
                 [IntStatType.ProjectilesCount] = "Projectiles count",
                 [IntStatType.BouncesQuantity] = "Bounces quantity",
+                [IntStatType.TargetsCount] = "targets count",
             };
 
             _boolStatName = new()
@@ -325,12 +329,14 @@ namespace Assets.Scripts.Data.Base
                 [FloatStatType.PullForce] = "Çekme gücü",
                 [FloatStatType.Range] = "Menzil",
                 [FloatStatType.ThrowDistance] = "Atış mesafesi",
+                [FloatStatType.GoldPercent] = "Ekstra altın yüzdesi",
             };
 
             _intStatName = new()
             {
                 [IntStatType.ProjectilesCount] = "Mermi sayısı",
                 [IntStatType.BouncesQuantity] = "Sekme sayısı",
+                [IntStatType.TargetsCount] = "Hedef sayısı",
             };
 
             _boolStatName = new()

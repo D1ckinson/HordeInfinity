@@ -17,11 +17,11 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             switch (type)
             {
                 case LootType.Coin:
-                    AddEffect(_goldEffects, effect);
+                    _goldEffects.Add(effect);
                     break;
 
                 case LootType.Experience:
-                    AddEffect(_experienceEffects, effect);
+                    _experienceEffects.Add(effect);
                     break;
 
                 default:
@@ -54,12 +54,6 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             }
 
             return result;
-        }
-
-        private void AddEffect(List<IValueEffect> effects, IValueEffect effect)
-        {
-            effects.Add(effect);
-            effects = effects.OrderBy(effect => effect.Priority).ToList();
         }
     }
 }

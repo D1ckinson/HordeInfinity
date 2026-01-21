@@ -1,17 +1,16 @@
 ﻿using Assets.Scripts.BuffSystem.Base;
 using Assets.Scripts.Data.Value;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.BuffSystem.Buffs
 {
+    [Preserve]
     public class CollectionBuff : Buff
     {
         private readonly IValueEffect _effect;
 
         public CollectionBuff(BuffData buffData)
-            : base(
-                  buffData.Configs[BuffType.CollectionBuff],
-                  buffData.Hero,
-                  buffData.StartLevel)
+            : base(buffData)
         {
             _effect = new SumEffect(Value);
         }

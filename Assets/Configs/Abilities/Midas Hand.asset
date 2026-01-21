@@ -16,13 +16,15 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 150
+        Value: 25
       - Key: 1
         Value: 9000
       - Key: 2
         Value: 500
       - Key: 3
-        Value: 15
+        Value: 20
+      - Key: 6
+        Value: 10
     _boolStats:
       _serializedList: []
     _intStats:
@@ -31,13 +33,15 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 140
+        Value: 22
       - Key: 1
         Value: 9000
       - Key: 2
         Value: 500
       - Key: 3
         Value: 25
+      - Key: 6
+        Value: 20
     _boolStats:
       _serializedList: []
     _intStats:
@@ -46,13 +50,15 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 120
+        Value: 19
       - Key: 1
         Value: 9000
       - Key: 2
         Value: 500
       - Key: 3
-        Value: 35
+        Value: 30
+      - Key: 6
+        Value: 30
     _boolStats:
       _serializedList: []
     _intStats:
@@ -61,13 +67,15 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 100
+        Value: 16
       - Key: 1
         Value: 9000
       - Key: 2
         Value: 500
       - Key: 3
-        Value: 45
+        Value: 35
+      - Key: 6
+        Value: 40
     _boolStats:
       _serializedList: []
     _intStats:
@@ -76,13 +84,15 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 70
+        Value: 13
       - Key: 1
         Value: 9000
       - Key: 2
         Value: 500
       - Key: 3
-        Value: 55
+        Value: 40
+      - Key: 6
+        Value: 50
     _boolStats:
       _serializedList: []
     _intStats:

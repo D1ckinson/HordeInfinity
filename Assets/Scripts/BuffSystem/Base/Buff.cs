@@ -5,31 +5,33 @@ namespace Assets.Scripts.BuffSystem.Base
 {
     public abstract class Buff
     {
-        private readonly BuffConfig _config;
+        private readonly BuffData _data;
 
-        public Buff(BuffConfig config, HeroComponents hero, int level = 1)
+        public Buff(BuffData buffData)
         {
-            _config = config.ThrowIfNull();
-            Hero = hero.ThrowIfNull();
+            _data = buffData.ThrowIfNull();
+            Type = Constants.GetCoincidence<BuffType>(GetType());
 
-            Level = level.ThrowIfZeroOrLess().ThrowIfMoreThan(_config.MaxLevel);
-            Value = _config.GetValue(Level);
+            Level = _data.StartLevel;
+            Value = Config.GetValue(Level);
         }
 
-        public BuffType Type => _config.Type;
+        public bool IsMaxed => Level == Config.MaxLevel;
 
-        public bool IsMaxed => Level == _config.MaxLevel;
+        public HeroComponents Hero => _data.Hero;
+
+        public BuffType Type { get; }
 
         public int Level { get; private set; }
 
         public float Value { get; private set; }
 
-        public HeroComponents Hero { get; private set; }
+        private BuffConfig Config => _data.Configs[Type];
 
         public void LevelUp()
         {
             Level++;
-            Value = _config.GetValue(Level);
+            Value = Config.GetValue(Level);
             OnLevelUp();
         }
 

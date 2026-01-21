@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.CharactersLogic.EnemyLogic;
+﻿using System.Collections.Generic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.LootSystem;
 using Assets.Scripts.Tools.Base;
@@ -22,16 +23,26 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             _owner = owner.ThrowIfNull();
         }
 
-        public void OnDeath(DeathAffect deathAffect = default)
+        public void OnDeath(Dictionary<LootType, LootDropAffect> dropAffects = null)
         {
             foreach (LootDropInfo lootConfig in _loots)
             {
-                if (Random.Range(Constants.Zero, Constants.Hundred) > lootConfig.DropChance)
+                float dropChance = lootConfig.DropChance;
+                int value = lootConfig.Value;
+                LootType type = lootConfig.Type;
+
+                if (dropAffects.IsNotNull() && dropAffects.TryGetValue(type, out LootDropAffect affect))
+                {
+                    dropChance += affect.AdditionalChance;
+                    value += (int)(value * Constants.PercentToMultiplier(affect.AdditionalDropPercent));
+                }
+
+                if (Random.Range(Constants.Zero, Constants.Hundred) > dropChance)
                 {
                     continue;
                 }
 
-                _lootSpawner.Spawn(lootConfig.Type, _owner.transform.position, lootConfig.Value);
+                _lootSpawner.Spawn(type, _owner.transform.position, value);
             }
 
             _owner.SetActive(false);

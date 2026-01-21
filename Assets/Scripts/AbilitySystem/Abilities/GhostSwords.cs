@@ -5,9 +5,11 @@ using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Assets.Scripts.AbilitySystem.Abilities
 {
+    [Preserve]
     public class GhostSwords : Ability
     {
         private readonly WaitForSeconds _actionDelay = new(0.05f);
@@ -18,11 +20,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly AudioSource _appearingSound;
 
         public GhostSwords(AbilityData abilityData)
-            : base(
-                  abilityData.Configs[AbilityType.GhostSwords],
-                  abilityData.AbilityUnlockLevel,
-                  abilityData.BattleMetrics,
-                  abilityData.StartLevel)
+            : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.GhostSwords];
             _heroCenter = abilityData.HeroCenter;

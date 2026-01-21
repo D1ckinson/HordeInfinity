@@ -40,14 +40,6 @@ namespace Assets.Scripts.Data.Value
             UpdateValue();
         }
 
-        public void RemoveEffect(IValueEffect effect)
-        {
-            effect.ThrowIfNull().Changed -= UpdateValue;
-
-            _effects.Remove(effect);
-            UpdateValue();
-        }
-
         public void Increase(float value)
         {
             _additionalValue += value.ThrowIfNegative();

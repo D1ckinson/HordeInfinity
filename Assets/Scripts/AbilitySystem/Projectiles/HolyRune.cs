@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
@@ -18,7 +19,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         [SerializeField] private SoundPause _soundPause;
         [SerializeField][Min(1.1f)] private float _scaleFactor = 1.5f;
 
-        private LayerMask _damageLayer;
+        private EnemyRegistry _enemyRegistry;
         private float _damage;
 
         public event Action<HitResult> Hit;
@@ -35,29 +36,36 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void OnTriggerEnter(Collider other)
         {
-            GameObject gameObject = other.ThrowIfNull().gameObject;
-
-            if (_damageLayer.Contains(gameObject.layer) && gameObject.TryGetComponent(out Health health))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy) == false)
             {
-                _health.Add(health);
-                health.Died += Remove;
+                return;
             }
+
+            Health health = enemy.Health;
+
+            _health.Add(health);
+            health.Died += Remove;
         }
 
         private void OnTriggerExit(Collider other)
         {
-            GameObject gameObject = other.ThrowIfNull().gameObject;
-
-            if (_damageLayer.Contains(gameObject.layer) && gameObject.TryGetComponent(out Health health))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy) == false)
             {
-                _health.Remove(health);
-                health.Died -= Remove;
+                return;
             }
+
+            Health health = enemy.Health;
+
+            _health.Remove(health);
+            health.Died -= Remove;
         }
 
-        public HolyRune Initialize(LayerMask damageLayer, Transform followTarget, ITimeService timeService)
+        public HolyRune Initialize(
+            EnemyRegistry enemyRegistry,
+            Transform followTarget,
+            ITimeService timeService)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
             _follower.Follow(followTarget);
             _soundPause.Initialize(timeService);
 

@@ -26,7 +26,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 WindWall wall = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<WindWall>()
-                    .Initialize(config.DamageLayer);
+                    .Initialize(abilityData.EnemyRegistry);
 
                 wall.SetDamage(CurrentStats.Get(FloatStatType.Damage));
                 wall.Hit += RecordHitResult;

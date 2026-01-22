@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -308,19 +307,41 @@ namespace Assets.Scripts.Tools.Base
             return value.Approximately(argument) || value < argument;
         }
 
-        public static float DistanceTo(this Vector3 from, Vector3 to)
+        public static float DistanceTo(this Vector3 from, Vector3 position)
         {
-            return (to - from).magnitude;
+            return (position - from).magnitude;
         }
 
-        public static Vector3 DirectionTo(this Vector3 from, Vector3 to)
+        public static Vector3 DirectionTo(this Vector3 from, Vector3 position)
         {
-            return (to - from).normalized;
+            return (position - from).normalized;
+        }
+
+        public static Vector3 DirectionTo(this Transform from, Transform target)
+        {
+            return (target.position - from.position).normalized;
+        }
+
+        public static Vector3 DirectionTo<T>(this Transform from, T target)
+            where T : MonoBehaviour
+        {
+            return (target.transform.position - from.position).normalized;
+        }
+
+        public static float SqrDistanceTo(this Vector3 position, Transform target)
+        {
+            return (target.position - position).sqrMagnitude;
         }
 
         public static float SqrDistanceTo(this Transform transform, Transform target)
         {
             return (target.position - transform.position).sqrMagnitude;
+        }
+
+        public static float SqrDistanceTo<T>(this Transform transform, T target)
+            where T : MonoBehaviour
+        {
+            return (target.transform.position - transform.position).sqrMagnitude;
         }
 
         public static float SqrDistanceTo(this Transform transform, Vector3 position)

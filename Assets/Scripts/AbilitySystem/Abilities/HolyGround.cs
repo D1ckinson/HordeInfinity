@@ -20,7 +20,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 .ProjectilePrefab
                 .GetComponentOrThrow<HolyRune>()
                 .Instantiate()
-                .Initialize(config.DamageLayer, abilityData.Hero, abilityData.TimeService);
+                .Initialize(abilityData.EnemyRegistry, abilityData.Hero, abilityData.TimeService);
 
             _holyRune.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
             _holyRune.Hit += RecordHitResult;

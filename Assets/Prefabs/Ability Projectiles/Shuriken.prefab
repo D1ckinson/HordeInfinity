@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _speed: 30
-  _lifeTime: 3
+  _lifeTime: 1
   _soundPause: {fileID: 4964286876176300123}
 --- !u!114 &4964286876176300123
 MonoBehaviour:

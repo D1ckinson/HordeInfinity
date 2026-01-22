@@ -28,7 +28,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             _projectile = config.ProjectilePrefab
                 .GetComponentOrThrow<BlackHoleProjectile>()
                 .Instantiate(false)
-                .Initialize(config.DamageLayer, _effectPool, sound);
+                .Initialize(abilityData.EnemyRegistry, _effectPool, sound);
 
             _projectile.SetStats(
                 CurrentStats.Get(FloatStatType.Damage),

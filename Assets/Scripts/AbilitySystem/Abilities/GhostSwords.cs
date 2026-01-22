@@ -24,6 +24,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.GhostSwords];
             _heroCenter = abilityData.HeroCenter;
+
             _throwSound = config.ThrowSound.Instantiate(_heroCenter);
             _appearingSound = config.AppearingSound.Instantiate(_heroCenter);
 
@@ -32,7 +33,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 GhostSword sword = config.ProjectilePrefab
                     .GetComponentOrThrow<GhostSword>()
                     .Instantiate()
-                    .Initialize(config.DamageLayer);
+                    .Initialize(abilityData.EnemyRegistry);
 
                 sword.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(BoolStatType.IsPiercing));
                 sword.Hit += RecordHitResult;

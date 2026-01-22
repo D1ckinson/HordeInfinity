@@ -1,6 +1,9 @@
-﻿using Assets.Scripts.AbilitySystem.Base;
+﻿using System.Collections.Generic;
+using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.StatTypes;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
+using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -10,14 +13,11 @@ namespace Assets.Scripts.AbilitySystem.Abilities
     [Preserve]
     public class SwordStrike : Ability
     {
-        private const int MaxTargetsCount = 50;
-
         private readonly ParticleSystem _swingEffect;
-        private readonly LayerMask _damageLayer;
-        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
         private readonly Transform _heroCenter;
         private readonly Animator _animator;
         private readonly AudioSource _audioSource;
+        private readonly EnemyRegistry _enemyRegistry;
 
         public SwordStrike(AbilityData abilityData)
             : base(abilityData)
@@ -26,10 +26,10 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
             _heroCenter = abilityData.HeroCenter;
             _animator = abilityData.Animator;
+            _enemyRegistry = abilityData.EnemyRegistry;
 
             _swingEffect = config.Effect.Instantiate(_heroCenter);
             _audioSource = config.HitSound.Instantiate();
-            _damageLayer = config.DamageLayer;
 
             _swingEffect.SetShapeRadius(CurrentStats.Get(FloatStatType.Range));
         }
@@ -42,20 +42,14 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected sealed override void Apply()
         {
-            int count = Physics.OverlapSphereNonAlloc(
+            List<EnemyComponents> enemies = _enemyRegistry.GetInRadius(
                 _heroCenter.position,
-                CurrentStats.Get(FloatStatType.Range),
-                _colliders,
-                _damageLayer);
+                CurrentStats.Get(FloatStatType.Range));
 
-            for (int i = Constants.Zero; i < count; i++)
+            foreach (EnemyComponents enemy in enemies)
             {
-                Collider collider = _colliders[i];
-
-                if (collider.TryGetComponent(out Health health))
-                {
-                    RecordHitResult(health.TakeDamage(CurrentStats.Get(FloatStatType.Damage)));
-                }
+                HitResult result = enemy.Health.TakeDamage(CurrentStats.Get(FloatStatType.Damage));
+                RecordHitResult(result);
             }
 
             _swingEffect.Play();

@@ -28,7 +28,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 Spike spike = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<Spike>()
-                    .Initialize(config.DamageLayer);
+                    .Initialize(abilityData.EnemyRegistry);
 
                 spike.SetDamage(CurrentStats.Get(FloatStatType.Damage));
                 spike.Hit += RecordHitResult;

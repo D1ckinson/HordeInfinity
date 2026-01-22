@@ -1,8 +1,9 @@
 ﻿using System.Collections;
-using System.Linq;
 using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -15,17 +16,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private readonly WaitForSeconds _delay = new(0.2f);
         private readonly Pool<IceSpike> _projectilePool;
         private readonly Pool<AudioSource> _hitSoundPool;
-        private readonly LayerMask _damageLayer;
         private readonly Transform _heroCenter;
         private readonly AudioSource _throwSound;
-        private readonly Collider[] _colliders = new Collider[10];
+        private readonly EnemyRegistry _enemyRegistry;
 
         public IceStaff(AbilityData abilityData)
             : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.IceStaff];
             _heroCenter = abilityData.HeroCenter;
-            _damageLayer = config.DamageLayer;
+            _enemyRegistry = abilityData.EnemyRegistry;
 
             _throwSound = config.ThrowSound.Instantiate(_heroCenter);
             _hitSoundPool = new(() => config.HitSound.Instantiate());
@@ -36,7 +36,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 IceSpike spike = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<IceSpike>()
-                    .Initialize(_damageLayer, _hitSoundPool);
+                    .Initialize(_enemyRegistry, _hitSoundPool);
 
                 spike.SetDamage(CurrentStats.Get(FloatStatType.Damage));
                 spike.Hit += RecordHitResult;
@@ -70,27 +70,11 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
-                int count = Physics.OverlapSphereNonAlloc(
-                    _heroCenter.position,
-                    CurrentStats.Get(FloatStatType.Range),
-                    _colliders,
-                    _damageLayer);
+                EnemyComponents enemy = _enemyRegistry.GetClosest(_heroCenter.position);
 
-                Vector3 direction;
-
-                if (count == Constants.Zero)
-                {
-                    direction = Utilities.GenerateRandomDirection();
-                }
-                else
-                {
-                    Collider collider = _colliders
-                        .Where(collider => collider.IsNotNull())
-                        .OrderBy(collider => (collider.transform.position - _heroCenter.position).sqrMagnitude)
-                        .First();
-
-                    direction = (collider.transform.position - _heroCenter.position).normalized;
-                }
+                Vector3 direction = enemy.IsNull()
+                    ? Utilities.GenerateRandomDirection()
+                    : _heroCenter.DirectionTo(enemy);
 
                 _projectilePool.Get().Fly(_heroCenter.position, direction);
                 _throwSound.PlayRandomPitch();

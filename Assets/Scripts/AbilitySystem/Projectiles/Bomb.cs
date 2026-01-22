@@ -1,5 +1,7 @@
 ﻿using System;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+using System.Collections.Generic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using DG.Tweening;
@@ -10,9 +12,6 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
     public class Bomb : MonoBehaviour
     {
         private const float MidPointFactor = 0.5f;
-        private const int MaxTargetsCount = 20;
-
-        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
 
         [SerializeField][Min(1)] private float _arcHeight = 5f;
         [SerializeField][Min(0.01f)] private float _airTime = 1f;
@@ -22,8 +21,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         private float _explosionRadius;
         private Pool<ParticleSystem> _visualEffectPool;
         private Pool<AudioSource> _soundEffectPool;
-        private LayerMask _damageLayer;
         private Tween _currentTween;
+        private EnemyRegistry _enemyRegistry;
 
         public event Action<HitResult> Hit;
 
@@ -37,11 +36,11 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _currentTween?.Kill();
         }
 
-        public Bomb Initialize(LayerMask damageLayer, Pool<ParticleSystem> visualEffectPool, Pool<AudioSource> soundEffectPool)
+        public Bomb Initialize(EnemyRegistry enemyRegistry, Pool<ParticleSystem> visualEffectPool, Pool<AudioSource> soundEffectPool)
         {
             _visualEffectPool = visualEffectPool.ThrowIfNull();
             _soundEffectPool = soundEffectPool.ThrowIfNull();
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             return this;
         }
@@ -66,14 +65,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void Explode()
         {
-            int count = Physics.OverlapSphereNonAlloc(transform.position, _explosionRadius, _colliders, _damageLayer);
+            List<EnemyComponents> enemies = _enemyRegistry.GetInRadius(transform.position, _explosionRadius);
 
-            for (int i = Constants.Zero; i < count; i++)
+            foreach (EnemyComponents enemy in enemies)
             {
-                if (_colliders[i].TryGetComponent(out Health health))
-                {
-                    Hit?.Invoke(health.TakeDamage(_damage));
-                }
+                HitResult result = enemy.Health.TakeDamage(_damage);
+                Hit?.Invoke(result);
             }
 
             AudioSource audio = _soundEffectPool.Get();

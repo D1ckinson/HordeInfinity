@@ -1,5 +1,6 @@
 ﻿using System;
 using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -13,16 +14,18 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         [SerializeField][Min(1f)] private float _pushForce = 5f;
         [SerializeField] private AudioSource _sound;
 
-        private LayerMask _damageLayer;
+        private EnemyRegistry _enemyRegistry;
         private float _damage;
 
         public event Action<HitResult> Hit;
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_damageLayer.Contains(other.gameObject.layer) && other.TryGetComponent(out EnemyComponents enemy))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy))
             {
-                Hit?.Invoke(enemy.Health.TakeDamage(_damage));
+                HitResult result = enemy.Health.TakeDamage(_damage);
+                Hit?.Invoke(result);
+
                 enemy.Rigidbody.AddForce(transform.forward * _pushForce, ForceMode.Impulse);
             }
         }
@@ -33,9 +36,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             UpdateService.UnregisterUpdate(Move);
         }
 
-        public WindWall Initialize(LayerMask damageLayer)
+        public WindWall Initialize(EnemyRegistry enemyRegistry)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             return this;
         }

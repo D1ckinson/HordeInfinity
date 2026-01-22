@@ -7,6 +7,6 @@
         false,
         false
     ],
-    "idSave": 128,
+    "idSave": 131,
     "PlayerDataJson": "{\"Wallet\":{\"Value\":1572943},\"BattleMetrics\":{\"DamageDealt\":{\"SwordStrike\":10897426,\"GhostSwords\":783467,\"HolyGround\":208790,\"MidasHand\":136528,\"Bombard\":1453949,\"BlackHole\":2696300,\"StoneSpikes\":2550001,\"IceStaff\":1873256,\"Shuriken\":1531507,\"Fireball\":1662234,\"WindFlow\":117033},\"KillCount\":{\"SwordStrike\":9326,\"GhostSwords\":333,\"HolyGround\":802,\"MidasHand\":13,\"Bombard\":1027,\"BlackHole\":952,\"StoneSpikes\":2605,\"IceStaff\":1661,\"Shuriken\":857,\"Fireball\":844,\"WindFlow\":43}},\"StartAbility\":0,\"AbilityUnlockLevel\":{\"SwordStrike\":10,\"GhostSwords\":10,\"HolyGround\":10,\"MidasHand\":5,\"Bombard\":10,\"BlackHole\":10,\"StoneSpikes\":10,\"IceStaff\":10,\"Shuriken\":10,\"Fireball\":10,\"WindFlow\":10},\"UnlockDamage\":{\"SwordStrike\":0,\"GhostSwords\":900000,\"HolyGround\":5000000,\"Bombard\":1300000,\"BlackHole\":1500000,\"StoneSpikes\":1200000,\"IceStaff\":1200000,\"Shuriken\":1200000,\"Fireball\":1200000},\"ScoreRecord\":1994.12109,\"IsAdOn\":true}"
 }

@@ -34,7 +34,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 Bomb bomb = config.ProjectilePrefab
                     .GetComponentOrThrow<Bomb>()
                     .Instantiate()
-                    .Initialize(config.DamageLayer, _visualEffectPool, _hitSoundPool);
+                    .Initialize(abilityData.EnemyRegistry, _visualEffectPool, _hitSoundPool);
 
                 bomb.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
                 bomb.Hit += RecordHitResult;
@@ -81,6 +81,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             Vector3 distance = Utilities.GenerateRandomDirection()
                 * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.ThrowDistance));
+
             Vector3 point = _launchPoint.position + distance;
 
             return point;

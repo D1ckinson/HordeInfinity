@@ -17,6 +17,7 @@ namespace Assets.Scripts.AbilitySystem.Base
             BattleMetrics battleMetrics,
             Transform hero,
             ITimeService timeService,
+            EnemyRegistry enemyRegistry,
             int startLevel = 1)
         {
             Configs = configs.ThrowIfNullOrEmpty().ToDictionary(config => config.Type);
@@ -27,6 +28,7 @@ namespace Assets.Scripts.AbilitySystem.Base
             Hero = hero.ThrowIfNull();
             StartLevel = startLevel.ThrowIfNegative();
             TimeService = timeService.ThrowIfNull();
+            EnemyRegistry = enemyRegistry.ThrowIfNull();
         }
 
         public Transform HeroCenter { get; }
@@ -36,6 +38,8 @@ namespace Assets.Scripts.AbilitySystem.Base
         public Animator Animator { get; }
 
         public BattleMetrics BattleMetrics { get; }
+
+        public EnemyRegistry EnemyRegistry { get; }
 
         public int StartLevel { get; }
 

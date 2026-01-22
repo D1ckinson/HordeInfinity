@@ -18,6 +18,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         private readonly Transform _hero;
         private readonly Dictionary<CharacterType, Pool<EnemyComponents>> _pools = new();
         private readonly SocialDirectionTellerConfig _socialConfig;
+        private readonly EnemyRegistry _enemyRegistry;
 
         private int _socialSaturation;
 
@@ -25,12 +26,14 @@ namespace Assets.Scripts.EnemySpawnLogic
             CharacterConfig[] enemiesConfigs,
             LootSpawner lootSpawner,
             Transform hero,
-            SocialDirectionTellerConfig socialConfig)
+            SocialDirectionTellerConfig socialConfig,
+            EnemyRegistry enemyRegistry)
         {
             enemiesConfigs.ThrowIfNullOrEmpty();
             _lootSpawner = lootSpawner.ThrowIfNull();
             _hero = hero.ThrowIfNull();
             _socialConfig = socialConfig.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             foreach (CharacterConfig config in enemiesConfigs)
             {
@@ -76,28 +79,32 @@ namespace Assets.Scripts.EnemySpawnLogic
         private EnemyComponents Create(CharacterConfig config)
         {
             EnemyComponents enemy = config.Prefab.Instantiate().GetComponentOrThrow<EnemyComponents>();
-            ITellDirection tellDirection;
-
-            if (config.Type == CharacterType.GoldEnemy)
-            {
-                tellDirection = new DirectionTellerFrom(enemy.transform, _hero);
-            }
-            else if (_socialSaturation >= _socialConfig.Saturation)
-            {
-                _socialSaturation = Constants.Zero;
-
-                LayerMask layer = Constants.One << enemy.gameObject.layer;
-                tellDirection = new SocialDirectionTeller(enemy.transform, _hero, _socialConfig, enemy.Collider, layer);
-            }
-            else
-            {
-                _socialSaturation++;
-                tellDirection = new DirectionTellerTo(enemy.transform, _hero);
-            }
+            ITellDirection tellDirection = PickDirevtionTeller(config, enemy);
 
             enemy.Initialize(config, tellDirection, _lootSpawner);
+            _enemyRegistry.Register(enemy);
 
             return enemy;
+        }
+
+        private ITellDirection PickDirevtionTeller(CharacterConfig config, EnemyComponents enemy)
+        {
+            if (config.Type == CharacterType.GoldEnemy)
+            {
+                return new DirectionTellerFrom(enemy.transform, _hero);
+            }
+
+            if (_socialSaturation < _socialConfig.Saturation)
+            {
+                _socialSaturation++;
+
+                return new DirectionTellerTo(enemy.transform, _hero);
+            }
+
+            _socialSaturation = Constants.Zero;
+            LayerMask layer = Constants.One << enemy.gameObject.layer;
+
+            return new SocialDirectionTeller(enemy.transform, _hero, _socialConfig, enemy.Collider, layer);
         }
     }
 }

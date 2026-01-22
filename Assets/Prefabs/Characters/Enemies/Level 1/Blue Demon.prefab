@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8173078710308518488}
   - component: {fileID: -4440451251331182321}
   - component: {fileID: 2714567282262177081}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Blue Demon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   m_Component:
   - component: {fileID: 472900869906179204}
   - component: {fileID: 7470763318893246350}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

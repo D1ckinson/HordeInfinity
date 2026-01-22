@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.AbilitySystem.Base;
-using Assets.Scripts.AbilitySystem.Interfaces;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
 using Assets.Scripts.Tools.Base;
@@ -26,12 +25,13 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
             ShurikenProjectile CreateShurikenProjectile()
             {
-                ITargetSelector targetSelector = new BounceTargetSelector(config.SearchRadius, config.DamageLayer);
-
                 ShurikenProjectile projectile = config.ProjectilePrefab
                     .Instantiate(false)
                     .GetComponentOrThrow<ShurikenProjectile>()
-                    .Initialize(targetSelector, _hitSoundPool, abilityData.TimeService);
+                    .Initialize(
+                    abilityData.EnemyRegistry,
+                    _hitSoundPool,
+                    abilityData.TimeService);
 
                 projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(IntStatType.BouncesQuantity));
                 projectile.Hit += RecordHitResult;

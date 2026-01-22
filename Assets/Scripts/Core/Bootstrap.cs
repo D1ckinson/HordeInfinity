@@ -44,15 +44,18 @@ namespace Assets.Scripts.Core
             PresetCamera(hero);
 
             LootSpawner lootSpawner = new(_gameConfig.Loots, _gameConfig.LootSpawnSettings);
+            EnemyRegistry enemyRegistry = new();
+
             EnemyFactory enemyFactory = new(_gameConfig.EnemiesConfigs,
                 lootSpawner,
                 hero.transform,
-                _gameConfig.SocialConfig);
+                _gameConfig.SocialConfig,
+                enemyRegistry);
 
             BuffConfig[] buffConfigs = _gameConfig.BuffConfigs;
             AbilityConfig[] abilityConfigs = _gameConfig.AbilityConfigs;
-
             BuffData buffData = new(buffConfigs, hero);
+
             AbilityData abilityData = new(
                 abilityConfigs,
                 playerData.AbilityUnlockLevel,
@@ -60,7 +63,8 @@ namespace Assets.Scripts.Core
                 hero.Animator,
                 playerData.BattleMetrics,
                 hero.transform,
-                timeService);
+                timeService,
+                enemyRegistry);
 
             Factory<Ability, AbilityType, AbilityData> abilityFactory = new(abilityData);
             Factory<Buff, BuffType, BuffData> buffFactory = new(buffData);
@@ -85,6 +89,7 @@ namespace Assets.Scripts.Core
                 _uIConfig.LevelUpButton);
 
             SpellBookSpawner bookSpawner = new(hero.transform, _gameConfig.Books, gameAreaSettings, _gameConfig.BooksSpawnerSettings);
+
             EnemySpawner enemySpawner = new(
                 _gameConfig.Waves,
                 _gameConfig.EnemySpawnerSettings,

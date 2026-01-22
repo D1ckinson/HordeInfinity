@@ -1,4 +1,5 @@
-﻿using Assets.Scripts.CharactersLogic.GeneralLogic;
+﻿using System;
+using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.CharactersLogic.Movement.Interfaces;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
@@ -18,6 +19,9 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
         [SerializeField] private Animator _animator;
 
         private DeathTriger _deathTriger;
+
+        public event Action<EnemyComponents> Enabled;
+        public event Action<EnemyComponents> Disabled;
 
         [field: SerializeField] public Collider Collider { get; private set; }
 
@@ -41,6 +45,16 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
             CollisionDamage = GetComponent<CollisionDamage>();
             Rigidbody = GetComponent<Rigidbody>();
             Booster = GetComponent<EnemyBooster>();
+        }
+
+        public void OnEnable()
+        {
+            Enabled?.Invoke(this);
+        }
+
+        public void OnDisable()
+        {
+            Disabled?.Invoke(this);
         }
 
         public void Initialize(CharacterConfig config, ITellDirection directionSource, LootSpawner lootSpawner)

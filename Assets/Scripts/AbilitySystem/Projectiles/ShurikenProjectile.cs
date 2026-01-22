@@ -1,5 +1,7 @@
 ﻿using System;
-using Assets.Scripts.AbilitySystem.Interfaces;
+using System.Collections.Generic;
+using System.Linq;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
@@ -10,6 +12,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class ShurikenProjectile : MonoBehaviour
     {
+        private const float HitDistance = 1.5f;
+
         [SerializeField][Min(5f)] private float _speed = 40f;
         [SerializeField][Min(1f)] private float _lifeTime = 3f;
         [SerializeField] private SoundPause _soundPause;
@@ -19,54 +23,68 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         private int _currentBounces;
         private Vector3 _moveDirection;
         private Pool<AudioSource> _hitSound;
-        private ITargetSelector _targetSelector;
+        private EnemyComponents _target;
+        private EnemyComponents _previousTarget;
+        private EnemyRegistry _enemyRegistry;
+        private float _lifeTimePassed;
 
         public event Action<HitResult> Hit;
 
+        private bool HaveTarget => _target.IsNotNull() && _target.IsActive();
+
         private void OnTriggerEnter(Collider other)
         {
-            if (_targetSelector.Target.IsNotNull() && other != _targetSelector.Target)
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy) == false
+                || enemy == _previousTarget)
             {
                 return;
             }
 
-            if (TryDamage(other))
-            {
-                _currentBounces++;
+            ProcessHit(enemy);
+        }
 
-                if (_currentBounces == _maxBounces)
+        private void Update()
+        {
+            float deltaTime = Time.deltaTime;
+
+            transform.position += _speed * deltaTime * _moveDirection;
+            _lifeTimePassed += deltaTime;
+
+            if (_lifeTimePassed >= _lifeTime)
+            {
+                this.SetActive(false);
+            }
+
+            if (HaveTarget)
+            {
+                float sqrDistance = transform.SqrDistanceTo(_target);
+
+                if (sqrDistance <= HitDistance)
                 {
-                    this.SetActive(false);
+                    ProcessHit(_target);
                 }
-
-                _targetSelector.FindTarget(transform.position);
-                _moveDirection = Utilities.GenerateRandomDirection();
-                TimerService.StartTimer(_lifeTime, Disable, this);
             }
         }
 
-        private void OnTriggerStay(Collider other)
+        private void FixedUpdate()
         {
-            if (other == _targetSelector.Target)
+            if (HaveTarget == false)
             {
-                _targetSelector.ResetTarget();
-                _moveDirection = Utilities.GenerateRandomDirection();
+                return;
             }
+
+            Vector3 distance = _target.transform.position - transform.position;
+            distance.y = Constants.Zero;
+            _moveDirection = distance.normalized;
         }
 
-        private void OnDisable()
-        {
-            UpdateService.UnregisterUpdate(Move);
-            UpdateService.UnregisterFixedUpdate(CalculateDirection);
-            TimerService.StopTimer(this, Disable);
-        }
 
         public ShurikenProjectile Initialize(
-            ITargetSelector targetSelector,
+            EnemyRegistry enemyRegistry,
             Pool<AudioSource> hitSound,
             ITimeService timeService)
         {
-            _targetSelector = targetSelector.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
             _soundPause.Initialize(timeService);
             _hitSound = hitSound.ThrowIfNull();
 
@@ -81,67 +99,44 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         public void Launch(Vector3 from, Vector3 direction)
         {
-            this.SetActive(true);
-            _targetSelector.ResetTarget();
-
             _moveDirection = direction.ThrowIfNotNormalize();
-
             transform.position = from;
             _currentBounces = Constants.Zero;
+            _lifeTimePassed = Constants.Zero;
 
-            UpdateService.RegisterUpdate(Move);
-            UpdateService.RegisterFixedUpdate(CalculateDirection);
-            TimerService.StartTimer(_lifeTime, Disable, this);
+            _target = null;
+            _previousTarget = null;
+
+            this.SetActive(true);
         }
 
-        private bool TryDamage(Collider collider)
+        private void ProcessHit(EnemyComponents enemy)
         {
-            if (_targetSelector.DamageLayer.Contains(collider.gameObject.layer)
-                && collider.TryGetComponent(out Health health))
-            {
-                ApplyDamage(health);
+            Damage(enemy.Health);
 
-                return true;
+            _previousTarget = enemy;
+            _currentBounces++;
+
+            if (_currentBounces >= _maxBounces)
+            {
+                this.SetActive(false);
+
+                return;
             }
 
-            return false;
+            List<EnemyComponents> enemies = _enemyRegistry.GetClosest(transform.position, Constants.Two);
+            enemies.Remove(_previousTarget);
+
+            _target = enemies.FirstOrDefault();
+            _lifeTimePassed = Constants.Zero;
         }
 
-        private void ApplyDamage(Health health)
+        private void Damage(Health health)
         {
-            Hit?.Invoke(health.TakeDamage(_damage));
+            HitResult result = health.TakeDamage(_damage);
+            Hit?.Invoke(result);
+
             _hitSound.Get(transform).PlayRandomPitch();
-        }
-
-        private void Disable()
-        {
-            this.SetActive(false);
-        }
-
-        private void CalculateDirection(float fixedDeltaTime)
-        {
-            if (_targetSelector.Target.IsNull())
-            {
-                return;
-            }
-
-            if (_targetSelector.Target.IsActive() == false)
-            {
-                _targetSelector.ResetTarget();
-                _moveDirection = Utilities.GenerateRandomDirection();
-
-                return;
-            }
-
-            Vector3 direction = (_targetSelector.Target.transform.position - transform.position).normalized;
-            direction.y = Constants.Zero;
-
-            _moveDirection = direction;
-        }
-
-        private void Move(float deltaTime)
-        {
-            transform.position += _speed * deltaTime * _moveDirection;
         }
     }
 }

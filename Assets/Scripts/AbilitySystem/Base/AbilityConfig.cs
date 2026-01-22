@@ -16,8 +16,6 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         [field: SerializeField] public ParticleSystem Effect { get; private set; }
 
-        [field: SerializeField] public LayerMask DamageLayer { get; private set; }
-
         [field: SerializeField] public AbilityType Type { get; private set; }
 
         [field: SerializeField] public Sprite Icon { get; private set; }

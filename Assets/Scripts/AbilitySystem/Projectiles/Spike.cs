@@ -1,5 +1,6 @@
 ﻿using System;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using DG.Tweening;
@@ -15,10 +16,10 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         [SerializeField][Range(0f, 360f)] private float _rotationSpeed = 180f;
         [SerializeField] private Collider _collider;
 
-        private Vector3 _height;
-        private LayerMask _damageLayer;
-        private float _damage;
+        private EnemyRegistry _enemyRegistry;
         private Sequence _animationSequence;
+        private Vector3 _height;
+        private float _damage;
 
         public event Action<HitResult> Hit;
 
@@ -29,10 +30,13 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_damageLayer.Contains(other.gameObject.layer) && other.TryGetComponent(out Health health))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enmy) == false)
             {
-                Hit?.Invoke(health.TakeDamage(_damage));
+                return;
             }
+
+            HitResult result = enmy.Health.TakeDamage(_damage);
+            Hit?.Invoke(result);
         }
 
         private void OnDestroy()
@@ -41,9 +45,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _animationSequence = null;
         }
 
-        public Spike Initialize(LayerMask damageLayer)
+        public Spike Initialize(EnemyRegistry enemyRegistry)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             return this;
         }

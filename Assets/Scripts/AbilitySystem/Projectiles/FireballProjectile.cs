@@ -1,5 +1,6 @@
 ﻿using System;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+using System.Collections.Generic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
@@ -9,26 +10,22 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 {
     public class FireballProjectile : MonoBehaviour
     {
-        private const int MaxTargetsCount = 30;
-
-        private readonly Collider[] _colliders = new Collider[MaxTargetsCount];
-
         [SerializeField][Min(1f)] private float _speed = 30f;
         [SerializeField][Min(1f)] private float _lifeTime = 3f;
         [SerializeField] private SoundPause _soundPause;
 
-        private LayerMask _damageLayer;
         private Pool<ParticleSystem> _explosionEffectPool;
         private Pool<AudioSource> _explosionSoundPool;
         private float _damage;
         private float _explosionRadius;
         private Vector3 _direction;
+        private EnemyRegistry _enemyRegistry;
 
         public event Action<HitResult> Hit;
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_damageLayer.Contains(other.gameObject.layer))
+            if (_enemyRegistry.IsEnemy(other, out _))
             {
                 Explode();
             }
@@ -41,15 +38,15 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         }
 
         public FireballProjectile Initialize(
-            LayerMask damageLayer,
             Pool<ParticleSystem> explosionEffectPool,
             Pool<AudioSource> explosionSoundPool,
-            ITimeService timeService)
+            ITimeService timeService,
+            EnemyRegistry enemyRegistry)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
             _explosionEffectPool = explosionEffectPool.ThrowIfNull();
             _explosionSoundPool = explosionSoundPool.ThrowIfNull();
             _soundPause.Initialize(timeService);
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             return this;
         }
@@ -76,14 +73,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void Explode()
         {
-            int count = Physics.OverlapSphereNonAlloc(transform.position, _explosionRadius, _colliders, _damageLayer);
+            List<EnemyComponents> enemies = _enemyRegistry.GetInRadius(transform.position, _explosionRadius);
 
-            for (int i = Constants.Zero; i < count; i++)
+            foreach (EnemyComponents enemy in enemies)
             {
-                if (_colliders[i].TryGetComponent(out Health health))
-                {
-                    Hit?.Invoke(health.TakeDamage(_damage));
-                }
+                HitResult result = enemy.Health.TakeDamage(_damage);
+                Hit?.Invoke(result);
             }
 
             _explosionEffectPool.Get().PlayIn(transform.position);

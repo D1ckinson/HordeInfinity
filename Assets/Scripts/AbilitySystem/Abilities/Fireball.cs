@@ -1,6 +1,8 @@
 ﻿using Assets.Scripts.AbilitySystem.Base;
 using Assets.Scripts.AbilitySystem.Projectiles;
 using Assets.Scripts.AbilitySystem.StatTypes;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
 using UnityEngine.Scripting;
@@ -10,23 +12,20 @@ namespace Assets.Scripts.AbilitySystem.Abilities
     [Preserve]
     public class Fireball : Ability
     {
-        private const float SearchRadius = 100f;
-
         private readonly Transform _heroCenter;
         private readonly Pool<FireballProjectile> _projectilePool;
         private readonly Pool<ParticleSystem> _explosionEffectPool;
         private readonly Pool<AudioSource> _explosionSoundPool;
         private readonly AudioSource _throwSound;
-        private readonly Collider[] _colliders = new Collider[20];
-        private readonly LayerMask _damageLayer;
+        private readonly EnemyRegistry _enemyRegistry;
 
         public Fireball(AbilityData abilityData)
             : base(abilityData)
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.Fireball];
-            _heroCenter = abilityData.HeroCenter.ThrowIfNull();
+            _heroCenter = abilityData.HeroCenter;
+            _enemyRegistry = abilityData.EnemyRegistry;
 
-            _damageLayer = config.ThrowIfNull().DamageLayer;
             _throwSound = config.ThrowSound.Instantiate(_heroCenter);
             _explosionEffectPool = new(() => config.Effect.Instantiate(), Constants.One);
             _explosionSoundPool = new(() => config.HitSound.Instantiate(), Constants.One);
@@ -37,7 +36,11 @@ namespace Assets.Scripts.AbilitySystem.Abilities
                 FireballProjectile projectile = config.ProjectilePrefab
                     .Instantiate()
                     .GetComponentOrThrow<FireballProjectile>()
-                    .Initialize(_damageLayer, _explosionEffectPool, _explosionSoundPool, abilityData.TimeService);
+                    .Initialize(
+                    _explosionEffectPool,
+                    _explosionSoundPool,
+                    abilityData.TimeService,
+                    abilityData.EnemyRegistry);
 
                 projectile.SetStats(CurrentStats.Get(FloatStatType.Damage), CurrentStats.Get(FloatStatType.Range));
                 projectile.Hit += RecordHitResult;
@@ -58,32 +61,16 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void Apply()
         {
-            int count = Physics.OverlapSphereNonAlloc(_heroCenter.position, SearchRadius, _colliders, _damageLayer);
-
-            Collider closest = null;
-            float distance = float.MaxValue;
-
-            for (int i = Constants.Zero; i < count; i++)
-            {
-                Collider collider = _colliders[i];
-                float sqrMagnitude = (collider.transform.position - _heroCenter.transform.position).sqrMagnitude;
-
-                if (sqrMagnitude < distance)
-                {
-                    closest = collider;
-                    distance = sqrMagnitude;
-                }
-            }
-
+            EnemyComponents enemy = _enemyRegistry.GetClosest(_heroCenter.position);
             Vector3 direction;
 
-            if (closest.IsNull())
+            if (enemy.IsNull())
             {
                 direction = Utilities.GenerateRandomDirection();
             }
             else
             {
-                direction = closest.transform.position - _heroCenter.transform.position;
+                direction = enemy.transform.position - _heroCenter.transform.position;
                 direction.y = _heroCenter.position.y;
                 direction.Normalize();
             }

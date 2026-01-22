@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets.Scripts.CharactersLogic.EnemyLogic;
 using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -19,12 +20,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         [SerializeField][Min(1.1f)] private float _scaleFactor = 1.6f;
         [SerializeField] private SphereCollider _effectZone;
 
-        private LayerMask _damageLayer;
         private Pool<ParticleSystem> _effectPool;
         private AudioSource _sound;
         private float _damage;
         private float _pullForce;
         private float _radius;
+        private EnemyRegistry _enemyRegistry;
 
         public event Action<HitResult> Hit;
 
@@ -50,7 +51,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_damageLayer.Contains(other.gameObject.layer) && other.TryGetComponent(out EnemyComponents enemy))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy))
             {
                 _enemies.Add(enemy.Health, enemy);
                 SetShape();
@@ -89,9 +90,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
         }
 
-        public BlackHoleProjectile Initialize(LayerMask damageLayer, Pool<ParticleSystem> effectPool, AudioSource sound)
+        public BlackHoleProjectile Initialize(
+            EnemyRegistry enemyRegistry,
+            Pool<ParticleSystem> effectPool,
+            AudioSource sound)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
             _effectPool = effectPool.ThrowIfNull();
             _sound = sound.ThrowIfNull();
 

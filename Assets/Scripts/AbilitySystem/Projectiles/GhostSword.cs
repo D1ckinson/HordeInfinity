@@ -1,5 +1,6 @@
 ﻿using System;
-using Assets.Scripts.CharactersLogic.GeneralLogic;
+using Assets.Scripts.CharactersLogic.EnemyLogic;
+using Assets.Scripts.Core;
 using Assets.Scripts.Data.Base;
 using Assets.Scripts.Tools.Base;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private float _damage;
         private bool _isPiercing;
-        private LayerMask _damageLayer;
+        private EnemyRegistry _enemyRegistry;
 
         public event Action<HitResult> Hit;
 
@@ -32,11 +33,10 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void OnTriggerEnter(Collider other)
         {
-            GameObject gameObject = other.ThrowIfNull().gameObject;
-
-            if (_damageLayer.Contains(gameObject.layer) && gameObject.TryGetComponent(out Health health))
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy))
             {
-                Hit?.Invoke(health.TakeDamage(_damage));
+                HitResult result = enemy.Health.TakeDamage(_damage);
+                Hit?.Invoke(result);
                 _hitSound.Play();
 
                 if (_isPiercing == false)
@@ -46,9 +46,9 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
         }
 
-        public GhostSword Initialize(LayerMask damageLayer)
+        public GhostSword Initialize(EnemyRegistry enemyRegistry)
         {
-            _damageLayer = damageLayer.ThrowIfNull();
+            _enemyRegistry = enemyRegistry.ThrowIfNull();
 
             return this;
         }

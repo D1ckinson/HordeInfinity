@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8173078710308518488}
   - component: {fileID: 8731118280698168019}
   - component: {fileID: 2714567282262177081}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Dragon Evolved
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -154,7 +154,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3757881855759396077}
   - component: {fileID: 5400435037959005172}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Shadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

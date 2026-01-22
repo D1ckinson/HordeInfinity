@@ -20,8 +20,6 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         [field: SerializeField] public Sprite Icon { get; private set; }
 
-        [field: SerializeField][field: Min(0f)] public float SearchRadius { get; private set; }
-
         [field: Header("Sound")]
         [field: SerializeField] public AudioSource ThrowSound { get; private set; }
 

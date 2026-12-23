@@ -20,7 +20,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             AbilityConfig config = abilityData.ThrowIfNull().Configs[AbilityType.BlackHole];
             _heroCenter = abilityData.HeroCenter;
-            _effectPool = new(() => config.Effect.Instantiate(), Constants.One);
+            _effectPool = new(() => config.Effect.Instantiate(), 1);
 
             AudioSource sound = config.ProjectileSound.Instantiate();
             sound.GetComponentOrThrow<SoundPause>().Initialize(abilityData.TimeService);

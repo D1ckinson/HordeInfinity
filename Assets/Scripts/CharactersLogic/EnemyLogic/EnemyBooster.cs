@@ -16,7 +16,7 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
 
         private void OnEnable()
         {
-            if (_healthBoost > Constants.Zero && TimerService.IsTimerExists(this, BoostHealth) == false)
+            if (_healthBoost > 0f && TimerService.IsTimerExists(this, BoostHealth) == false)
             {
                 TimerService.StartTimer(_healthBoostTime, BoostHealth, this, true);
             }

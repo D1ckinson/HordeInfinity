@@ -55,7 +55,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             direction.ThrowIfNotNormalize();
 
             transform.position = from;
-            transform.rotation = Quaternion.LookRotation(new(direction.x, Constants.Zero, direction.z));
+            transform.rotation = Quaternion.LookRotation(new(direction.x, 0f, direction.z));
 
             UpdateService.RegisterUpdate(MoveForward);
             TimerService.StartTimer(_lifeTime, Stop, this);

@@ -30,7 +30,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             _collider = collider.ThrowIfNull();
             _layer = layer;
 
-            _neighbors = new Collider[_config.NeighborCount + Constants.One];
+            _neighbors = new Collider[_config.NeighborCount + 1];
         }
 
         ~SocialDirectionTeller()
@@ -63,7 +63,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
                 Vector3 socialForce = Vector3.zero;
                 int count = Physics.OverlapSphereNonAlloc(_owner.position, _config.NeighborDistance, _neighbors, _layer);
 
-                if (count > Constants.One)
+                if (count > 1)
                 {
                     socialForce = CalculateSocialForce(count, sqrDistance);
                 }
@@ -92,7 +92,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             Vector3 alignmentForce = Vector3.zero;
             Vector3 separationForce = Vector3.zero;
 
-            for (int i = Constants.Zero; i < count; i++)
+            for (int i = 0; i < count; i++)
             {
                 Collider collider = _neighbors[i];
                 averagePosition += collider.transform.position;
@@ -106,7 +106,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
                 Vector3 direction = collider.transform.position - _owner.position;
                 float distance = direction.magnitude;
 
-                if (distance > Constants.Zero)
+                if (distance > 0f)
                 {
                     separationForce += -direction.normalized / distance * _config.SeparationWeight;
                 }
@@ -127,7 +127,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 
             if (denominator <= Mathf.Epsilon)
             {
-                return sqrDistanceToTarget > stopDistanceSquared ? Constants.One : Constants.Zero;
+                return sqrDistanceToTarget > stopDistanceSquared ? 1f : 0f;
             }
 
             float normalizedDistance = (sqrDistanceToTarget - stopDistanceSquared) / denominator;

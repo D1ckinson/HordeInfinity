@@ -56,7 +56,7 @@ namespace Assets.Scripts.Core
 
         private Vector3 GetOffset()
         {
-            bool isPortrait = _aspect > Constants.One;
+            bool isPortrait = _aspect > 1f;
 
             return isPortrait switch
             {

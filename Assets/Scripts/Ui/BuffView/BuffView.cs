@@ -37,10 +37,10 @@ namespace Assets.Scripts.Ui.BuffView
             }
 
             icon.sprite = _sprites[type];
-            icon.fillAmount = Constants.One;
+            icon.fillAmount = 1f;
             icon.SetActive(true);
 
-            TimerService.StartTimerWithUpdate(time, () => icon.SetActive(false), progress => icon.fillAmount = Constants.One - progress, this);
+            TimerService.StartTimerWithUpdate(time, () => icon.SetActive(false), progress => icon.fillAmount = 1f - progress, this);
         }
 
         public void Clear()

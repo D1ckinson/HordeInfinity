@@ -131,7 +131,7 @@ MonoBehaviour:
   _speedBoost: 0.2
   _healthBoost: 0
   _healthBoostTime: 10
-  _speedBoostTime: 10
+  _speedBoostTime: 4
 --- !u!114 &2714567282262177081
 MonoBehaviour:
   m_ObjectHideFlags: 0

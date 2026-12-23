@@ -251,8 +251,8 @@ namespace Assets.Scripts.StateMachineLogic.States
 
         private IEnumerator TurnOnMusic()
         {
-            float elapsed = Constants.Zero;
-            _backgroundMusic.volume = Constants.Zero;
+            float elapsed = 0f;
+            _backgroundMusic.volume = 0f;
             _backgroundMusic.Play();
 
             while (elapsed < ToggleMusicDuration)
@@ -260,7 +260,7 @@ namespace Assets.Scripts.StateMachineLogic.States
                 elapsed += Time.unscaledDeltaTime;
 
                 float progress = elapsed / ToggleMusicDuration;
-                _backgroundMusic.volume = Mathf.Lerp(Constants.Zero, _musicVolume, progress);
+                _backgroundMusic.volume = Mathf.Lerp(0f, _musicVolume, progress);
 
                 yield return null;
             }
@@ -270,7 +270,7 @@ namespace Assets.Scripts.StateMachineLogic.States
 
         private IEnumerator TurnOffMusic()
         {
-            float elapsed = Constants.Zero;
+            float elapsed = 0f;
             float musicVolume = _backgroundMusic.volume;
 
             while (elapsed < ToggleMusicDuration)
@@ -278,12 +278,12 @@ namespace Assets.Scripts.StateMachineLogic.States
                 elapsed += Time.unscaledDeltaTime;
 
                 float progress = elapsed / ToggleMusicDuration;
-                _backgroundMusic.volume = Mathf.Lerp(musicVolume, Constants.Zero, progress);
+                _backgroundMusic.volume = Mathf.Lerp(musicVolume, 0f, progress);
 
                 yield return null;
             }
 
-            _backgroundMusic.volume = Constants.Zero;
+            _backgroundMusic.volume = 0f;
             _backgroundMusic.Stop();
         }
     }

@@ -28,11 +28,11 @@ namespace Assets.Scripts.Core
         {
             switch (Time.timeScale)
             {
-                case Constants.Zero:
+                case 0f:
                     _audioSources.ForEach(source => source.Pause());
                     break;
 
-                case Constants.One:
+                case 1f:
                     _audioSources.ForEach(source => source.UnPause());
                     break;
 

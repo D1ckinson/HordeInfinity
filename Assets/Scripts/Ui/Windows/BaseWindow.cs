@@ -13,7 +13,7 @@ namespace Assets.Scripts.Ui.Windows
         {
             if (_canvasGroup.IsNotNull())
             {
-                _canvasGroup.DOFade(Constants.One, _fadeTime);
+                _canvasGroup.DOFade(1f, _fadeTime);
             }
 
             OnEnableMethod();
@@ -23,7 +23,7 @@ namespace Assets.Scripts.Ui.Windows
         {
             if (_canvasGroup.IsNotNull())
             {
-                _canvasGroup.DOFade(Constants.Zero, _fadeTime).OnComplete(() => this.SetActive(false));
+                _canvasGroup.DOFade(0f, _fadeTime).OnComplete(() => this.SetActive(false));
             }
             else
             {

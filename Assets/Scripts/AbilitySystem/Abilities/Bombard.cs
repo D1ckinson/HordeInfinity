@@ -68,7 +68,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         private IEnumerator LaunchBombs()
         {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 _bombPool.Get().Fly(_launchPoint.position, GenerateRandomPoint());
                 _throwSound.PlayRandomPitch();
@@ -80,7 +80,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         private Vector3 GenerateRandomPoint()
         {
             Vector3 distance = Utilities.GenerateRandomDirection()
-                * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.ThrowDistance));
+                * Random.Range(1f, CurrentStats.Get(FloatStatType.ThrowDistance));
 
             Vector3 point = _launchPoint.position + distance;
 

@@ -21,7 +21,7 @@ namespace Assets.Scripts.BuffSystem.Base
         {
             level.ThrowIfZeroOrLess().ThrowIfMoreThan(MaxLevel);
 
-            return _value[level - Constants.One];
+            return _value[level - 1];
         }
     }
 }

@@ -4,6 +4,6 @@
     {
         ProjectilesCount,
         BouncesQuantity,
-        TargetsCount
+        TargetsCount,
     }
 }

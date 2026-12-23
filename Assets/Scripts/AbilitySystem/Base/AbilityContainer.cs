@@ -28,7 +28,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         {
             ability.ThrowIfNull();
 
-            if (_effects.Count > Constants.Zero)
+            if (_effects.Count > 0)
             {
                 ability.AddEffect(_effects);
             }
@@ -63,7 +63,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         {
             _abilities.TryGetValue(abilityType.ThrowIfNull(), out Ability ability);
 
-            return ability.IsNull() ? Constants.Zero : ability.Level;
+            return ability.IsNull() ? 0 : ability.Level;
         }
 
         public void AddEffect(IEffect effect, float time = -1)
@@ -71,7 +71,7 @@ namespace Assets.Scripts.AbilitySystem.Base
             _effects.Add(effect);
             _abilities.ForEachValues(ability => ability.AddEffect(effect));
 
-            if (time > Constants.Zero)
+            if (time > 0)
             {
                 TimerService.StartTimer(time, () => RemoveEffect(effect), this);
             }

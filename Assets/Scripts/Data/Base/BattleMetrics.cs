@@ -13,8 +13,8 @@ namespace Assets.Scripts.Data.Base
         {
             foreach (AbilityType type in Constants.GetEnums<AbilityType>())
             {
-                DamageDealt.Add(type, Constants.Zero);
-                KillCount.Add(type, Constants.Zero);
+                DamageDealt.Add(type, 0);
+                KillCount.Add(type, 0);
             }
         }
 

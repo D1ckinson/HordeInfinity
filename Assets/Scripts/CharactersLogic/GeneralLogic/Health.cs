@@ -14,20 +14,15 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
         private DeathTriger _deathTriger;
 
         public event Action<Health> Died;
-
         public event Action<float> ValueChanged;
 
         public Regenerator Regenerator { get; private set; }
-
         public Resist Resist { get; private set; }
-
         public float DefaultMaxValue { get; private set; }
-
         public float Value { get; private set; }
-
         public float MaxValue { get; private set; }
 
-        private bool IsDead => Value <= Constants.Zero;
+        private bool IsDead => Value <= 0f;
 
         private void OnEnable()
         {
@@ -55,7 +50,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
 
             ValueChanged?.Invoke(Value);
             _animator = animator.ThrowIfNull();
-            _animator.SetBool(AnimationParameters.IsAlive, Value >= Constants.Zero);
+            _animator.SetBool(AnimationParameters.IsAlive, Value >= 0f);
 
             _invincibility = invincibility.ThrowIfNull();
 
@@ -70,21 +65,21 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
         {
             if (_invincibility.IsOn || IsDead)
             {
-                return new(Constants.Zero, false);
+                return new(0, false);
             }
 
             float resultDamage = Resist.Affect(damage.ThrowIfNegative());
 
-            if (resultDamage <= Constants.Zero)
+            if (resultDamage <= 0f)
             {
-                return new(Constants.Zero, false);
+                return new(0, false);
             }
 
             float tempValue = Value - resultDamage;
 
-            if (tempValue <= Constants.Zero)
+            if (tempValue <= 0f)
             {
-                Value = Constants.Zero;
+                Value = 0f;
                 Died?.Invoke(this);
                 _deathTriger?.OnDeath(dropAffects);
 
@@ -98,16 +93,16 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             }
 
             ValueChanged?.Invoke(Value);
-            _animator.SetBool(AnimationParameters.IsAlive, Value > Constants.Zero);
+            _animator.SetBool(AnimationParameters.IsAlive, Value > 0f);
 
             return new(resultDamage, false);
         }
 
         public void Heal(float value)
         {
-            Value = (Value + value).Clamp(Constants.Zero, MaxValue);
+            Value = (Value + value).Clamp(0f, MaxValue);
 
-            _animator.SetBool(AnimationParameters.IsAlive, Value >= Constants.Zero);
+            _animator.SetBool(AnimationParameters.IsAlive, Value >= 0f);
             ValueChanged?.Invoke(Value);
         }
 
@@ -117,7 +112,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             Value = MaxValue;
 
             ValueChanged?.Invoke(Value);
-            _animator.SetBool(AnimationParameters.IsAlive, Value >= Constants.Zero);
+            _animator.SetBool(AnimationParameters.IsAlive, Value >= 0f);
 
             Regenerator.Reset();
             Resist.Reset();

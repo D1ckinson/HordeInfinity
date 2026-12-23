@@ -27,7 +27,7 @@ namespace Assets.Scripts.BuffSystem.Base
         {
             _buffs.TryGetValue(buffType, out Buff buff);
 
-            return buff.IsNull() ? Constants.Zero : buff.Level;
+            return buff.IsNull() ? 0 : buff.Level;
         }
 
         public void Upgrade(BuffType buffType)

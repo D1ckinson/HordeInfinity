@@ -67,7 +67,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         private IEnumerator SpawnSwords()
         {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 GhostSword sword = _pool.Get(false);
 
@@ -93,15 +93,15 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             float radianAngle = angle * Mathf.Deg2Rad;
 
-            float x = Mathf.Cos(radianAngle) * Constants.One;
-            float z = Mathf.Sin(radianAngle) * Constants.One;
+            float x = Mathf.Cos(radianAngle) * 1f;
+            float z = Mathf.Sin(radianAngle) * 1f;
 
-            return new Vector3(x, Constants.Zero, z);
+            return new Vector3(x, 0f, z);
         }
 
         private IEnumerator LaunchSwords()
         {
-            for (int i = Constants.Zero; i < _spawnedSwords.Count; i++)
+            for (int i = 0; i < _spawnedSwords.Count; i++)
             {
                 _spawnedSwords[i].Launch();
 

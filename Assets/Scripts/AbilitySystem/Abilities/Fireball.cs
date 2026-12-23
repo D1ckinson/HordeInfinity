@@ -27,9 +27,9 @@ namespace Assets.Scripts.AbilitySystem.Abilities
             _enemyRegistry = abilityData.EnemyRegistry;
 
             _throwSound = config.ThrowSound.Instantiate(_heroCenter);
-            _explosionEffectPool = new(() => config.Effect.Instantiate(), Constants.One);
-            _explosionSoundPool = new(() => config.HitSound.Instantiate(), Constants.One);
-            _projectilePool = new(CreateProjectile, Constants.One);
+            _explosionEffectPool = new(() => config.Effect.Instantiate(), 1);
+            _explosionSoundPool = new(() => config.HitSound.Instantiate(), 1);
+            _projectilePool = new(CreateProjectile, 1);
 
             FireballProjectile CreateProjectile()
             {

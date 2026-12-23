@@ -50,7 +50,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 
             _time -= deltaTime;
 
-            if (_time > Constants.Zero)
+            if (_time > 0f)
             {
                 return;
             }

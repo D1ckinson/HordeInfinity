@@ -37,7 +37,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
                     value += (int)(value * Constants.PercentToMultiplier(affect.AdditionalDropPercent));
                 }
 
-                if (Random.Range(Constants.Zero, Constants.Hundred) > dropChance)
+                if (Random.Range(0, Constants.Hundred) > dropChance)
                 {
                     continue;
                 }

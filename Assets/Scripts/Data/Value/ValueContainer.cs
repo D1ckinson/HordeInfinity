@@ -29,7 +29,6 @@ namespace Assets.Scripts.Data.Value
         public event Action<ValueContainer> ValueChanged;
 
         public float DefaultValue { get; }
-
         public float Value { get; private set; }
 
         public void AddEffect(IValueEffect effect)
@@ -56,8 +55,8 @@ namespace Assets.Scripts.Data.Value
         {
             Value = DefaultValue;
 
-            _additionalValue = Constants.Zero;
-            _additionalMaxValue = Constants.Zero;
+            _additionalValue = 0f;
+            _additionalMaxValue = 0f;
 
             _effects.Clear();
             ValueChanged?.Invoke(this);

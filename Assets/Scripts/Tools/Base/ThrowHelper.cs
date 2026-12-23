@@ -9,7 +9,7 @@ namespace Assets.Scripts.Tools.Base
     {
         public static Vector3 ThrowIfNotNormalize(this Vector3 vector)
         {
-            if (Mathf.Approximately(vector.sqrMagnitude, Constants.One) == false)
+            if (Mathf.Approximately(vector.sqrMagnitude, 1f) == false)
             {
                 throw new VectorNotNormalizedException();
             }
@@ -17,20 +17,12 @@ namespace Assets.Scripts.Tools.Base
             return vector;
         }
 
-        public static void ThrowIfNotNormalize(this Vector2 vector)
-        {
-            if (Mathf.Approximately(vector.sqrMagnitude, Constants.One) == false)
-            {
-                throw new VectorNotNormalizedException();
-            }
-        }
-
         public static T ThrowIfNullOrEmpty<T>(this T collection)
             where T : ICollection
         {
             collection.ThrowIfNull();
 
-            if (collection.Count == Constants.Zero)
+            if (collection.Count == 0)
             {
                 throw new EmptyCollectionException();
             }
@@ -85,16 +77,6 @@ namespace Assets.Scripts.Tools.Base
             string.IsNullOrEmpty(argument).ThrowIfTrue(new ArgumentException());
 
             return argument;
-        }
-
-        public static int ThrowIfLessThan(this int value, int range)
-        {
-            if (value < range)
-            {
-                throw new ArgumentOutOfRangeException();
-            }
-
-            return value;
         }
 
         public static int ThrowIfZeroOrLess(this int value)
@@ -165,14 +147,6 @@ namespace Assets.Scripts.Tools.Base
             }
 
             return value;
-        }
-
-        public static void ThrowIfAnimationMissing(this Animator animator, int hash, int layerIndex = Constants.Zero)
-        {
-            if (animator.HasState(layerIndex, hash) == false)
-            {
-                throw new MissingAnimationException();
-            }
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Assets.Scripts.LevelUpSystem
             string name)
         {
             Type = type.ThrowIfNull();
-            NextLevel = level.ThrowIfNegative() + Constants.One;
+            NextLevel = level.ThrowIfNegative() + 1;
             Stats = statsDescription.ThrowIfNullOrEmpty();
             Icon = icon.ThrowIfNull();
             Name = name.ThrowIfNullOrEmpty();

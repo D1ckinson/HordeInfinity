@@ -39,7 +39,7 @@ namespace Assets.Scripts.Core
 
         private IEnumerator SlowdownCoroutine()
         {
-            float elapsed = Constants.Zero;
+            float elapsed = 0f;
             float startScale = Time.timeScale;
 
             while (elapsed < SlowdownDuration)
@@ -47,20 +47,20 @@ namespace Assets.Scripts.Core
                 elapsed += Time.unscaledDeltaTime;
                 float progress = elapsed / SlowdownDuration;
 
-                Time.timeScale = Mathf.Lerp(startScale, Constants.Zero, progress * progress);
+                Time.timeScale = Mathf.Lerp(startScale, 0f, progress * progress);
                 Time.fixedDeltaTime = _originalFixedDeltaTime * Time.timeScale;
 
                 yield return null;
             }
 
-            Time.timeScale = Constants.Zero;
-            Time.fixedDeltaTime = Constants.Zero;
+            Time.timeScale = 0f;
+            Time.fixedDeltaTime = 0f;
             TimeChanged?.Invoke();
         }
 
         private IEnumerator SpeedupCoroutine()
         {
-            float elapsed = Constants.Zero;
+            float elapsed = 0f;
             float startScale = Time.timeScale;
 
             while (elapsed < SpeedupDuration)
@@ -68,13 +68,13 @@ namespace Assets.Scripts.Core
                 elapsed += Time.unscaledDeltaTime;
                 float progress = elapsed / SpeedupDuration;
 
-                Time.timeScale = Mathf.Lerp(startScale, Constants.One, progress * progress);
+                Time.timeScale = Mathf.Lerp(startScale, 1f, progress * progress);
                 Time.fixedDeltaTime = _originalFixedDeltaTime * Time.timeScale;
 
                 yield return null;
             }
 
-            Time.timeScale = Constants.One;
+            Time.timeScale = 1f;
             Time.fixedDeltaTime = _originalFixedDeltaTime;
             TimeChanged?.Invoke();
         }

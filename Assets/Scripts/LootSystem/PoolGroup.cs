@@ -17,7 +17,7 @@ namespace Assets.Scripts.LootSystem
 
         public T GetRandom()
         {
-            return _pools[Random.Range(Constants.Zero, _pools.Count)].Get();
+            return _pools[Random.Range(0, _pools.Count)].Get();
         }
 
         public void DisableAll()

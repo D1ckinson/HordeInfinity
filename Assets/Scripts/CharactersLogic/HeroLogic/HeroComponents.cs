@@ -19,24 +19,17 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
         private Vector3 _defaultPosition;
 
         [field: SerializeField] public Transform Center { get; private set; }
-
         [field: SerializeField] public BuffView BuffView { get; private set; }
-
         [field: SerializeField] public Animator Animator { get; private set; }
 
-        public AbilityContainer AbilityContainer { get; } = new();
-
-        public BuffContainer BuffContainer { get; } = new();
-
+        public Mover Mover { get; private set; }
+        public Health Health { get; private set; }
+        public Rotator Rotator { get; private set; }
+        public HeroLevel HeroLevel { get; private set; }
         public LootCollector LootCollector { get; private set; }
 
-        public HeroLevel HeroLevel { get; private set; }
-
-        public Rotator Rotator { get; private set; }
-
-        public Health Health { get; private set; }
-
-        public Mover Mover { get; private set; }
+        public BuffContainer BuffContainer { get; } = new();
+        public AbilityContainer AbilityContainer { get; } = new();
 
         private void Awake()
         {
@@ -66,7 +59,7 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
             Invincibility invincibility = new(config.InvincibilityDuration, triggerValue);
             Health.Initialize(config.MaxHealth, invincibility, regenerator, resist, Animator);
 
-            IValueContainer attractionRadius = new ValueContainer(config.AttractionRadius, Constants.One);
+            IValueContainer attractionRadius = new ValueContainer(config.AttractionRadius, 1f);
             LootCollector.Initialize(attractionRadius, config.PullSpeed, wallet, heroLevel);
 
             return this;

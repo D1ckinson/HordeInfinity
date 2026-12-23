@@ -25,13 +25,9 @@ namespace Assets.Scripts.AbilitySystem.Base
         }
 
         public AbilityStats CurrentStats { get; private set; }
-
         public AbilityStats BaseStats { get; private set; }
-
         public int Level { get; private set; }
-
         public AbilityType Type { get; }
-
         public bool IsMaxed => Level >= _abilityData.AbilityUnlockLevel[Type];
 
         public void Run()

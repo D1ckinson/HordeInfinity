@@ -31,7 +31,7 @@ namespace Assets.Scripts.SpellBooks.Base
         private void OnEnable()
         {
             _startPosition = transform.position;
-            _duration = Constants.Zero;
+            _duration = 0f;
         }
 
         private void Update()
@@ -41,7 +41,7 @@ namespace Assets.Scripts.SpellBooks.Base
             float yOffset = Mathf.Sin(_duration * _floatSpeed) * _floatHeight;
             transform.position = _startPosition + (Vector3.up * yOffset);
 
-            transform.Rotate(0, _rotationSpeed * Time.deltaTime, Constants.Zero);
+            transform.Rotate(0, _rotationSpeed * Time.deltaTime, 0f);
         }
 
         protected abstract void Apply(HeroComponents hero);

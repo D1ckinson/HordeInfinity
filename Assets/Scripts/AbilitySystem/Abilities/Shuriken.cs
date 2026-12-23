@@ -50,7 +50,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void Apply()
         {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 _projectilePool.Get().Launch(_heroCenter.position, Utilities.GenerateRandomDirection());
             }

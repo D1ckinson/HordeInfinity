@@ -93,13 +93,15 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
 
         public void TransferGold()
         {
-            if (CollectedGold > Constants.Zero)
+            if (CollectedGold <= 0f)
             {
-                _wallet.Add((int)CollectedGold);
-
-                CollectedGold = Constants.Zero;
-                GoldValueChanged?.Invoke((int)CollectedGold);
+                return;
             }
+
+            _wallet.Add((int)CollectedGold);
+
+            CollectedGold = 0f;
+            GoldValueChanged?.Invoke((int)CollectedGold);
         }
 
         private void TransferExperience(float deltaTime)
@@ -111,21 +113,23 @@ namespace Assets.Scripts.CharactersLogic.HeroLogic
 
             _time += Time.deltaTime;
 
-            if (_time > ExperienceTransferDelay)
+            if (_time <= ExperienceTransferDelay)
             {
-                _heroLevel.Transfer();
-                _time = Constants.Zero;
+                return;
             }
+
+            _heroLevel.Transfer();
+            _time = 0f;
         }
 
         private void AttractLoot(float deltaTime)
         {
-            for (int i = _loots.LastIndex(); i >= Constants.Zero; i--)
+            for (int i = _loots.LastIndex(); i >= 0; i--)
             {
                 Loot loot = _loots[i];
 
                 Vector3 distance = transform.position - loot.transform.position;
-                Vector3 rawDirection = distance / (distance.magnitude + Constants.One);
+                Vector3 rawDirection = distance / (distance.magnitude + 1f);
 
                 loot.Rigidbody.velocity = rawDirection * _pullSpeed;
 

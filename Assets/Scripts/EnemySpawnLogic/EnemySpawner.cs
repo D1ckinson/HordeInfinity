@@ -19,7 +19,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         private readonly GameAreaSettings _gameAreaSettings;
         private readonly Transform _hero;
 
-        private int _waveIndesx = 0;
+        private int _waveIndex = 0;
         private float _currentDelay;
 
         public EnemySpawner(
@@ -45,7 +45,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         public void Run()
         {
             SetWaveWeight();
-            Wave wave = _waves[_waveIndesx];
+            Wave wave = _waves[_waveIndex];
 
             TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
             TimerService.StartTimer(wave.Duration, UpgradeWave, this, true);
@@ -74,7 +74,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         {
             TimerService.StopAllTimersForOwner(this);
 
-            _waveIndesx = Constants.Zero;
+            _waveIndex = 0;
             _enemyFactory.DisableAll();
 
             _weight.Clear();
@@ -82,18 +82,18 @@ namespace Assets.Scripts.EnemySpawnLogic
 
         private void UpgradeWave()
         {
-            if (_waveIndesx == _waves.LastIndex())
+            if (_waveIndex == _waves.LastIndex())
             {
                 TimerService.StopTimer(this, UpgradeWave);
 
                 return;
             }
 
-            float currentDelay = _settings.Delay - (_settings.DelayDecreaseValue * _waveIndesx);
+            float currentDelay = _settings.Delay - (_settings.DelayDecreaseValue * _waveIndex);
             _currentDelay = Mathf.Max(currentDelay, _settings.MinDelay);
-            _waveIndesx++;
+            _waveIndex++;
 
-            TimerService.StartTimer(_waves[_waveIndesx].Duration, UpgradeWave, this, true);
+            TimerService.StartTimer(_waves[_waveIndex].Duration, UpgradeWave, this, true);
             TimerService.StartTimer(_currentDelay, SpawnEnemy, this, true);
 
             SetWaveWeight();
@@ -102,7 +102,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         private void SetWaveWeight()
         {
             _weight.Clear();
-            _waves[_waveIndesx].Weight.ForEach(pair => _weight[pair.Key] = pair.Value);
+            _waves[_waveIndex].Weight.ForEach(pair => _weight[pair.Key] = pair.Value);
         }
 
         private void SpawnEnemy()
@@ -113,8 +113,8 @@ namespace Assets.Scripts.EnemySpawnLogic
             }
 
             int maxWeight = _weight.Sum(pair => pair.Value);
-            int currentWeight = Constants.Zero;
-            int randomWeight = Random.Range(Constants.Zero, maxWeight + Constants.One);
+            int currentWeight = 0;
+            int randomWeight = Random.Range(0, maxWeight + 1);
 
             foreach (KeyValuePair<CharacterType, int> pair in _weight)
             {
@@ -149,7 +149,7 @@ namespace Assets.Scripts.EnemySpawnLogic
             Vector3 position = GenerateRandomPoint();
             Vector3 direction = _hero.position - position;
 
-            direction.y = Constants.Zero;
+            direction.y = 0f;
             Quaternion rotation = Quaternion.LookRotation(direction);
 
             enemy.transform.SetPositionAndRotation(position, rotation);

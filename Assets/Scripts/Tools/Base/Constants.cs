@@ -7,9 +7,6 @@ namespace Assets.Scripts.Tools.Base
 {
     public static class Constants
     {
-        public const int Zero = 0;
-        public const int One = 1;
-        public const int Two = 2;
         public const int CompareAccuracy = 10;
         public const int FullCircleDegrees = 360;
         public const int Hundred = 100;
@@ -17,7 +14,7 @@ namespace Assets.Scripts.Tools.Base
 
         public static float PercentToMultiplier(float value, float from = 100)
         {
-            if (value < Zero || from < Zero)
+            if (value < 0f || from < 0f)
             {
                 throw new ArgumentOutOfRangeException();
             }
@@ -27,7 +24,7 @@ namespace Assets.Scripts.Tools.Base
 
         public static float PercentToMultiplier(int value, float from = 100)
         {
-            if (value < Zero || from < Zero)
+            if (value < 0 || from < 0)
             {
                 throw new ArgumentOutOfRangeException();
             }
@@ -41,7 +38,7 @@ namespace Assets.Scripts.Tools.Base
             return Enum.GetValues(typeof(T)).Cast<T>();
         }
 
-        public static IEnumerable<Type> GetSubclases<T>()
+        public static IEnumerable<Type> GetSubclasses<T>()
         {
             static bool Predicate(Type type)
             {

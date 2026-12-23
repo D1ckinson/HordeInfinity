@@ -74,7 +74,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             }
 
             Vector3 distance = _target.transform.position - transform.position;
-            distance.y = Constants.Zero;
+            distance.y = 0f;
             _moveDirection = distance.normalized;
         }
 
@@ -101,8 +101,8 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
         {
             _moveDirection = direction.ThrowIfNotNormalize();
             transform.position = from;
-            _currentBounces = Constants.Zero;
-            _lifeTimePassed = Constants.Zero;
+            _currentBounces = 0;
+            _lifeTimePassed = 0f;
 
             _target = null;
             _previousTarget = null;
@@ -124,11 +124,11 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
                 return;
             }
 
-            List<EnemyComponents> enemies = _enemyRegistry.GetClosest(transform.position, Constants.Two);
+            List<EnemyComponents> enemies = _enemyRegistry.GetClosest(transform.position, 2);
             enemies.Remove(_previousTarget);
 
             _target = enemies.FirstOrDefault();
-            _lifeTimePassed = Constants.Zero;
+            _lifeTimePassed = 0f;
         }
 
         private void Damage(Health health)

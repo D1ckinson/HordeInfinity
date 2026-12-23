@@ -26,7 +26,7 @@ namespace Assets.Scripts.LevelUpSystem
             RefreshAvailableBuffs();
         }
 
-        public bool CanGenerate => _availableBuffs.Count > Constants.Zero;
+        public bool CanGenerate => _availableBuffs.Count > 0;
 
         public UpgradeOption Generate()
         {
@@ -35,7 +35,7 @@ namespace Assets.Scripts.LevelUpSystem
                 throw new InvalidOperationException();
             }
 
-            int index = Random.Range(Constants.Zero, _availableBuffs.Count);
+            int index = Random.Range(0, _availableBuffs.Count);
 
             BuffType type = _availableBuffs[index];
             _availableBuffs.RemoveAt(index);
@@ -55,7 +55,7 @@ namespace Assets.Scripts.LevelUpSystem
             BuffConfig config = _configs[type];
 
             int level = _container.GetBuffLevel(type);
-            float stat = config.GetValue(level + Constants.One);
+            float stat = config.GetValue(level + 1);
 
             string statDescription = config.IsMultiplier ? $"{stat}%" : stat.ToString();
             char sign = config.IsPositive ? Plus : Minus;

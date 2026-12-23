@@ -10,17 +10,17 @@ namespace Assets.Scripts.Core
     {
         private readonly Dictionary<TEnum, Func<TOut>> _createFunctions = new();
 
-        public Factory(TData buffData)
+        public Factory(TData data)
         {
-            buffData.ThrowIfNull();
+            data.ThrowIfNull();
 
             IEnumerable<TEnum> enums = Constants.GetEnums<TEnum>();
-            IEnumerable<Type> subclasses = Constants.GetSubclases<TOut>();
+            IEnumerable<Type> subclasses = Constants.GetSubclasses<TOut>();
 
             foreach (TEnum @enum in enums)
             {
                 Type type = subclasses.Single(type => type.Name == @enum.ToString());
-                _createFunctions.Add(@enum, () => (TOut)Activator.CreateInstance(type, buffData));
+                _createFunctions.Add(@enum, () => (TOut)Activator.CreateInstance(type, data));
             }
         }
 

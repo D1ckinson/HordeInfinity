@@ -29,7 +29,7 @@ namespace Assets.Scripts.BuffSystem.Buffs
 
         private float CalculateValue()
         {
-            return (float)(Constants.One + Constants.PercentToMultiplier(Value));
+            return 1f + Constants.PercentToMultiplier(Value);
         }
     }
 }

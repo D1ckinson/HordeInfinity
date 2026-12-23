@@ -16,7 +16,7 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 10
+        Value: 11
       - Key: 1
         Value: 8
       - Key: 2
@@ -31,7 +31,7 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 9.5
+        Value: 10.5
       - Key: 1
         Value: 10
       - Key: 2
@@ -46,7 +46,7 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 9
+        Value: 10
       - Key: 1
         Value: 13
       - Key: 2
@@ -61,7 +61,7 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 8.5
+        Value: 9.5
       - Key: 1
         Value: 17
       - Key: 2
@@ -76,13 +76,13 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 8
+        Value: 9
       - Key: 1
         Value: 22
       - Key: 2
         Value: 2.4
       - Key: 4
-        Value: 1.9
+        Value: 1.5
     _boolStats:
       _serializedList: []
     _intStats:
@@ -91,13 +91,13 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 7.7
+        Value: 8.7
       - Key: 1
         Value: 29
       - Key: 2
         Value: 2.5
       - Key: 4
-        Value: 2.3
+        Value: 2
     _boolStats:
       _serializedList: []
     _intStats:
@@ -106,13 +106,13 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 7.5
+        Value: 8.5
       - Key: 1
         Value: 38
       - Key: 2
         Value: 2.6
       - Key: 4
-        Value: 2.7
+        Value: 2.5
     _boolStats:
       _serializedList: []
     _intStats:
@@ -121,7 +121,7 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 7.3
+        Value: 8.3
       - Key: 1
         Value: 49
       - Key: 2
@@ -136,13 +136,13 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 7.1
+        Value: 8.1
       - Key: 1
         Value: 64
       - Key: 2
         Value: 2.8
       - Key: 4
-        Value: 4
+        Value: 3.5
     _boolStats:
       _serializedList: []
     _intStats:
@@ -151,13 +151,13 @@ MonoBehaviour:
   - _floatStats:
       _serializedList:
       - Key: 0
-        Value: 7
+        Value: 8
       - Key: 1
         Value: 83
       - Key: 2
         Value: 3
       - Key: 4
-        Value: 5
+        Value: 4
     _boolStats:
       _serializedList: []
     _intStats:
@@ -165,12 +165,8 @@ MonoBehaviour:
     <Cost>k__BackingField: 15000
   <ProjectilePrefab>k__BackingField: {fileID: 6263728007093738140, guid: 224e77aa40b3b854fa405415cfcb8b8d, type: 3}
   <Effect>k__BackingField: {fileID: 4463458301696512901, guid: 0777be7dee1660a4396cc89690aa16e5, type: 3}
-  <DamageLayer>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 64
   <Type>k__BackingField: 5
   <Icon>k__BackingField: {fileID: 21300000, guid: 10b1bbdf8e32c904fb73fd510e33c827, type: 3}
-  <SearchRadius>k__BackingField: 0
   <ThrowSound>k__BackingField: {fileID: 0}
   <AppearingSound>k__BackingField: {fileID: 0}
   <HitSound>k__BackingField: {fileID: 0}

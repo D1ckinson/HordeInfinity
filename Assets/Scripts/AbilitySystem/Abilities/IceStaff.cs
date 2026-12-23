@@ -68,7 +68,7 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         private IEnumerator LaunchSpikes()
         {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 EnemyComponents enemy = _enemyRegistry.GetClosest(_heroCenter.position);
 

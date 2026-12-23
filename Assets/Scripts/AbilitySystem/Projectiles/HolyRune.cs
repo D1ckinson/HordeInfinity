@@ -82,7 +82,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         public void DealDamage()
         {
-            for (int i = _health.LastIndex(); i >= Constants.Zero; i--)
+            for (int i = _health.LastIndex(); i >= 0; i--)
             {
                 Hit?.Invoke(_health[i].TakeDamage(_damage));
             }
@@ -90,7 +90,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private IEnumerator SetScale(float targetScale)
         {
-            float elapsed = Constants.Zero;
+            float elapsed = 0f;
             float startScale = transform.localScale.x;
 
             while (elapsed < _scaleChangeDuration)

@@ -26,17 +26,11 @@ namespace Assets.Scripts.CharactersLogic.EnemyLogic
         [field: SerializeField] public Collider Collider { get; private set; }
 
         public Health Health { get; private set; }
-
         public CollisionDamage CollisionDamage { get; private set; }
-
         public CharacterType CharacterType { get; private set; }
-
         public Rigidbody Rigidbody { get; private set; }
-
         public Mover Mover { get; private set; }
-
         public Rotator Rotator { get; private set; }
-
         public EnemyBooster Booster { get; private set; }
 
         private void Awake()

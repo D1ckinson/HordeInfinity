@@ -28,7 +28,7 @@ namespace Assets.Scripts.LevelUpSystem
             RefreshAvailableAbilities();
         }
 
-        public bool CanGenerate => _availableAbilities.Count > Constants.Zero;
+        public bool CanGenerate => _availableAbilities.Count > 0;
 
         public UpgradeOption Generate()
         {
@@ -37,7 +37,7 @@ namespace Assets.Scripts.LevelUpSystem
                 throw new InvalidOperationException();
             }
 
-            int index = Random.Range(Constants.Zero, _availableAbilities.Count);
+            int index = Random.Range(0, _availableAbilities.Count);
 
             AbilityType abilityType = _availableAbilities[index];
             _availableAbilities.RemoveAt(index);
@@ -48,7 +48,7 @@ namespace Assets.Scripts.LevelUpSystem
         public void RefreshAvailableAbilities()
         {
             _availableAbilities = Constants.GetEnums<AbilityType>()
-                .Except(_abilityUnlockLevel.Where(pair => pair.Value == Constants.Zero).Select(pair => pair.Key))
+                .Except(_abilityUnlockLevel.Where(pair => pair.Value == 0).Select(pair => pair.Key))
                 .Except(_container.MaxedAbilities)
                 .ToList();
         }
@@ -57,9 +57,9 @@ namespace Assets.Scripts.LevelUpSystem
         {
             AbilityConfig config = _configs[abilityType];
             int level = _container.GetAbilityLevel(abilityType);
-            AbilityStats nextStats = config.GetStats(level + Constants.One);
+            AbilityStats nextStats = config.GetStats(level + 1);
 
-            List<string> statsDescription = level > Constants.Zero
+            List<string> statsDescription = level > 0
                 ? config.GetStats(level).GetStatsDifference(nextStats)
                 : nextStats.GetStatsDescription();
 

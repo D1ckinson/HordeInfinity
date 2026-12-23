@@ -106,14 +106,14 @@ namespace Assets.Scripts.LevelUpSystem
 
         private void GenerateUpgrades(int level)
         {
-            if (IsOffering || level == Constants.One)
+            if (IsOffering || level == 1)
             {
                 return;
             }
 
             List<UpgradeOption> upgradeOptions = _upgradeGenerator.Generate(SuggestedUpgradesCount);
 
-            if (upgradeOptions.Count == Constants.Zero)
+            if (upgradeOptions.Count == 0)
             {
                 _lootSpawner.Spawn(LootType.Coin, _hero.position, level);
                 _heroLevel.DecreaseLevelUpsCount();
@@ -129,7 +129,7 @@ namespace Assets.Scripts.LevelUpSystem
         private void ActivateWindow(int upgradesCount)
         {
             bool canReroll = upgradesCount < SuggestedUpgradesCount == false;
-            bool canClaimAll = upgradesCount == Constants.One == false;
+            bool canClaimAll = upgradesCount == 1 == false;
 
             _levelUpWindow.SetActive(true);
             _levelUpWindow.RerollButton.SetActive(canReroll);
@@ -147,7 +147,7 @@ namespace Assets.Scripts.LevelUpSystem
 
         private void FillOptions(List<UpgradeOption> upgradeOptions)
         {
-            for (int i = Constants.Zero; i < upgradeOptions.Count; i++)
+            for (int i = 0; i < upgradeOptions.Count; i++)
             {
                 LevelUpButton button = _levelUpButtons[i];
                 button.SetDescription(upgradeOptions[i]);
@@ -177,15 +177,15 @@ namespace Assets.Scripts.LevelUpSystem
 
         private void Continue()
         {
-            if (_heroLevel.LevelUpsCount > Constants.Zero)
+            if (_heroLevel.LevelUpsCount > 0)
             {
                 GenerateUpgrades(_heroLevel.Level - _heroLevel.LevelUpsCount);
+
+                return;
             }
-            else
-            {
-                _timeService.Continue();
-                _levelUpWindow.SetActive(false);
-            }
+
+            _timeService.Continue();
+            _levelUpWindow.SetActive(false);
         }
     }
 }

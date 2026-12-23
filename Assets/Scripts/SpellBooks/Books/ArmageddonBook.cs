@@ -31,7 +31,7 @@ namespace Assets.Scripts.SpellBooks.Books
 
             int count = Physics.OverlapSphereNonAlloc(hero.transform.position, _range, _enemy, _layerMask);
 
-            for (int i = Constants.Zero; i < count; i++)
+            for (int i = 0; i < count; i++)
             {
                 if (_enemy[i].TryGetComponent(out Health health))
                 {

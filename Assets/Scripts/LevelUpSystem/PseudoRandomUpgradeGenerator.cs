@@ -29,7 +29,7 @@ namespace Assets.Scripts.LevelUpSystem
 
             List<UpgradeOption> upgradeOptions = new();
 
-            for (int i = Constants.Zero; i < count; i++)
+            for (int i = 0; i < count; i++)
             {
                 UpgradeOption? option = GenerateNext();
 
@@ -46,7 +46,7 @@ namespace Assets.Scripts.LevelUpSystem
 
         public void Reset()
         {
-            _weight = Constants.Zero;
+            _weight = 0;
         }
 
         private UpgradeOption? GenerateNext()

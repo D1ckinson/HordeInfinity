@@ -20,15 +20,11 @@ namespace Assets.Scripts.Data.Base
         }
 
         public event Action<int> LevelChanged;
-
         public event Action ValueChanged;
 
         public int Level { get; private set; } = 1;
-
         public float Value { get; private set; } = 0;
-
         public float LevelUpValue { get; private set; }
-
         public int LevelUpsCount { get; private set; } = 0;
 
         public void Add(float value)
@@ -38,20 +34,20 @@ namespace Assets.Scripts.Data.Base
 
         public void Reset()
         {
-            _buffer = Constants.Zero;
-            Level = Constants.One;
-            Value = Constants.Zero;
+            _buffer = 0f;
+            Level = 1;
+            Value = 0f;
             LevelUpValue = _experienceFormula.Invoke(Level);
 
             LevelChanged?.Invoke(Level);
             ValueChanged?.Invoke();
-            LevelUpsCount = Constants.Zero;
+            LevelUpsCount = 0;
             CalculateTransferValue();
         }
 
         public void Transfer()
         {
-            if (_buffer <= Constants.One)
+            if (_buffer <= 1f)
             {
                 return;
             }

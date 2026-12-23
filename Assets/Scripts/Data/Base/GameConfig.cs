@@ -27,19 +27,15 @@ namespace Assets.Scripts.Data.Base
 
         [field: Header("Loot Settings")]
         [field: SerializeField] public Loot[] Loots { get; private set; }
-
         [field: SerializeField] public LootSpawnSettings LootSpawnSettings { get; private set; }
 
         [field: Header("Enemy Spawn Settings")]
         [field: SerializeField] public EnemySpawnerSettings EnemySpawnerSettings { get; private set; }
-
         [field: SerializeField] public Wave[] Waves { get; private set; }
-
         [field: SerializeField] public SocialDirectionTellerConfig SocialConfig { get; private set; }
 
         [field: Header("Book Spawn Settings")]
         [field: SerializeField] public BooksSpawnerSettings BooksSpawnerSettings { get; private set; }
-
         [field: SerializeField] public SpellBook[] Books { get; private set; }
 
         [field: Header("Game Area Settings")]
@@ -47,17 +43,14 @@ namespace Assets.Scripts.Data.Base
 
         [field: Header("Abilities")]
         [field: SerializeField] public AbilityConfig[] AbilityConfigs { get; private set; }
-
         [field: SerializeField] public BuffConfig[] BuffConfigs { get; private set; }
 
         [field: Header("Music")]
         [field: SerializeField] public AudioSource BackgroundMusic { get; private set; }
-
         [field: SerializeField] public AudioSource MenuMusic { get; private set; }
 
         [field: Header("Camera Settings")]
         [field: SerializeField] public CameraOffsetSettings CameraOffsetSettings { get; private set; }
-
         [field: SerializeField] public CinemachineVirtualCamera CameraPrefab { get; private set; }
 
         public int CalculateExperienceForNextLevel(int current)

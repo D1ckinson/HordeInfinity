@@ -18,8 +18,8 @@ namespace Assets.Scripts.Ui.Windows
         public void OnEnable()
         {
             Button.Subscribe(Disable);
-            _progress.fillAmount = Constants.One;
-            _canvasGroup.alpha = Constants.One;
+            _progress.fillAmount = 1f;
+            _canvasGroup.alpha = 1f;
             TimerService.StartTimerWithUpdate(_lifeTime, Disable, FillProgress, this);
         }
 
@@ -31,12 +31,12 @@ namespace Assets.Scripts.Ui.Windows
 
         private void FillProgress(float progress)
         {
-            _progress.fillAmount = Constants.One - progress.ThrowIfNegative();
+            _progress.fillAmount = 1f - progress.ThrowIfNegative();
         }
 
         private void Disable()
         {
-            _canvasGroup.DOFade(Constants.Zero, FadeTime).OnComplete(() => this.SetActive(false));
+            _canvasGroup.DOFade(0f, FadeTime).OnComplete(() => this.SetActive(false));
         }
     }
 }

@@ -43,12 +43,12 @@ namespace Assets.Scripts.Core
 
         public void ResetDelay()
         {
-            _delay = Constants.Zero;
+            _delay = 0f;
         }
 
         private void HandleHealthValue(float value)
         {
-            if (_delay > Constants.Zero)
+            if (_delay > 0f)
             {
                 return;
             }

@@ -28,7 +28,7 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void Update()
         {
-            transform.Rotate(Constants.Zero, _rotationSpeed * Time.deltaTime, Constants.Zero);
+            transform.Rotate(0f, _rotationSpeed * Time.deltaTime, 0f);
         }
 
         private void OnDestroy()

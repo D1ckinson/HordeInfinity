@@ -45,12 +45,12 @@ namespace Assets.Scripts.AbilitySystem.Abilities
         {
             float angleStep = Constants.FullCircleDegrees / CurrentStats.Get(IntStatType.ProjectilesCount);
 
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 WindWall wall = _pool.Get();
 
                 float angle = i * angleStep;
-                Vector3 direction = Quaternion.Euler(Constants.Zero, angle, Constants.Zero) * Vector3.forward;
+                Vector3 direction = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
 
                 wall.transform.position = _hero.position;
                 wall.transform.rotation = Quaternion.LookRotation(direction);

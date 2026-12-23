@@ -40,7 +40,7 @@ namespace Assets.Scripts.Ui.Windows
 
         private void ToggleSound(bool isOn)
         {
-            AudioListener.volume = isOn ? Constants.One : Constants.Zero;
+            AudioListener.volume = isOn ? 1f : 0f;
         }
     }
 }

@@ -109,12 +109,12 @@ namespace Assets.Scripts.AbilitySystem.Base
 
         private void AddIfNotZero(List<string> list, string statName, float value)
         {
-            if (value == Constants.Zero)
+            if (value == 0)
             {
                 return;
             }
 
-            string formattedValue = value % Constants.One == Constants.Zero
+            string formattedValue = value % 1 == 0
                 ? value.ToString("+0;-0")
                 : value.ToString("+0.0;-0.0");
 

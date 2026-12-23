@@ -14,7 +14,7 @@ namespace Assets.Scripts.BuffSystem.Buffs
         public CooldownBuff(BuffData buffData)
             : base(buffData)
         {
-            _effect = new MultiplyEffect(CalculateValue(), FloatStatType.Cooldown, Constants.One);
+            _effect = new MultiplyEffect(CalculateValue(), FloatStatType.Cooldown, 1);
         }
 
         public override void Apply()
@@ -29,7 +29,7 @@ namespace Assets.Scripts.BuffSystem.Buffs
 
         private float CalculateValue()
         {
-            return (float)(Constants.One - Constants.PercentToMultiplier(Value));
+            return (float)(1f - Constants.PercentToMultiplier(Value));
         }
     }
 }

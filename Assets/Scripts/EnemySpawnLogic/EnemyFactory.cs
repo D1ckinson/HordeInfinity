@@ -79,7 +79,7 @@ namespace Assets.Scripts.EnemySpawnLogic
         private EnemyComponents Create(CharacterConfig config)
         {
             EnemyComponents enemy = config.Prefab.Instantiate().GetComponentOrThrow<EnemyComponents>();
-            ITellDirection tellDirection = PickDirevtionTeller(config, enemy);
+            ITellDirection tellDirection = PickDirectionTeller(config, enemy);
 
             enemy.Initialize(config, tellDirection, _lootSpawner);
             _enemyRegistry.Register(enemy);
@@ -87,7 +87,7 @@ namespace Assets.Scripts.EnemySpawnLogic
             return enemy;
         }
 
-        private ITellDirection PickDirevtionTeller(CharacterConfig config, EnemyComponents enemy)
+        private ITellDirection PickDirectionTeller(CharacterConfig config, EnemyComponents enemy)
         {
             if (config.Type == CharacterType.GoldEnemy)
             {
@@ -101,8 +101,8 @@ namespace Assets.Scripts.EnemySpawnLogic
                 return new DirectionTellerTo(enemy.transform, _hero);
             }
 
-            _socialSaturation = Constants.Zero;
-            LayerMask layer = Constants.One << enemy.gameObject.layer;
+            _socialSaturation = 0;
+            LayerMask layer = 1 << enemy.gameObject.layer;
 
             return new SocialDirectionTeller(enemy.transform, _hero, _socialConfig, enemy.Collider, layer);
         }

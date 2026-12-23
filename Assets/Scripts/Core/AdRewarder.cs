@@ -26,7 +26,7 @@ namespace Assets.Scripts.Core
             _hero.Health.Heal(_hero.Health.MaxValue);
             _hero.LootCollector.AttractionRadius.Increase(AdditionalAttractionRadius);
             TimerService.StartTimer(
-                Constants.One,
+                1f,
                 () => _hero.LootCollector.AttractionRadius.Decrease(AdditionalAttractionRadius),
                 this);
         }

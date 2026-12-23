@@ -32,21 +32,13 @@ namespace Assets.Scripts.AbilitySystem.Base
         }
 
         public Transform HeroCenter { get; }
-
         public Transform Hero { get; }
-
         public Animator Animator { get; }
-
         public BattleMetrics BattleMetrics { get; }
-
         public EnemyRegistry EnemyRegistry { get; }
-
         public int StartLevel { get; }
-
         public IReadOnlyDictionary<AbilityType, int> AbilityUnlockLevel { get; }
-
         public IReadOnlyDictionary<AbilityType, AbilityConfig> Configs { get; }
-
         public ITimeService TimeService { get; }
     }
 }

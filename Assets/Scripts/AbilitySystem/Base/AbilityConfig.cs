@@ -37,7 +37,7 @@ namespace Assets.Scripts.AbilitySystem.Base
         {
             level.ThrowIfZeroOrLess().ThrowIfMoreThan(MaxLevel);
 
-            return _abilityStats[level - Constants.One];
+            return _abilityStats[level - 1];
         }
     }
 }

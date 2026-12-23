@@ -25,17 +25,17 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
 
         private void Awake()
         {
-            _height = new(Constants.Zero, _collider.bounds.size.y, Constants.Zero);
+            _height = new(0f, _collider.bounds.size.y, 0f);
         }
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enmy) == false)
+            if (_enemyRegistry.IsEnemy(other, out EnemyComponents enemy) == false)
             {
                 return;
             }
 
-            HitResult result = enmy.Health.TakeDamage(_damage);
+            HitResult result = enemy.Health.TakeDamage(_damage);
             Hit?.Invoke(result);
         }
 
@@ -65,12 +65,12 @@ namespace Assets.Scripts.AbilitySystem.Projectiles
             _animationSequence = DOTween.Sequence()
                 .Append(transform.DOMove(position, _revealDuration)
                 .SetEase(Ease.OutBack))
-                .Join(transform.DORotate(new(Constants.Zero, _rotationSpeed, Constants.Zero), _revealDuration, RotateMode.LocalAxisAdd)
+                .Join(transform.DORotate(new(0f, _rotationSpeed, 0f), _revealDuration, RotateMode.LocalAxisAdd)
                 .SetEase(Ease.OutCubic))
                 .AppendInterval(_appendInterval)
                 .Append(transform.DOMove(startPosition, _hideDuration)
                 .SetEase(Ease.InBack))
-                .Join(transform.DORotate(new(Constants.Zero, -_rotationSpeed, Constants.Zero), _hideDuration, RotateMode.LocalAxisAdd)
+                .Join(transform.DORotate(new(0f, -_rotationSpeed, 0f), _hideDuration, RotateMode.LocalAxisAdd)
                 .SetEase(Ease.InCubic))
                 .OnComplete(() =>
                     {

@@ -43,7 +43,7 @@ namespace Assets.Scripts.Tools.Base
 
         private IEnumerator ChangeOffset(Vector3 targetOffset)
         {
-            float elapsed = Constants.Zero;
+            float elapsed = 0f;
             Vector3 startOffset = _offset;
 
             while (elapsed < _offsetChangeDuration)

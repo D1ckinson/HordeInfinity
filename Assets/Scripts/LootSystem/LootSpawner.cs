@@ -40,7 +40,7 @@ namespace Assets.Scripts.LootSystem
                 Vector3 targetPosition = position + GenerateOffset();
 
                 loot.transform
-                    .DOJump(targetPosition, _settings.JumpPower, Constants.One, _settings.LootAirTime)
+                    .DOJump(targetPosition, _settings.JumpPower, 1, _settings.LootAirTime)
                     .SetEase(Ease.Linear);
             }
         }
@@ -63,10 +63,7 @@ namespace Assets.Scripts.LootSystem
 
         private Quaternion GenerateRotation()
         {
-            return Quaternion.Euler(
-                Constants.Zero,
-                Random.Range(Constants.Zero, Constants.FullCircleDegrees),
-                Constants.Zero);
+            return Quaternion.Euler(0f, Random.Range(0, Constants.FullCircleDegrees), 0f);
         }
     }
 }

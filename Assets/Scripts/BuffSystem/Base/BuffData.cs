@@ -15,9 +15,7 @@ namespace Assets.Scripts.BuffSystem.Base
         }
 
         public int StartLevel { get; }
-
         public HeroComponents Hero { get; }
-
         public IReadOnlyDictionary<BuffType, BuffConfig> Configs { get; }
     }
 }

@@ -49,7 +49,7 @@ namespace Assets.Scripts.CharactersLogic.GeneralLogic
             }
             else
             {
-                direction.y = Constants.Zero;
+                direction.y = 0f;
                 _direction = direction;
             }
         }

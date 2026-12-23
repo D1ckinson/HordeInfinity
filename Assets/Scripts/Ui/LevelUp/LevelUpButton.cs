@@ -41,7 +41,7 @@ namespace Assets.Scripts.Ui.LevelUp
 
             List<string> stats = upgradeOption.Stats;
 
-            for (int i = Constants.Zero; i < stats.Count; i++)
+            for (int i = 0; i < stats.Count; i++)
             {
                 TMP_Text text = _stats[i];
 

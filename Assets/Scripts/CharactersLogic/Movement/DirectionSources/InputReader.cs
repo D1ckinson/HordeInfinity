@@ -70,7 +70,7 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
             }
 
             _previousDirection = direction;
-            DirectionChanged?.Invoke(new Vector3(direction.x, Constants.Zero, direction.y));
+            DirectionChanged?.Invoke(new Vector3(direction.x, 0f, direction.y));
         }
 
         private void OnMoveCanceled(InputAction.CallbackContext _)
@@ -81,12 +81,12 @@ namespace Assets.Scripts.CharactersLogic.Movement.DirectionSources
 
         private void OnJoystickMove(Vector2 vector)
         {
-            DirectionChanged?.Invoke(new Vector3(vector.x, Constants.Zero, vector.y));
+            DirectionChanged?.Invoke(new Vector3(vector.x, 0f, vector.y));
         }
 
         private void ToggleJoystick()
         {
-            bool isTimeStop = _timeService.TimeScale == Constants.Zero;
+            bool isTimeStop = _timeService.TimeScale == 0f;
 
             _joystickCanvas.SetActive(isTimeStop == false);
         }

@@ -8,6 +8,6 @@
         HealthPercent,
         PullForce,
         ThrowDistance,
-        GoldPercent
+        GoldPercent,
     }
 }

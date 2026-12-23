@@ -18,7 +18,11 @@ namespace Assets.Scripts.SpellBooks.Base
 
         private float _delay;
 
-        public SpellBookSpawner(Transform hero, SpellBook[] prefabs, GameAreaSettings areaSettings, BooksSpawnerSettings spawnerSettings)
+        public SpellBookSpawner(
+            Transform hero,
+            SpellBook[] prefabs,
+            GameAreaSettings areaSettings,
+            BooksSpawnerSettings spawnerSettings)
         {
             _hero = hero.ThrowIfNull();
             prefabs.ThrowIfNullOrEmpty().ForEach(prefab => _books.Add(prefab.Instantiate(false)));
@@ -55,7 +59,7 @@ namespace Assets.Scripts.SpellBooks.Base
         {
             _delay -= deltaTime;
 
-            if (_delay > Constants.Zero)
+            if (_delay > 0f)
             {
                 return;
             }
@@ -65,15 +69,15 @@ namespace Assets.Scripts.SpellBooks.Base
             IEnumerable<SpellBook> disableBooks = _books.Where(book => book.IsActive() == false);
             float totalWeight = disableBooks.Sum(book => book.SpawnWeight);
 
-            if (totalWeight <= Constants.Zero)
+            if (totalWeight <= 0f)
             {
                 return;
             }
 
-            float randomValue = Random.Range(Constants.Zero, totalWeight);
-            float currentSum = Constants.Zero;
+            float randomValue = Random.Range(0f, totalWeight);
+            float currentSum = 0f;
 
-            for (int i = Constants.Zero; i < disableBooks.Count(); i++)
+            for (int i = 0; i < disableBooks.Count(); i++)
             {
                 SpellBook book = disableBooks.ElementAt(i);
                 currentSum += book.SpawnWeight;

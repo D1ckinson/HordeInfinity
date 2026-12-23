@@ -28,13 +28,13 @@ namespace Assets.Scripts.Ui.Windows
         {
             _showSequence = DOTween.Sequence()
                 .SetAutoKill(false)
-                .Append(_image.DOFade(Constants.One, _fadeDuration1))
+                .Append(_image.DOFade(1f, _fadeDuration1))
                 .OnComplete(() => _onShow?.Invoke())
                 .Pause();
 
             _hideSequence = DOTween.Sequence()
                 .SetAutoKill(false)
-                .Append(_image.DOFade(Constants.Zero, _fadeDuration1))
+                .Append(_image.DOFade(0f, _fadeDuration1))
                 .OnComplete(() => _onHide?.Invoke())
                 .Pause();
         }

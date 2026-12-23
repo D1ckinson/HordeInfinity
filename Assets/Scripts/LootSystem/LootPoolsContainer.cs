@@ -41,13 +41,13 @@ namespace Assets.Scripts.LootSystem
                     loots.Add(_poolGroups[value].GetRandom());
                 }
 
-                if (remainingValue <= Constants.Zero)
+                if (remainingValue <= 0)
                 {
                     break;
                 }
             }
 
-            if (remainingValue > Constants.Zero)
+            if (remainingValue > 0)
             {
                 loots.Add(_poolGroups[_sortedKeys.Min()].GetRandom());
             }

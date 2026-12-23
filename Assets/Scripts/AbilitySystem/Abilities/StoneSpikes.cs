@@ -45,11 +45,11 @@ namespace Assets.Scripts.AbilitySystem.Abilities
 
         protected override void Apply()
         {
-            for (int i = Constants.Zero; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
+            for (int i = 0; i < CurrentStats.Get(IntStatType.ProjectilesCount); i++)
             {
                 Vector3 position = _hero.position
                     + (Utilities.GenerateRandomDirection()
-                    * Random.Range(Constants.One, CurrentStats.Get(FloatStatType.Range)));
+                    * Random.Range(1f, CurrentStats.Get(FloatStatType.Range)));
 
                 _pool.Get().Strike(position);
             }
